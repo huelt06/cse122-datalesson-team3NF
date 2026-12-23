@@ -1,0 +1,30 @@
+{
+  "students": [
+    { "id": 1, "name": "Nguyễn Văn A", "class": "CNTT1", "gpa": 3.4 },
+    { "id": 2, "name": "Trần Thị B", "class": "CNTT1", "gpa": 3.7 },
+    { "id": 3, "name": "Lê Văn C", "class": "CNTT2", "gpa": 2.9 },
+    { "id": 4, "name": "Phạm Thị D", "class": "CNTT2", "gpa": 3.5 },
+    { "id": 5, "name": "Hoàng Văn E", "class": "ANM1", "gpa": 3.2 }
+  ],
+  "courses": [
+    { "id": 101, "title": "Cơ sở dữ liệu", "credits": 3 },
+    { "id": 102, "title": "Hệ quản trị CSDL", "credits": 3 },
+    { "id": 103, "title": "Mạng máy tính", "credits": 3 },
+    { "id": 104, "title": "Lập trình Web", "credits": 3 },
+    { "id": 105, "title": "An toàn thông tin", "credits": 2 }
+  ],
+  "enrollments": [
+    { "id": 1, "studentId": 1, "courseId": 101 },
+    { "id": 2, "studentId": 2, "courseId": 101 },
+    { "id": 3, "studentId": 3, "courseId": 102 },
+    { "id": 4, "studentId": 4, "courseId": 101 },
+    { "id": 5, "studentId": 5, "courseId": 102 }
+  ],
+  "grades": [
+    { "id": 1, "enrollmentId": 1, "score": 8.5 },
+    { "id": 2, "enrollmentId": 2, "score": 7.2 },
+    { "id": 3, "enrollmentId": 3, "score": 6.8 },
+    { "id": 4, "enrollmentId": 4, "score": 9.0 },
+    { "id": 5, "enrollmentId": 5, "score": 7.8 }
+  ]
+}
