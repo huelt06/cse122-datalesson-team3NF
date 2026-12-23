@@ -1,0 +1,65 @@
+{
+  "users": [
+    { "id": 1, "fullName": "Quản trị hệ thống", "email": "admin@datalesson.edu.vn", "role": "admin", "className": null, "status": "active", "createdAt": "2026-12-01T08:00:00Z" },
+    { "id": 2, "fullName": "TS. Nguyễn Minh Quân", "email": "quan.nm@datalesson.edu.vn", "role": "teacher", "className": null, "status": "active", "createdAt": "2026-12-01T08:05:00Z" },
+    { "id": 3, "fullName": "Nguyễn Văn A", "email": "a.nv@sv.edu.vn", "role": "student", "className": "CNTT1", "status": "active", "createdAt": "2026-12-02T09:00:00Z" },
+    { "id": 4, "fullName": "Trần Thị B", "email": "b.tt@sv.edu.vn", "role": "student", "className": "CNTT1", "status": "active", "createdAt": "2026-12-02T09:10:00Z" },
+    { "id": 5, "fullName": "Lê Văn C", "email": "c.lv@sv.edu.vn", "role": "student", "className": "CNTT2", "status": "disabled", "createdAt": "2026-12-02T09:20:00Z" }
+  ],
+  "courses": [
+    { "id": 1, "code": "CSE201", "title": "Cơ sở dữ liệu", "credits": 3, "teacherId": 2, "status": "active", "createdAt": "2026-12-01T10:00:00Z" },
+    { "id": 2, "code": "CSE204", "title": "Hệ quản trị CSDL", "credits": 3, "teacherId": 2, "status": "active", "createdAt": "2026-12-01T10:05:00Z" },
+    { "id": 3, "code": "CSE206", "title": "Thiết kế mô hình ER", "credits": 2, "teacherId": 2, "status": "active", "createdAt": "2026-12-01T10:10:00Z" },
+    { "id": 4, "code": "CSE209", "title": "Thực hành SQL cơ bản", "credits": 2, "teacherId": 2, "status": "active", "createdAt": "2026-12-01T10:15:00Z" },
+    { "id": 5, "code": "CSE215", "title": "Chuyên đề chuẩn hóa (Cũ)", "credits": 2, "teacherId": 2, "status": "archived", "createdAt": "2026-11-15T10:00:00Z" }
+  ],
+  "chapters": [
+    { "id": 1, "courseId": 1, "order": 1, "title": "Mô hình Thực thể – Quan hệ (ER)", "status": "active" },
+    { "id": 2, "courseId": 1, "order": 2, "title": "Mô hình dữ liệu quan hệ & Khóa", "status": "active" },
+    { "id": 3, "courseId": 1, "order": 3, "title": "Phụ thuộc hàm & Bao đóng", "status": "active" },
+    { "id": 4, "courseId": 1, "order": 4, "title": "Chuẩn hóa 1NF, 2NF, 3NF và BCNF", "status": "active" },
+    { "id": 5, "courseId": 1, "order": 5, "title": "Ngôn ngữ truy vấn SQL", "status": "active" }
+  ],
+  "lessons": [
+    { "id": 1, "chapterId": 1, "title": "Thực thể, thuộc tính và tỉ số bản số", "type": "interactive", "durationMin": 25, "isPublic": true, "status": "published" },
+    { "id": 2, "chapterId": 2, "title": "Chuyển lược đồ ER sang quan hệ", "type": "theory", "durationMin": 20, "isPublic": false, "status": "published" },
+    { "id": 3, "chapterId": 3, "title": "Tìm bao đóng thuộc tính và khóa ứng viên", "type": "flashcard", "durationMin": 15, "isPublic": false, "status": "published" },
+    { "id": 4, "chapterId": 4, "title": "Phân rã bảo toàn thông tin về 3NF", "type": "interactive", "durationMin": 30, "isPublic": true, "status": "published" },
+    { "id": 5, "chapterId": 5, "title": "SELECT, JOIN và GROUP BY thực chiến", "type": "interactive", "durationMin": 35, "isPublic": false, "status": "draft" }
+  ],
+  "schemaBlueprints": [
+    { "id": 1, "chapterId": 1, "title": "Quản lý thư viện", "entities": ["DocGia", "Sach", "PhieuMuon"], "createdBy": 2, "status": "published", "updatedAt": "2026-12-10T14:00:00Z" },
+    { "id": 2, "chapterId": 1, "title": "Quản lý sinh viên – học phần", "entities": ["Student", "Course", "Enrollment", "Grade"], "createdBy": 2, "status": "published", "updatedAt": "2026-12-11T09:00:00Z" },
+    { "id": 3, "chapterId": 2, "title": "Bán hàng minimarket", "entities": ["SanPham", "HoaDon", "NhaCungCap", "PhieuChi"], "createdBy": 2, "status": "published", "updatedAt": "2026-12-12T10:30:00Z" },
+    { "id": 4, "chapterId": 4, "title": "Đặt phòng khách sạn", "entities": ["KhachHang", "Phong", "DatPhong"], "createdBy": 2, "status": "draft", "updatedAt": "2026-12-14T16:00:00Z" },
+    { "id": 5, "chapterId": 5, "title": "Quản lý nhân sự (Bản cũ)", "entities": ["NhanVien", "PhongBan"], "createdBy": 2, "status": "archived", "updatedAt": "2026-11-20T08:00:00Z" }
+  ],
+  "sqlQueries": [
+    { "id": 1, "userId": 3, "sql": "SELECT * FROM students;", "rowCount": 5, "status": "success", "executedAt": "2026-12-18T10:00:00Z" },
+    { "id": 2, "userId": 3, "sql": "SELECT name, gpa FROM students WHERE gpa >= 3.4;", "rowCount": 3, "status": "success", "executedAt": "2026-12-18T10:05:00Z" },
+    { "id": 3, "userId": 4, "sql": "SELECT s.name, g.score FROM students s JOIN enrollments e ON s.id = e.studentId JOIN grades g ON e.id = g.enrollmentId;", "rowCount": 5, "status": "success", "executedAt": "2026-12-18T11:10:00Z" },
+    { "id": 4, "userId": 3, "sql": "SELECT class, COUNT(*) AS total FROM students GROUP BY class;", "rowCount": 3, "status": "success", "executedAt": "2026-12-19T08:30:00Z" },
+    { "id": 5, "userId": 5, "sql": "SELEC * FROM grades;", "rowCount": 0, "status": "error", "executedAt": "2026-12-19T09:00:00Z" }
+  ],
+  "exercises": [
+    { "id": 1, "chapterId": 1, "type": "er", "normalForm": null, "title": "Vẽ ER quản lý mượn trả sách thư viện", "difficulty": "medium", "maxScore": 10, "status": "active" },
+    { "id": 2, "chapterId": 4, "type": "normalization", "normalForm": "2NF", "title": "Loại bỏ phụ thuộc bộ phận khỏi bảng HoaDonChiTiet", "difficulty": "easy", "maxScore": 10, "status": "active" },
+    { "id": 3, "chapterId": 4, "type": "normalization", "normalForm": "3NF", "title": "Chuẩn hóa lược đồ DangKyHoc về 3NF", "difficulty": "medium", "maxScore": 10, "status": "active" },
+    { "id": 4, "chapterId": 4, "type": "normalization", "normalForm": "BCNF", "title": "Kiểm tra và tách bảng về dạng chuẩn BCNF", "difficulty": "hard", "maxScore": 10, "status": "active" },
+    { "id": 5, "chapterId": 5, "type": "sql", "normalForm": null, "title": "Truy vấn điểm trung bình theo từng lớp (JOIN + GROUP BY)", "difficulty": "medium", "maxScore": 10, "status": "disabled" }
+  ],
+  "submissions": [
+    { "id": 1, "exerciseId": 1, "studentId": 3, "status": "pending", "score": null, "feedback": "", "submittedAt": "2026-12-20T14:00:00Z" },
+    { "id": 2, "exerciseId": 2, "studentId": 3, "status": "passed", "score": 9.0, "feedback": "Tách khóa bộ phận rõ ràng, đúng 2NF.", "submittedAt": "2026-12-19T16:20:00Z" },
+    { "id": 3, "exerciseId": 3, "studentId": 4, "status": "failed", "score": 5.5, "feedback": "Còn phụ thuộc bắc cầu MaGV -> TenGV.", "submittedAt": "2026-12-19T17:00:00Z" },
+    { "id": 4, "exerciseId": 1, "studentId": 4, "status": "rejected", "score": 0, "feedback": "Thiếu bản số và chưa gán khóa chính cho thực thể.", "submittedAt": "2026-12-20T09:15:00Z" },
+    { "id": 5, "exerciseId": 4, "studentId": 5, "status": "archived", "score": 8.0, "feedback": "Bài nộp kỳ trước đã lưu trữ.", "submittedAt": "2026-11-30T20:00:00Z" }
+  ],
+  "topicFeedbacks": [
+    { "id": 1, "authorName": "Phạm Minh Đức", "email": "duc.pm@example.com", "category": "SQL", "topic": "Thêm bài tập subquery và HAVING", "status": "approved", "createdAt": "2026-12-15T10:00:00Z" },
+    { "id": 2, "authorName": "Vũ Thu Hà", "email": "ha.vt@example.com", "category": "ER", "topic": "Ví dụ thực thể yếu (Weak Entity)", "status": "pending", "createdAt": "2026-12-16T11:30:00Z" },
+    { "id": 3, "authorName": "Hoàng Quốc Bảo", "email": "bao.hq@example.com", "category": "Chuẩn hóa", "topic": "Phân biệt 3NF và BCNF bằng sơ đồ màu", "status": "approved", "createdAt": "2026-12-17T09:45:00Z" },
+    { "id": 4, "authorName": "Đỗ Lan Anh", "email": "anh.dl@example.com", "category": "SQL", "topic": "Mô phỏng thứ tự thực thi câu SELECT", "status": "pending", "createdAt": "2026-12-18T15:20:00Z" },
+    { "id": 5, "authorName": "Khách ẩn danh", "email": "guest@example.com", "category": "Khác", "topic": "Nội dung ngoài phạm vi môn CSDL", "status": "rejected", "createdAt": "2026-12-19T08:00:00Z" }
+  ]
+}
