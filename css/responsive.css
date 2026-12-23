@@ -1,0 +1,290 @@
+/* =========================================================
+   DataLesson (CSE122) — Quy tắc Responsive (Bản hoàn chỉnh)
+   Tệp: css/responsive.css
+   ========================================================= */
+
+/* ---------- 1. Live Data Stream (<= 1180px) ---------- */
+@media (max-width: 1180px) {
+  .stream-machine {
+    grid-template-columns: 1fr;
+  }
+
+  .stream-funnel {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 14px;
+    padding: 12px 14px;
+  }
+
+  /* Giữ phễu hướng xuống đúng chiều dữ liệu đầu vào -> đầu ra */
+  .stream-funnel svg {
+    flex-shrink: 0;
+  }
+
+  .funnel-stats {
+    display: flex;
+    gap: 12px;
+  }
+}
+
+/* ---------- 2. Tablet ngang (<= 1024px) ---------- */
+@media (max-width: 1024px) {
+  .grid-4,
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 3. Tablet dọc (<= 960px) ---------- */
+@media (max-width: 960px) {
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Xếp 4 thẻ bảng ERD thành 2 cột để giảm chiều dài cuộn */
+  .erd-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 4. Mobile (<= 768px) ---------- */
+@media (max-width: 768px) {
+  .section {
+    padding: 44px 0;
+  }
+
+  .section-header {
+    margin-bottom: 26px;
+  }
+
+  .hero {
+    padding: 36px 0 44px;
+  }
+
+  /* Header & Menu trượt xuống (index.html, visitor-*) */
+  .nav-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: var(--topbar-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 16px 24px 20px;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .nav-actions {
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .nav-actions .btn {
+    flex: 1;
+  }
+
+  /* Dồn cột các lưới nội dung */
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .steps-grid,
+  .stat-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Sidebar off-canvas cho các trang dashboard */
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop.is-open {
+    display: block;
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  /* Topbar tự giãn chiều cao khi badge XP/Streak xuống dòng */
+  .topbar {
+    height: auto;
+    min-height: var(--topbar-height);
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 10px 16px;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .topbar-left > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  #dataset-source-badge {
+    margin-left: 0 !important;
+  }
+
+  .page-content {
+    padding: 16px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+  }
+
+  .page-title {
+    font-size: 1.3rem;
+  }
+
+  .challenge-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px;
+  }
+
+  .challenge-select-wrap {
+    flex: 1 1 auto;
+  }
+
+  .table-wrap,
+  .stream-table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ---------- 5. Điện thoại ngang / hẹp (<= 600px) ---------- */
+@media (max-width: 600px) {
+  .erd-list {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .editor-actions {
+    width: 100%;
+  }
+
+  .editor-actions .btn {
+    flex: 1 1 calc(50% - 4px);
+  }
+
+  .history-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .history-item > .flex {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .lab-panel-header {
+    padding: 10px 12px;
+  }
+
+  .lab-panel-body {
+    padding: 12px;
+  }
+}
+
+/* ---------- 6. Màn hình rất nhỏ (<= 480px) ---------- */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .hero-actions,
+  .nav-actions,
+  .challenge-bar .flex,
+  .editor-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn,
+  .nav-actions .btn,
+  .challenge-bar .flex .btn,
+  .editor-actions .btn {
+    width: 100%;
+    flex: none;
+  }
+
+  .topbar-right {
+    width: 100%;
+  }
+
+  .xp-pill {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+  }
+
+  .sql-editor {
+    min-height: 112px;
+    padding: 12px;
+    font-size: 0.82rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+}
