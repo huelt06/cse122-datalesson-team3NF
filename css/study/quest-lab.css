@@ -1,0 +1,170 @@
+.app-main {
+  margin: 0 auto;
+  max-width: 1440px;
+}
+.app-shell {
+  background: linear-gradient(120deg, #fafbfd, #e9eff8);
+}
+.quest-home {
+  font-weight: 800;
+  color: #172543;
+}
+
+.adventure section,
+.lab-panel {
+  background: white;
+  border: 1px solid #dde4ee;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px #233b5510;
+  min-width: 0;
+}
+.adventure section {
+  padding: 16px 20px;
+  margin: 0;
+}
+
+.adventure h2,
+.lab-heading,
+.lab-panel-title {
+  font-size: 0.88rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  color: #172033;
+}
+.lab-heading {
+  margin: 22px 0 12px;
+}
+.challenge-select-wrap {
+  min-width: 0;
+  flex: 1 1 440px;
+}
+.challenge-bar .flex {
+  flex-wrap: wrap;
+}
+.page-header {
+  margin-bottom: 12px;
+}
+.page-title {
+  font-size: 1.45rem;
+}
+.lab-panel-header,
+.erd-card {
+  background: white;
+}
+.erd-list {
+  background:
+    radial-gradient(#cbd6ea 1px, transparent 1px) 0 0/12px 12px,
+    #f8faff;
+  padding: 12px;
+  gap: 20px;
+}
+.erd-card {
+  box-shadow: 0 3px 8px #1c366212;
+}
+.erd-card-head,
+.stream-stage-head {
+  background: #edf1fa;
+}
+.erd-col-item,
+.stream-table td,
+.stream-table th {
+  padding: 4px 6px;
+}
+.erd-relations {
+  overflow-wrap: anywhere;
+}
+.stream-funnel {
+  background: #faf9ff;
+  border: 1px solid #e1dbff;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.stream-funnel svg {
+  stroke: #7544bb;
+  fill: #caaafa;
+}
+.sql-editor {
+  background: #f8faff;
+  color: #254d86;
+  border-color: #d7e1ee;
+}
+.lab-main-stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+.history-item,
+.history-item .flex {
+  flex-wrap: wrap;
+}
+.history-item > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 961px) {
+  .lab-grid {
+    grid-template-columns: 27% minmax(0, 1fr);
+  }
+  .stream-machine {
+    grid-template-columns: minmax(0, 1fr) 115px minmax(0, 1fr);
+  }
+  .stream-funnel {
+    flex-direction: column;
+  }
+}
+@media (max-width: 960px) {
+  .lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .erd-list {
+    grid-template-columns: repeat(4, minmax(210px, 1fr));
+    overflow-x: auto;
+  }
+}
+@media (max-width: 600px) {
+  .adventure section,
+  .page-content {
+    padding: 12px;
+  }
+  .topbar {
+    position: static;
+  }
+  .challenge-bar .btn {
+    padding: 7px;
+    font-size: 0.78rem;
+  }
+  .stream-machine {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .challenge-select-wrap {
+    flex-basis: auto;
+  }
+  .challenge-bar {
+    flex-wrap: nowrap;
+  }
+}
+
+.topbar-left > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.topbar {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 64px;
+  padding-block: 12px;
+}
+.challenge-bar {
+  align-items: center;
+}
+.lab-panel-body {
+  min-width: 0;
+}
+.lab-panel {
+  min-width: 0;
+}
+.btn-cyan {
+  background: #008697;
+}

@@ -5,9 +5,10 @@
 
 (() => {
   "use strict";
+  if (App.blocked) return;
 
-  const STORAGE_KEY_HISTORY = "datalesson_sql_history_v1";
-  const STORAGE_KEY_PROGRESS = "datalesson_sql_progress_v1";
+  const STORAGE_KEY_HISTORY = App.userKey("datalesson_sql_history_v1");
+  const STORAGE_KEY_PROGRESS = App.userKey("datalesson_sql_progress_v1");
   const DATASET_URL = "../../assets/data/sql-sample.json";
 
   // Dữ liệu dự phòng khớp assets/data/sql-sample.json (khi mở không qua Live Server)
@@ -175,13 +176,14 @@
   };
 
   function notify(message, type = "info") {
-    if (typeof DL.showToast === "function") {
+    if (!App.prefs.silent && typeof DL.showToast === "function") {
       DL.showToast(message, type);
     }
   }
 
   let dataset = null;
-  let currentChallenge = CHALLENGES[1];
+  const requestedId = new URLSearchParams(location.search).get("challenge");
+  let currentChallenge = CHALLENGES.find((item) => item.id === requestedId) || CHALLENGES[1];
   let hintLevel = 0;
 
   // ---------- 2. Quản lý tiến độ (Level / XP / Streak) ----------
@@ -482,7 +484,7 @@
     const vals = rows
       .map((r) => resolveValue(r, item.aggTarget))
       .filter((v) => typeof v === "number" && !Number.isNaN(v));
-    if (!vals.length) return 0;
+    if (!vals.length) return null;
     if (item.agg === "SUM") return Number(vals.reduce((a, b) => a + b, 0).toFixed(2));
     if (item.agg === "AVG") return Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2));
     if (item.agg === "MIN") return Math.min(...vals);
@@ -554,7 +556,12 @@
     for (let i = 0; i < positions.length; i++) {
       const cur = positions[i];
       const nextIdx = i + 1 < positions.length ? positions[i + 1].index : afterFrom.length;
-      clauses[cur.key] = afterFrom.slice(cur.end, nextIdx).trim();
+      const value = afterFrom.slice(cur.end, nextIdx).trim();
+      if (!value) throw new Error("Thiếu biểu thức sau " + cur.key);
+      if (i && Object.keys(clauses).indexOf(cur.key) <= Object.keys(clauses).indexOf(positions[i - 1].key)) {
+        throw new Error("Sai thứ tự hoặc lặp mệnh đề " + cur.key);
+      }
+      clauses[cur.key] = value;
     }
 
     if (clauses.HAVING) {
@@ -644,6 +651,9 @@
     }
 
     const selectItems = parseSelectItems(clauses.SELECT);
+    if (!selectItems.length || /,\s*$|^,|,\s*,/.test(selectClause)) {
+      throw new Error("Danh sách cột SELECT không hợp lệ.");
+    }
     const hasAggregate = selectItems.some((item) => item.agg !== null);
 
     // Đánh giá WHERE trên mọi dòng để vẽ Stream Machine (xanh = giữ, đỏ = bị loại)
@@ -662,6 +672,11 @@
         ? splitOutsideQuotesAndParens(clauses["GROUP BY"], ",")
         : [];
 
+      for (const item of selectItems) {
+        if (!item.agg && !groupCols.some(col => col.toLowerCase() === item.expr.toLowerCase())) {
+          throw new Error("Cột " + item.expr + " cần có trong GROUP BY hoặc dùng hàm gộp.");
+        }
+      }
       const groups = new Map();
       for (const rw of matchedWraps) {
         const keyTuple = groupCols.map((col) => resolveValue(rw, col));
@@ -738,7 +753,10 @@
         : orderMatch[1];
       const dir = (orderMatch[2] || "ASC").toUpperCase() === "DESC" ? -1 : 1;
 
-      resultRows.sort((a, b) => {
+      if (resultRows.length && !Object.keys(resultRows[0]).some(k => k.toLowerCase() === targetCol.toLowerCase())) {
+          throw new Error("Bản mô phỏng yêu cầu ORDER BY dùng tên cột hoặc bí danh có trong kết quả SELECT.");
+        }
+        resultRows.sort((a, b) => {
         const kA = Object.keys(a).find((k) => k.toLowerCase() === targetCol.toLowerCase());
         const kB = Object.keys(b).find((k) => k.toLowerCase() === targetCol.toLowerCase());
         const va = kA ? a[kA] : "";
@@ -992,9 +1010,12 @@
   }
 
   function pushHistory(sql, status, rowCount) {
+    const log = App.db.sqlQueries;
+    log.unshift({id:App.id(log), userId: App.me.id, sql, status, rowCount, executedAt:new Date().toISOString()});
+    App.persist();
     const history = store.get(STORAGE_KEY_HISTORY, []);
     history.unshift({
-      sql: sql.trim().replace(/\s+/g, " "),
+      sql: sql.trim(),
       status,
       rowCount,
       executedAt: new Date().toLocaleTimeString("vi-VN")
@@ -1017,6 +1038,7 @@
       if (saveHistory) pushHistory(sql, "success", result.resultRows.length);
       return result;
     } catch (err) {
+      $("explain-content").textContent = "Sửa truy vấn để xem giải thích.";
       $("stream-summary-badge").className = "badge badge-danger";
       $("stream-summary-badge").textContent = "Lỗi SQL";
       $("stream-container").innerHTML = `
@@ -1050,6 +1072,10 @@
     if (!userRes) return;
 
     const expectedRes = executeSql(currentChallenge.expectedSql);
+    if (!expectedRes.resultRows.length) {
+      showBanner("warning", "Dataset hiện tại không có dòng đáp án. Hãy kiểm tra dữ liệu mẫu trước khi chấm.");
+      return;
+    }
     const sameRowCount = userRes.resultRows.length === expectedRes.resultRows.length;
     const userColCount = userRes.resultRows.length
       ? Object.keys(userRes.resultRows[0]).length
@@ -1064,11 +1090,16 @@
       normalizeRowsForCompare(userRes.resultRows) ===
         normalizeRowsForCompare(expectedRes.resultRows);
 
+    App.record(currentChallenge.title, "sql", 5, $("sql-input").value, isCorrect);
     if (isCorrect) {
       const prog = getProgress();
       let gained = 0;
       if (!prog.solvedIds.includes(currentChallenge.id)) {
         prog.solvedIds.push(currentChallenge.id);
+        const day = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
+        const today = day(new Date());
+        if (prog.lastDay !== today) prog.streak = prog.lastDay === today - 1 ? prog.streak + 1 : 1;
+        prog.lastDay = today;
         prog.xp += 100;
         gained = 100;
         store.set(STORAGE_KEY_PROGRESS, prog);
@@ -1119,6 +1150,12 @@
   // ---------- 6. Nạp dữ liệu & Khởi động ----------
   async function loadDataset() {
     const sourceBadge = $("dataset-source-badge");
+    if (App.db.customDataset || location.protocol === "file:") {
+      dataset = App.db.dataset;
+      sourceBadge.className = "badge badge-success";
+      sourceBadge.textContent = App.db.customDataset ? "Dataset của lớp" : "Dữ liệu mẫu nội bộ";
+      return;
+    }
     try {
       const res = await fetch(DATASET_URL, { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1134,6 +1171,7 @@
 
   async function init() {
     await loadDataset();
+    App.validateQuery = executeSql;
     renderErdSchema();
     renderHistory();
 
@@ -1146,8 +1184,13 @@
     $("sql-input").value = currentChallenge.starterSql;
     runCurrentSql({ saveHistory: false });
 
+    const drafts = new Map();
     select.addEventListener("change", (e) => {
+      drafts.set(currentChallenge.id, $("sql-input").value);
       selectChallenge(e.target.value);
+      $("sql-input").value = drafts.get(currentChallenge.id) ?? currentChallenge.starterSql;
+      document.querySelectorAll(".erd-card.is-active").forEach(card => card.classList.remove("is-active"));
+      runCurrentSql({ saveHistory: false });
     });
 
     $("btn-load-sample").addEventListener("click", () => {
@@ -1176,6 +1219,8 @@
 
     $("btn-clear-history").addEventListener("click", () => {
       store.remove(STORAGE_KEY_HISTORY);
+      App.db.sqlQueries = App.db.sqlQueries.filter(q=>q.userId!==App.me.id);
+      App.persist();
       renderHistory();
       notify("Đã xóa lịch sử truy vấn.", "info");
     });

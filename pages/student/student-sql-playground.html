@@ -1,217 +1,218 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SQL Playground (Live Data Lab) — DataLesson</title>
-  <meta name="description" content="Thực hành truy vấn SQL trực quan trên 4 bảng dữ liệu giả lập (students, courses, enrollments, grades) với mô phỏng dòng chảy dữ liệu xanh–đỏ và giải thích từng mệnh đề.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/style.css">
-  <link rel="stylesheet" href="../../css/responsive.css">
-  <script src="../../js/main.js" defer></script>
-  <script src="../../js/modules/sql-playground.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SQL Playground (Live Data Lab) — DataLesson</title>
+    <meta
+      name="description"
+      content="Thực hành truy vấn SQL trực quan trên 4 bảng dữ liệu giả lập (students, courses, enrollments, grades) với mô phỏng dòng chảy dữ liệu xanh–đỏ và giải thích từng mệnh đề."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/responsive.css" />
+    <link rel="stylesheet" href="../../css/study/quest-lab.css" />
+    <script defer src="../../js/study/seed.js"></script>
+    <script defer src="../../js/study/api.js"></script>
+    <script defer src="../../js/study/quest.js"></script>
+    <script defer src="../../js/study/learning.js"></script>
+    <script src="../../js/main.js" defer></script>
+    <script src="../../js/modules/sql-playground.js" defer></script>
+    <link rel="stylesheet" href="../../css/study/portal.css" />
+    <link rel="stylesheet" href="../../css/study/tutor.css" />
+    <script defer src="../../js/study/ai-rules.js"></script>
+    <script defer src="../../js/study/ai-panel.js"></script>
+    <link rel="stylesheet" href="../../css/study/study.css" />
+    <script defer src="../../js/study/study.js"></script>
+  </head>
+  <body data-view="sql">
+    <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
 
-  <div class="app-shell">
-    <!-- Sidebar khu vực Sinh viên -->
-    <aside id="student-sidebar" class="sidebar" aria-label="Điều hướng khu vực sinh viên">
-      <div class="sidebar-header">
-        <a class="brand" href="../../index.html" aria-label="DataLesson — Về trang chủ">
-          <span class="brand-logo" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
-              <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
-              <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"></path>
-            </svg>
-          </span>
-          <span>DataLesson</span>
-        </a>
-      </div>
-
-      <nav class="sidebar-nav" aria-label="Danh mục học tập">
-        <a class="sidebar-link" href="student-dashboard.html">Bảng điều khiển</a>
-        <a class="sidebar-link" href="student-lesson-library.html">Thư viện &amp; Flashcard</a>
-        <a class="sidebar-link" href="student-er-diagram-editor.html">ER Diagram Editor</a>
-        <a class="sidebar-link" href="student-sql-playground.html" aria-current="page">SQL Playground</a>
-        <a class="sidebar-link" href="student-normalization-exercise.html">Bài tập chuẩn hóa</a>
-        <a class="sidebar-link" href="../../index.html">← Về trang chủ</a>
-      </nav>
-    </aside>
-    <div class="sidebar-backdrop" aria-hidden="true"></div>
-
-    <!-- Khu vực nội dung chính -->
-    <div class="app-main">
-      <header class="topbar">
-        <div class="topbar-left">
-          <button
-            type="button"
-            class="nav-toggle"
-            aria-label="Mở menu bên"
-            aria-expanded="false"
-            aria-controls="student-sidebar"
-            data-sidebar-toggle>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-          </button>
-          <div>
-            <strong style="font-size: 0.95rem;">Phòng thí nghiệm SQL trực quan</strong>
-            <span id="dataset-source-badge" class="badge badge-loading" style="margin-left: 8px;">Đang tải dữ liệu...</span>
+    <div class="app-shell">
+      <div class="app-main">
+        <header>
+          <div class="wrap bar">
+            <a href="../../index.html" class="brand"
+              ><span class="logo"
+                ><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <ellipse cx="12" cy="5" rx="8" ry="3" />
+                  <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" /></svg></span
+              >DataLesson</a
+            >
+            <nav aria-label="Điều hướng"></nav>
+            <div id="account"></div>
+          </div>
+        </header>
+        <div class="lab-info">
+          <span id="dataset-source-badge" class="badge badge-loading" style="margin-left: 8px"
+            >Đang tải dữ liệu...</span
+          >
+          <div class="topbar-right">
+            <span class="xp-pill xp-pill--violet" id="hud-level"
+              >Level 1 · <span id="hud-xp">0</span> XP</span
+            >
+            <span class="xp-pill xp-pill--gold" id="hud-streak"
+              >Chuỗi <span id="hud-streak-count">1</span> ngày</span
+            >
           </div>
         </div>
 
-        <div class="topbar-right">
-          <span class="xp-pill xp-pill--violet" id="hud-level">Level 1 · <span id="hud-xp">0</span> XP</span>
-          <span class="xp-pill xp-pill--gold" id="hud-streak">Chuỗi <span id="hud-streak-count">1</span> ngày</span>
-        </div>
-      </header>
-
-      <main id="main-content" class="page-content">
-        <div class="page-header">
-          <div>
-            <h1 class="page-title">SQL Playground — Live Data Lab</h1>
-            <p class="text-muted text-sm" style="margin-bottom: 0;">
-              Thực hành <span class="code-inline">SELECT</span>, <span class="code-inline">DISTINCT</span>,
-              <span class="code-inline">JOIN</span>, <span class="code-inline">WHERE</span>,
-              <span class="code-inline">GROUP BY</span>, <span class="code-inline">ORDER BY</span>,
-              <span class="code-inline">LIMIT</span> và quan sát trực tiếp dòng khớp / bị loại.
-            </p>
-          </div>
-          <span id="challenge-status-badge" class="badge badge-info">Đang làm</span>
-        </div>
-
-        <!-- Thanh chọn thử thách SQL -->
-        <section class="challenge-bar" aria-label="Chọn bài tập thực hành SQL">
-          <div class="challenge-select-wrap">
-            <label for="challenge-select" class="form-label">Chọn nhiệm vụ thực hành</label>
-            <select id="challenge-select" class="form-control"></select>
-            <p id="challenge-prompt" class="challenge-prompt"></p>
-          </div>
-          <div class="flex gap-2">
-            <button type="button" class="btn btn-outline btn-sm" id="btn-load-sample">Chèn câu mẫu</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-progress">Đặt lại tiến độ</button>
-          </div>
-        </section>
-
-        <!-- Lưới chính Live Data Lab -->
-        <div class="lab-grid">
-          <!-- CỘT TRÁI: Interactive ERD / Lược đồ 4 bảng mẫu -->
-          <section class="lab-panel" aria-labelledby="erd-heading">
-            <div class="lab-panel-header">
-              <h2 id="erd-heading" class="lab-panel-title">Lược đồ ERD (4 bảng mẫu)</h2>
-              <span class="text-sm text-muted">Nhấn bảng để xem</span>
-            </div>
-            <div class="lab-panel-body">
-              <div id="erd-schema-list" class="erd-list">
-                <div class="state-box state-box--loading">
-                  <div class="spinner" aria-hidden="true"></div>
-                  <span>Đang nạp cấu trúc bảng...</span>
+        <main id="main-content" class="page-content">
+          <div class="adventure">
+            <section class="challenge-bar" aria-label="Chọn bài tập thực hành SQL">
+              <div class="challenge-select-wrap">
+                <div class="page-header">
+                  <h1 class="page-title">SQL Playground</h1>
+                  <span id="challenge-status-badge" class="badge badge-info">Đang làm</span>
                 </div>
+                <label for="challenge-select" class="form-label">Chọn nhiệm vụ thực hành</label>
+                <select id="challenge-select" class="form-control"></select>
+                <p id="challenge-prompt" class="challenge-prompt"></p>
               </div>
-
-              <div class="erd-relations">
-                <strong>Liên kết khóa (PK → FK):</strong>
-                <ul class="erd-rel-list">
-                  <li>students.id → enrollments.studentId (1–n)</li>
-                  <li>courses.id → enrollments.courseId (1–n)</li>
-                  <li>enrollments.id → grades.enrollmentId (1–1)</li>
-                </ul>
-              </div>
-
-              <div class="flex gap-2 mt-2" style="flex-wrap: wrap;">
-                <span class="key-badge key-badge--pk">PK</span>
-                <span class="text-sm text-muted">Khóa chính</span>
-                <span class="key-badge key-badge--fk">FK</span>
-                <span class="text-sm text-muted">Khóa ngoại</span>
-              </div>
-            </div>
-          </section>
-
-          <!-- CỘT PHẢI: Mô phỏng dòng chảy -> SQL Editor -> Giải thích -> Lịch sử -->
-          <div class="lab-main-stack">
-            <!-- 1. Mô phỏng dòng chảy dữ liệu (Live Data Stream Machine) -->
-            <section class="lab-panel" aria-labelledby="stream-heading">
-              <div class="lab-panel-header">
-                <h2 id="stream-heading" class="lab-panel-title">Mô phỏng dòng chảy dữ liệu (Live Data Stream Machine)</h2>
-                <span id="stream-summary-badge" class="badge badge-loading">Chưa chạy</span>
-              </div>
-              <div class="lab-panel-body" id="stream-container">
-                <div class="state-box state-box--empty">
-                  <span>Nhấn <strong>Chạy thử</strong> để xem dữ liệu đi qua bộ lọc và tách dòng xanh (khớp) / đỏ (bị loại).</span>
-                </div>
+              <div class="flex gap-2">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-load-sample">
+                  Chèn câu mẫu
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-progress">
+                  Đặt lại tiến độ
+                </button>
               </div>
             </section>
 
-            <!-- 2. SQL Code Editor -->
-            <section class="lab-panel" aria-labelledby="editor-heading">
+            <!-- Lưới chính Live Data Lab -->
+          </div>
+          <h2 class="lab-heading">Phòng thực hành SQL</h2>
+          <div class="lab-grid">
+            <!-- CỘT TRÁI: Lược đồ dữ liệu / Lược đồ 4 bảng mẫu -->
+            <section class="lab-panel" aria-labelledby="erd-heading">
               <div class="lab-panel-header">
-                <h2 id="editor-heading" class="lab-panel-title">SQL Code Editor (Fira Code)</h2>
-                <span class="text-sm text-muted">Phím tắt: <span class="code-inline">Ctrl + Enter</span> để chạy</span>
+                <h2 id="erd-heading" class="lab-panel-title">Lược đồ dữ liệu</h2>
+                <span class="text-sm text-muted">Chọn bảng để chạy SELECT *</span>
               </div>
               <div class="lab-panel-body">
-                <label for="sql-input" class="sr-only">Nhập câu lệnh SQL</label>
-                <textarea
-                  id="sql-input"
-                  class="sql-editor"
-                  spellcheck="false"
-                  placeholder="Ví dụ: SELECT name, class, gpa FROM students WHERE class = 'CNTT1';"></textarea>
-
-                <div class="editor-toolbar">
-                  <div class="editor-actions">
-                    <button type="button" class="btn btn-cyan" id="btn-run-sql">▶ Chạy thử</button>
-                    <button type="button" class="btn btn-primary" id="btn-submit-sql">✓ Nộp bài (+100 XP)</button>
-                    <button type="button" class="btn btn-outline" id="btn-hint-sql">Gợi ý (0/3)</button>
+                <div id="erd-schema-list" class="erd-list">
+                  <div class="state-box state-box--loading">
+                    <div class="spinner" aria-hidden="true"></div>
+                    <span>Đang nạp cấu trúc bảng...</span>
                   </div>
-                  <button
-                    type="button"
-                    class="btn btn-ghost btn-sm"
-                    id="btn-toggle-explain"
-                    aria-expanded="true"
-                    aria-controls="explain-panel">
-                    Ẩn giải thích mệnh đề
+                </div>
+
+                <div class="erd-relations">
+                  <strong>Liên kết khóa (PK → FK):</strong>
+                  <ul class="erd-rel-list">
+                    <li>students.id → enrollments.studentId (1–n)</li>
+                    <li>courses.id → enrollments.courseId (1–n)</li>
+                    <li>enrollments.id → grades.enrollmentId (1–1)</li>
+                  </ul>
+                </div>
+
+                <div class="flex gap-2 mt-2" style="flex-wrap: wrap">
+                  <span class="key-badge key-badge--pk">PK</span>
+                  <span class="text-sm text-muted">Khóa chính</span>
+                  <span class="key-badge key-badge--fk">FK</span>
+                  <span class="text-sm text-muted">Khóa ngoại</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- CỘT PHẢI: Mô phỏng dòng chảy -> SQL Editor -> Giải thích -> Lịch sử -->
+            <div class="lab-main-stack">
+              <section class="lab-panel" aria-labelledby="editor-heading">
+                <div class="lab-panel-header">
+                  <h2 id="editor-heading" class="lab-panel-title">Trình soạn SQL</h2>
+                  <span class="text-sm text-muted"
+                    >Phím tắt: <span class="code-inline">Ctrl + Enter</span> để chạy</span
+                  >
+                </div>
+                <div class="lab-panel-body">
+                  <label for="sql-input" class="sr-only">Nhập câu lệnh SQL</label>
+                  <textarea
+                    rows="7"
+                    id="sql-input"
+                    spellcheck="false"
+                    class="sql-editor"
+                    placeholder="Ví dụ: SELECT name, class, gpa FROM students WHERE class = 'CNTT1';"
+                  ></textarea>
+
+                  <div class="editor-toolbar">
+                    <div class="editor-actions">
+                      <button type="button" class="btn btn-cyan" id="btn-run-sql">▶ Chạy thử</button>
+                      <button type="button" class="btn btn-primary" id="btn-submit-sql">
+                        ✓ Nộp bài (+100 XP)
+                      </button>
+                      <button type="button" class="btn btn-outline" id="btn-hint-sql">Gợi ý (0/3)</button>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn btn-ghost btn-sm"
+                      id="btn-toggle-explain"
+                      aria-expanded="true"
+                      aria-controls="explain-panel"
+                    >
+                      Ẩn giải thích mệnh đề
+                    </button>
+                  </div>
+
+                  <!-- Banner phản hồi kết quả / lỗi / chấm điểm -->
+                  <div id="feedback-banner" role="status" aria-live="polite" hidden></div>
+
+                  <!-- Hộp gợi ý 3 mức -->
+                  <div id="hint-container" class="hint-box" hidden></div>
+                </div>
+              </section>
+              <!-- 1. Mô phỏng dòng chảy dữ liệu -->
+              <section class="lab-panel" aria-labelledby="stream-heading">
+                <div class="lab-panel-header">
+                  <h2 id="stream-heading" class="lab-panel-title">Mô phỏng dòng chảy dữ liệu</h2>
+                  <span id="stream-summary-badge" class="badge badge-loading">Chưa chạy</span>
+                </div>
+                <div class="lab-panel-body" id="stream-container">
+                  <div class="state-box state-box--empty">
+                    <span
+                      >Nhấn <strong>Chạy thử</strong> để xem dữ liệu đi qua bộ lọc và tách dòng xanh (khớp) /
+                      đỏ (bị loại).</span
+                    >
+                  </div>
+                </div>
+              </section>
+
+              <!-- 2. Trình soạn SQL -->
+
+              <!-- 3. Giải thích từng mệnh đề -->
+              <section class="lab-panel" id="explain-panel" aria-labelledby="explain-heading">
+                <div class="lab-panel-header">
+                  <h2 id="explain-heading" class="lab-panel-title">Giải thích từng mệnh đề</h2>
+                </div>
+                <div class="lab-panel-body" id="explain-content">
+                  <p class="text-sm text-muted" style="margin-bottom: 0">
+                    Chạy một câu truy vấn để hệ thống tách và giải thích ý nghĩa từng mệnh đề SQL.
+                  </p>
+                </div>
+              </section>
+
+              <!-- 4. Lịch sử truy vấn -->
+              <section class="lab-panel" aria-labelledby="history-heading">
+                <div class="lab-panel-header">
+                  <h2 id="history-heading" class="lab-panel-title">Lịch sử truy vấn</h2>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-history">
+                    Xóa lịch sử
                   </button>
                 </div>
-
-                <!-- Banner phản hồi kết quả / lỗi / chấm điểm -->
-                <div id="feedback-banner" role="status" aria-live="polite" hidden></div>
-
-                <!-- Hộp gợi ý 3 mức -->
-                <div id="hint-container" class="hint-box" hidden></div>
-              </div>
-            </section>
-
-            <!-- 3. Giải thích từng mệnh đề -->
-            <section class="lab-panel" id="explain-panel" aria-labelledby="explain-heading">
-              <div class="lab-panel-header">
-                <h2 id="explain-heading" class="lab-panel-title">Giải thích từng mệnh đề</h2>
-              </div>
-              <div class="lab-panel-body" id="explain-content">
-                <p class="text-sm text-muted" style="margin-bottom: 0;">Chạy một câu truy vấn để hệ thống tách và giải thích ý nghĩa từng mệnh đề SQL.</p>
-              </div>
-            </section>
-
-            <!-- 4. Lịch sử truy vấn (LocalStorage) -->
-            <section class="lab-panel" aria-labelledby="history-heading">
-              <div class="lab-panel-header">
-                <h2 id="history-heading" class="lab-panel-title">Lịch sử truy vấn (LocalStorage)</h2>
-                <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-history">Xóa lịch sử</button>
-              </div>
-              <div class="lab-panel-body" id="history-content">
-                <div class="state-box state-box--empty">
-                  <span>Chưa có truy vấn nào được lưu trong phiên này.</span>
+                <div class="lab-panel-body" id="history-content">
+                  <div class="state-box state-box--empty">
+                    <span>Chưa có truy vấn nào được lưu trong phiên này.</span>
+                  </div>
                 </div>
-              </div>
-            </section>
+              </section>
+            </div>
           </div>
-        </div>
-      </main>
+        </main>
+      </div>
     </div>
-  </div>
-</body>
+  </body>
 </html>
