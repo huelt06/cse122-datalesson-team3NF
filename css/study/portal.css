@@ -1,0 +1,303 @@
+.jump {
+  position: fixed;
+  top: -120px;
+  left: 10px;
+  z-index: 12;
+  background: white;
+  padding: 12px;
+}
+.jump:focus {
+  top: 0;
+}
+:focus-visible {
+  outline: 3px solid #3688ea;
+  outline-offset: 3px;
+}
+#account {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  min-width: 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #245cbe;
+}
+#account summary {
+  max-width: 190px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: #edf3ff;
+  border-radius: 9px;
+  padding: 10px 14px;
+}
+#account details > div {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 215px;
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px #14235024;
+  z-index: 5;
+}
+#toast-app {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  box-shadow: 0 5px 28px #1d314725;
+  max-width: 90vw;
+  padding: 14px 18px;
+  z-index: 100;
+}
+.fields,
+.fields label {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.fields label {
+  gap: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #435370;
+}
+.fields {
+  margin: 12px 0 20px;
+}
+.fields button {
+  justify-self: start;
+}
+.fields :is(select, input, textarea),
+#definitions {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font-weight: 400;
+}
+textarea {
+  font: inherit;
+  line-height: 1.55;
+  padding: 12px;
+  border-radius: 9px;
+  border: 1px solid #dfe6f0;
+  resize: vertical;
+  color: #172338;
+}
+#workspace > .panel + .panel,
+#manage > .panel,
+#library,
+.reading,
+.handin,
+#learning section,
+#lessons,
+#entities details[open],
+#slide pre {
+  margin-block: 18px;
+}
+.metrics {
+  margin: 0 0 20px;
+}
+.metrics strong {
+  font-size: 26px;
+  display: block;
+  margin-top: 8px;
+}
+.reading {
+  background: #f7f9fd;
+  border: 1px solid #e0e7f2;
+  padding: 16px;
+  border-radius: 10px;
+}
+.reading p,
+#question,
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+pre {
+  background: #f2f6ff;
+  padding: 14px;
+  border-left: 4px solid #8856d4;
+  font:
+    14px/1.6 Consolas,
+    monospace;
+}
+td,
+th {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 96px;
+}
+td:first-child {
+  min-width: 142px;
+}
+td:last-child {
+  min-width: 125px;
+}
+td button {
+  margin: 2px;
+}
+td :is(.ok, .bad, .gold, .violet) {
+  display: inline-block;
+}
+#slide td,
+#slide th {
+  min-width: auto;
+  white-space: nowrap;
+}
+#board .entity {
+  max-height: 186px;
+  overflow: auto;
+}
+#board .entity div,
+#board .entity b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#workspace .row input {
+  min-width: 0;
+}
+#learning {
+  margin-bottom: 25px;
+}
+
+#manage textarea[name="json"] {
+  min-height: 380px;
+  font:
+    14px/1.55 Consolas,
+    monospace;
+}
+#library > h2 {
+  margin: 25px auto 12px;
+}
+.empty {
+  padding: 18px;
+  background: #f6f9fc;
+  border-radius: 10px;
+}
+.large body,
+.large input,
+.large button,
+.large a,
+.large select,
+.large table,
+.large textarea,
+.large label {
+  font-size: 18px;
+}
+body[data-view="sql"] .handin {
+  background: white;
+  border: 1px solid #dde4ee;
+  padding: 20px;
+  border-radius: 14px;
+}
+body[data-view="sql"] .handin :is(select, button) {
+  font: inherit;
+  border-radius: 8px;
+  padding: 8px 12px;
+  border: 1px solid #dee5ef;
+  cursor: pointer;
+}
+body[data-view="sql"] .handin button {
+  background: #225ed9;
+  color: white;
+}
+body[data-view="sql"] .handin button:disabled {
+  opacity: 0.5;
+}
+body[data-view="sql"] .handin .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+body[data-view="sql"] #response {
+  color: #155640;
+}
+@media (max-width: 1150px) {
+  .bar {
+    padding-block: 12px;
+  }
+  .bar nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metrics .panel {
+    padding: 12px;
+  }
+  .metrics span {
+    font-size: 12px;
+  }
+  .metrics strong {
+    font-size: 20px;
+  }
+  .bar {
+    justify-content: center;
+  }
+  .bar nav {
+    gap: 2px;
+  }
+  #account summary {
+    max-width: 135px;
+  }
+  #account details > div {
+    right: 0;
+  }
+  .bar nav a {
+    padding: 6px;
+  }
+  .fields button {
+    max-width: 100%;
+  }
+  .fields .actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  #slide td,
+  #slide th {
+    font-size: 12px;
+  }
+  .bar .brand {
+    font-size: 16px;
+  }
+}
+@media (max-width: 410px) {
+  #account details > div {
+    right: -12px;
+    min-width: 184px;
+  }
+  .row {
+    gap: 10px;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+#slide td.violet,
+#slide th.violet {
+  background: #efe6ff;
+}
+#slide td.gold,
+#slide th.gold {
+  background: #fff4cd;
+}
+#account .btn.soft {
+  background: #edf3ff;
+  color: #245cbe;
+}
