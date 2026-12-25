@@ -287,4 +287,136 @@
   .footer-bottom {
     flex-direction: column;
   }
+
+  .teacher-page .stat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 7. Teacher Workspace (css/teacher.css) ---------- */
+@media (max-width: 1180px) {
+  .teacher-grid--dash,
+  .analysis-grid,
+  .teacher-grid--grading {
+    grid-template-columns: 1fr;
+  }
+
+  .submission-list {
+    max-height: 360px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .teacher-grid--schema,
+  .teacher-grid--split {
+    grid-template-columns: 1fr;
+  }
+
+  .exercise-grid,
+  .modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-card {
+    position: static;
+  }
+
+  .schema-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .teacher-page .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .teacher-hero {
+    padding: 18px;
+  }
+
+  .teacher-hero__actions {
+    width: 100%;
+  }
+
+  .decision-group {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-links {
+    grid-template-columns: 1fr;
+  }
+
+  .grading-head__side {
+    align-items: flex-start;
+  }
+
+  /* Hàng cột schema: tên + PK + xoá ở dòng 1, kiểu + FK ở dòng 2 */
+  .column-head {
+    display: none;
+  }
+
+  .column-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "name pk del"
+      "type fk fk";
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .column-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .col-fk {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .schema-list {
+    grid-template-columns: 1fr;
+  }
+
+  .exercise-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dl-modal__body {
+    padding: 14px;
+  }
+
+  .dl-modal__head,
+  .dl-modal__foot {
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .teacher-page .stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .teacher-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .teacher-hero__actions .btn,
+  .teacher-hero__actions .form-control {
+    width: 100%;
+  }
+
+  .queue-item__side {
+    width: 100%;
+    justify-content: space-between;
+  }
 }

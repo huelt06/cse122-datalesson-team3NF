@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phân tích lớp — DataLesson</title>
+  <meta name="description" content="So sánh kỹ năng ER, SQL và chuẩn hóa theo từng chương học.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/teacher.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/db-fallback.js" defer></script>
+  <script src="../../js/api.js" defer></script>
+  <script src="../../js/teacher-common.js" defer></script>
+  <script src="../../js/modules/teacher-class-analysis.js" defer></script>
+</head>
+<body class="teacher-page">
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <div class="app-shell">
+    <!-- Sidebar khu vực Giảng viên -->
+    <aside id="teacher-sidebar" class="sidebar" aria-label="Điều hướng khu vực giảng viên">
+      <div class="sidebar-header">
+        <a class="brand" href="../../index.html" aria-label="DataLesson — Về trang chủ">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+              <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
+              <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"></path>
+            </svg>
+          </span>
+          <span>DataLesson</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Công cụ giảng viên">
+        <span class="sidebar-section-label">Không gian giảng viên</span>
+        <a class="sidebar-link" href="teacher-dashboard.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+          </svg>
+          Bảng điều khiển
+        </a>
+        <a class="sidebar-link" href="teacher-schema-builder.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="7" height="6" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="6" rx="1"></rect>
+            <path d="M10 7h4v7"></path>
+          </svg>
+          Xây schema mẫu
+        </a>
+        <a class="sidebar-link" href="teacher-exercise-build.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
+          Xây bài tập
+        </a>
+        <a class="sidebar-link" href="teacher-grading.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          Chấm bài
+          <span class="sidebar-count" id="nav-pending-count" hidden></span>
+        </a>
+        <a class="sidebar-link" href="teacher-class-analysis.html" aria-current="page">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          Phân tích lớp
+        </a>
+        <span class="sidebar-section-label">Liên kết</span>
+        <a class="sidebar-link" href="../../index.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 14 4 9 9 4"></polyline>
+            <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+          </svg>
+          Về trang chủ
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <span class="avatar avatar--gold" aria-hidden="true">TQ</span>
+        <div>
+          <strong>TS. Nguyễn Minh Quân</strong>
+          <span>Giảng viên · CSE201</span>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Khu vực nội dung chính -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="nav-toggle"
+            aria-label="Mở menu bên"
+            aria-expanded="false"
+            aria-controls="teacher-sidebar"
+            data-sidebar-toggle>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="topbar-heading">
+            <strong>Phân tích lớp</strong>
+            <span id="data-source-badge" class="badge badge-loading" aria-busy="true">Đang tải dữ liệu...</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="topbar-user">
+            <span class="avatar avatar--sm avatar--gold" aria-hidden="true">TQ</span>
+            TS. Nguyễn Minh Quân
+          </span>
+        </div>
+      </header>
+
+      <main id="main-content" class="page-content">
+        <section class="teacher-hero" aria-labelledby="page-title">
+          <div class="teacher-hero__content">
+            <span class="teacher-hero__eyebrow">Không gian giảng viên · CSE201</span>
+            <h1 id="page-title">Báo cáo năng lực theo lớp</h1>
+            <p>So sánh kỹ năng ER, SQL và chuẩn hóa theo từng chương học.</p>
+          </div>
+        </section>
+        <div id="teacher-content">
+          <div class="state-box state-box--loading" role="status"><div class="spinner" aria-hidden="true"></div>Đang tải dữ liệu…</div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
