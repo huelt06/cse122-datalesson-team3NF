@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Thư viện · DataLesson</title>
+    <link rel="stylesheet" href="../../css/study/overview.css" />
+    <script defer src="../../js/study/seed.js"></script>
+    <script defer src="../../js/study/api.js"></script>
+    <script defer src="../../js/study/quest.js"></script>
+    <script defer src="../../js/study/learning.js"></script>
+    <link rel="stylesheet" href="../../css/study/portal.css" />
+    <link rel="stylesheet" href="../../css/study/study.css" />
+    <script defer src="../../js/study/study.js"></script>
+  </head>
+  <body data-view="library">
+    <a class="jump" href="#main-content">Đến nội dung</a>
+    <header>
+      <div class="wrap bar">
+        <a href="../../index.html" class="brand"
+          ><span class="logo"
+            ><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <ellipse cx="12" cy="5" rx="8" ry="3" />
+              <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" /></svg></span
+          >DataLesson</a
+        >
+        <nav aria-label="Điều hướng"></nav>
+        <div id="account"></div>
+      </div>
+    </header>
+    <main class="wrap" id="main-content">
+      <div class="heading">
+        <small>Học viên　 /　 Thư viện</small>
+        <h1>Thư viện & thẻ ghi nhớ</h1>
+        <div class="quick-links">
+          <a href="#library">Bài giảng &amp; schema</a><a href="#cards">Thẻ ghi nhớ &amp; đố nhanh</a>
+        </div>
+      </div>
+      <div class="library-layout">
+        <div id="library"></div>
+        <section id="cards" class="panel narrow study-cards">
+          <div class="row">
+            <h2>Thẻ ghi nhớ</h2>
+            <span class="violet" id="card-position"></span>
+          </div>
+          <div class="row">
+            <label for="topic">Thuật ngữ</label
+            ><select id="topic"></select>
+          </div>
+          <button aria-live="polite" id="flash" class="grid"></button>
+          <div class="row">
+            <button class="soft" id="flip">Lật thẻ</button><button id="advance">Thẻ tiếp →</button>
+          </div>
+          <hr />
+          <h2>Đố nhanh</h2>
+          <label class="timer-option"
+            ><input type="checkbox" id="untimed" /> Luyện không giới hạn thời gian</label
+          ><button id="quiz">Bắt đầu · 15 giây</button>
+          <div id="answers"></div>
+          <p role="status" id="result"></p>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">DataLesson　·　CSE122　/　Team 3NF</footer>
+  </body>
+</html>
