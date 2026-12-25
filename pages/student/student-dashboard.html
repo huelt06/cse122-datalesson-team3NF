@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Góc học tập · DataLesson</title>
+    <link rel="stylesheet" href="../../css/study/overview.css" />
+    <script defer src="../../js/study/seed.js"></script>
+    <script defer src="../../js/study/api.js"></script>
+    <script defer src="../../js/study/quest.js"></script>
+    <script defer src="../../js/study/learning.js"></script>
+    <link rel="stylesheet" href="../../css/study/portal.css" />
+    <link rel="stylesheet" href="../../css/study/study.css" />
+    <script defer src="../../js/study/study.js"></script>
+  </head>
+  <body data-view="student">
+    <a class="jump" href="#main-content">Đến nội dung</a>
+    <header>
+      <div class="wrap bar">
+        <a href="../../index.html" class="brand"
+          ><span class="logo"
+            ><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <ellipse cx="12" cy="5" rx="8" ry="3" />
+              <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" /></svg></span
+          >DataLesson</a
+        >
+        <nav aria-label="Điều hướng"></nav>
+        <div id="account"></div>
+      </div>
+    </header>
+    <main class="wrap" id="main-content">
+      <div class="heading">
+        <small>Học viên　 /　 Cơ sở dữ liệu</small>
+        <h1>Góc học tập</h1>
+        <div class="quick-links">
+          <a href="#learning">Bài tập & điểm</a><a href="#practice">Phòng thực hành</a>
+        </div>
+      </div>
+      <div class="split">
+        <section class="panel">
+          <h2>Bản đồ chinh phục</h2>
+          <div class="route">
+            <img src="../../assets/quest-map.svg" alt="Lộ trình học từ sơ đồ ER đến SQL" /><a
+              title="Sơ đồ ER"
+              aria-label="Sơ đồ ER"
+              href="student-er-diagram-editor.html"
+            ></a
+            ><a title="Khóa và quan hệ" aria-label="Khóa và quan hệ" href="student-lesson-library.html"></a
+            ><a title="Chuẩn hóa" aria-label="Chuẩn hóa" href="student-normalization-exercise.html"></a
+            ><a
+              title="Ôn đại số quan hệ"
+              aria-label="Ôn đại số quan hệ"
+              href="student-lesson-library.html?topic=4"
+            ></a
+            ><a title="SQL" aria-label="SQL" href="student-sql-playground.html"></a>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="row">
+            <h2>Tiến độ SQL</h2>
+            <span id="xp" class="tag"></span>
+          </div>
+          <div class="progress-block">
+            <div id="progress-label"></div>
+            <progress id="sql-progress" aria-labelledby="progress-label" max="3" value="0"></progress>
+          </div>
+          <div id="missions"></div>
+          <div id="assigned"></div>
+          <p id="bonus"></p>
+        </section>
+      </div>
+      <div id="learning"></div>
+      <h2 id="practice">Phòng thực hành</h2>
+      <div class="modules">
+        <a href="../../pages/student/student-er-diagram-editor.html" class="panel module"
+          ><span class="icon"
+            ><svg
+              viewBox="0 0 24 24"
+              width="25"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            >
+              <path d="M4 4h6v6H4zM14 14h6v6h-6zM7 10v7h7" /></svg
+          ></span>
+          <h3>Sơ đồ ER <span aria-hidden="true">↗</span></h3>
+          <p>Di chuyển bảng và kết nối các thực thể.</p></a
+        ><a href="../../pages/student/student-sql-playground.html" class="panel module"
+          ><span class="icon"
+            ><svg
+              viewBox="0 0 24 24"
+              width="25"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            >
+              <path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18" /></svg
+          ></span>
+          <h3>SQL Playground <span aria-hidden="true">↗</span></h3>
+          <p>Viết truy vấn, xem dòng dữ liệu và nhận XP.</p></a
+        ><a href="../../pages/student/student-normalization-exercise.html" class="panel module"
+          ><span class="icon"
+            ><svg
+              viewBox="0 0 24 24"
+              width="25"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3L2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5" /></svg
+          ></span>
+          <h3>Chuẩn hóa <span aria-hidden="true">↗</span></h3>
+          <p>Tách bảng từng bước từ 1NF đến BCNF.</p></a
+        ><a href="../../pages/student/student-lesson-library.html" class="panel module"
+          ><span class="icon"
+            ><svg
+              viewBox="0 0 24 24"
+              width="25"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            >
+              <path d="M8 3h12v15H8zM4 6v15h12M11 8h6M11 12h4" /></svg
+          ></span>
+          <h3>Thư viện <span aria-hidden="true">↗</span></h3>
+          <p>Ôn thuật ngữ và thử sức với đố nhanh.</p></a
+        >
+      </div>
+    </main>
+    <footer class="wrap">DataLesson　·　CSE122　/　Team 3NF</footer>
+  </body>
+</html>
