@@ -1,291 +1,154 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DataLesson — Hệ thống hỗ trợ dạy và học Cơ sở dữ liệu</title>
-  <meta name="description" content="Học và thực hành môn Cơ sở dữ liệu trực quan: vẽ ER diagram kéo–thả, chạy thử SQL trên dữ liệu giả lập và mô phỏng chuẩn hóa 1NF–BCNF.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
-  <script src="js/main.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
-
-  <!-- Header & Điều hướng chính -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="DataLesson — Trang chủ">
-        <span class="brand-logo" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
-            <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
-            <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"></path>
-          </svg>
-        </span>
-        <span class="brand-text">DataLesson</span>
-      </a>
-
-      <button
-        type="button"
-        class="nav-toggle"
-        aria-label="Mở menu điều hướng"
-        aria-expanded="false"
-        aria-controls="primary-nav"
-        data-nav-toggle>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-
-      <nav id="primary-nav" class="site-nav" aria-label="Điều hướng chính">
-        <ul class="nav-list">
-          <li><a class="nav-link" href="index.html" aria-current="page">Trang chủ</a></li>
-          <li><a class="nav-link" href="pages/visitor/visitor-lesson-preview.html">Bài giảng mẫu</a></li>
-          <li><a class="nav-link" href="pages/visitor/visitor-topic-feedback.html">Góp ý chủ đề</a></li>
-        </ul>
-        <div class="nav-actions">
-          <a class="btn btn-outline btn-sm" href="pages/shared/login.html">Đăng nhập</a>
-          <a class="btn btn-primary btn-sm" href="pages/shared/register.html">Đăng ký</a>
-        </div>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <span class="badge badge-info">Học phần CSE122 · BTL-22 · Team 3NF</span>
-          <h1 id="hero-heading" class="hero-title">Học Cơ sở dữ liệu trực quan hơn, thực hành ngay trên trình duyệt</h1>
-          <p class="hero-desc">
-            DataLesson giúp giảng viên xây dựng học liệu và giúp sinh viên chuyển phát biểu nghiệp vụ thành ER diagram,
-            mô phỏng chuẩn hóa 1NF–BCNF và chạy thử truy vấn SQL trên dữ liệu giả lập an toàn.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="pages/student/student-sql-playground.html">Mở SQL Playground</a>
-            <a class="btn btn-outline" href="pages/visitor/visitor-lesson-preview.html">Xem bài giảng mẫu</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Trang chủ · DataLesson</title>
+    <link rel="stylesheet" href="css/study/overview.css" />
+    <script defer src="js/study/seed.js"></script>
+    <script defer src="js/study/api.js"></script>
+    <script defer src="js/study/quest.js"></script>
+    <script defer src="js/study/learning.js"></script>
+    <link rel="stylesheet" href="css/study/portal.css" />
+    <link rel="stylesheet" href="css/study/study.css" />
+    <script defer src="js/study/study.js"></script>
+  </head>
+  <body data-view="home">
+    <a class="jump" href="#main-content">Đến nội dung</a>
+    <header>
+      <div class="wrap bar">
+        <a href="index.html" class="brand"
+          ><span class="logo"
+            ><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <ellipse cx="12" cy="5" rx="8" ry="3" />
+              <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" /></svg></span
+          >DataLesson</a
+        >
+        <nav aria-label="Điều hướng"></nav>
+        <div id="account"></div>
+      </div>
+    </header>
+    <main class="wrap" id="main-content">
+      <section class="hero">
+        <div>
+          <small>DB QUEST · CƠ SỞ DỮ LIỆU</small>
+          <h1>Học cơ sở dữ liệu<br />qua <span>thực hành.</span></h1>
+          <p>Từ sơ đồ ER đến câu truy vấn SQL, học từng bước qua ví dụ và thực hành ngay trên trình duyệt.</p>
+          <div class="actions">
+            <a href="pages/student/student-dashboard.html" class="btn">Vào góc học tập →</a
+            ><a href="pages/visitor/visitor-lesson-preview.html" class="btn soft">Xem bài giảng mẫu</a>
           </div>
-          <p class="hero-note">Không cần cài đặt DBMS · Chạy thử trực tiếp bằng dữ liệu mẫu từ <code class="code-inline">sql-sample.json</code>.</p>
         </div>
-
-        <!-- Khung minh họa SQL Playground -->
-        <aside class="hero-preview" aria-label="Minh họa truy vấn mẫu trong SQL Playground">
-          <div class="preview-header">
-            <span class="preview-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </span>
-            <span>student-sql-playground.html</span>
+        <section class="demo panel" aria-label="Thử lọc dữ liệu SQL">
+          <div class="row">
+            <h2>Thử lọc dữ liệu</h2>
+            <label for="demo-class"
+              >Lớp
+              <select id="demo-class">
+                <option>CNTT1</option>
+                <option>CNTT2</option>
+                <option>ANM1</option>
+              </select></label
+            >
           </div>
-          <pre class="preview-code"><code><span class="kw">SELECT</span> s.name, c.title, g.score
-<span class="kw">FROM</span> students s
-<span class="kw">JOIN</span> enrollments e <span class="kw">ON</span> s.id = e.studentId
-<span class="kw">JOIN</span> courses c <span class="kw">ON</span> c.id = e.courseId
-<span class="kw">JOIN</span> grades g <span class="kw">ON</span> e.id = g.enrollmentId
-<span class="kw">WHERE</span> g.score &gt;= <span class="num">8.0</span>;</code></pre>
-          <div class="preview-result">
-            <div class="flex-between mb-2">
-              <span class="text-sm text-muted">Kết quả mẫu (2 bản ghi)</span>
-              <span class="badge badge-success">Thực thi thành công</span>
+          <div class="grid flow">
+            <div class="entity">
+              <b>students</b>
+              <div id="demo-source"></div>
             </div>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th scope="col">name</th>
-                    <th scope="col">title</th>
-                    <th scope="col">score</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Nguyễn Văn A</td>
-                    <td>Cơ sở dữ liệu</td>
-                    <td>8.5</td>
-                  </tr>
-                  <tr>
-                    <td>Phạm Thị D</td>
-                    <td>Cơ sở dữ liệu</td>
-                    <td>9.0</td>
-                  </tr>
-                </tbody>
-              </table>
+            <svg viewBox="0 0 120 216" preserveAspectRatio="none" aria-hidden="true">
+              <g id="paths" stroke-width="2.2" fill="none"></g>
+              <rect
+                x="35"
+                y="83"
+                width="50"
+                height="50"
+                rx="15"
+                fill="#f4efff"
+                stroke="#c6b3fc"
+                stroke-width="2"
+              />
+              <path
+                d="M46 97h28l-11 13v11l-6-3v-8Z"
+                stroke-linejoin="round"
+                fill="#a786f8"
+                stroke="#6537bf"
+                stroke-width="2"
+              />
+            </svg>
+            <div class="entity">
+              <b>Kết quả</b>
+              <div id="demo-output"></div>
             </div>
           </div>
-        </aside>
+          <code
+            ><strong>SELECT</strong> * <strong>FROM</strong> students<br /><strong>WHERE</strong> class =
+            <span id="condition"></span>;</code
+          >
+          <div class="flow-caption" role="status" id="flow-count"></div>
+        </section>
+      </section>
+      <h2>Phòng thực hành</h2>
+      <div class="modules">
+        <a href="pages/student/student-er-diagram-editor.html" class="panel module"
+          ><span class="icon"
+            ><svg
+              viewBox="0 0 24 24"
+              width="25"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            >
+              <path d="M4 4h6v6H4zM14 14h6v6h-6zM7 10v7h7" /></svg
+          ></span>
+          <h3>Sơ đồ ER <span aria-hidden="true">↗</span></h3>
+          <p>Di chuyển bảng và kết nối các thực thể.</p></a
+        ><a href="pages/student/student-sql-playground.html" class="panel module"
+          ><span class="icon"
+            ><svg
+              viewBox="0 0 24 24"
+              width="25"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            >
+              <path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18" /></svg
+          ></span>
+          <h3>SQL Playground <span aria-hidden="true">↗</span></h3>
+          <p>Viết truy vấn, xem dòng dữ liệu và nhận XP.</p></a
+        ><a href="pages/student/student-normalization-exercise.html" class="panel module"
+          ><span class="icon"
+            ><svg
+              viewBox="0 0 24 24"
+              width="25"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3L2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5" /></svg
+          ></span>
+          <h3>Chuẩn hóa <span aria-hidden="true">↗</span></h3>
+          <p>Tách bảng từng bước từ 1NF đến BCNF.</p></a
+        ><a href="pages/student/student-lesson-library.html" class="panel module"
+          ><span class="icon"
+            ><svg
+              viewBox="0 0 24 24"
+              width="25"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            >
+              <path d="M8 3h12v15H8zM4 6v15h12M11 8h6M11 12h4" /></svg
+          ></span>
+          <h3>Thư viện <span aria-hidden="true">↗</span></h3>
+          <p>Ôn thuật ngữ và thử sức với đố nhanh.</p></a
+        >
       </div>
-    </section>
-
-    <!-- 4 Công cụ truyền đạt kiến thức trực quan (Mục 11) -->
-    <section id="modules" class="section section-alt" aria-labelledby="modules-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Thực hành trọng tâm</span>
-          <h2 id="modules-heading" class="section-title">4 mô-đun học trực quan môn Cơ sở dữ liệu</h2>
-          <p class="section-desc">
-            Gắn trực tiếp với những phần dễ sai nhất khi học lý thuyết: thiết kế ER, phụ thuộc hàm, chuẩn hóa và câu lệnh SQL.
-          </p>
-        </div>
-
-        <div class="grid grid-4">
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="7" height="6" rx="1"></rect>
-                <rect x="14" y="14" width="7" height="6" rx="1"></rect>
-                <path d="M10 7h4v7"></path>
-              </svg>
-            </span>
-            <h3 class="card-title">ER Diagram Editor</h3>
-            <p class="card-text">Kéo–thả thực thể, kẻ đường quan hệ và chọn tỉ số bản số 1–n, n–m ngay trên vùng vẽ SVG.</p>
-            <a class="card-link" href="pages/student/student-er-diagram-editor.html">Vẽ lược đồ ER →</a>
-          </article>
-
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="4 17 10 11 4 5"></polyline>
-                <line x1="12" y1="19" x2="20" y2="19"></line>
-              </svg>
-            </span>
-            <h3 class="card-title">SQL Playground</h3>
-            <p class="card-text">Viết và chạy thử SELECT, JOIN, GROUP BY trên dữ liệu mẫu kèm giải thích từng mệnh đề.</p>
-            <a class="card-link" href="pages/student/student-sql-playground.html">Chạy thử SQL →</a>
-          </article>
-
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 6h16M4 12h10M4 18h6"></path>
-              </svg>
-            </span>
-            <h3 class="card-title">Chuẩn hóa từng bước</h3>
-            <p class="card-text">Tách quan hệ từ 1NF → 2NF → 3NF/BCNF có nút tiến/lùi, tô màu thuộc tính phụ thuộc và lý do tách.</p>
-            <a class="card-link" href="pages/student/student-normalization-exercise.html">Làm bài chuẩn hóa →</a>
-          </article>
-
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-              </svg>
-            </span>
-            <h3 class="card-title">Flashcard &amp; Đố nhanh</h3>
-            <p class="card-text">Ôn nhanh thuật ngữ khóa, bao đóng, phụ thuộc hàm với thẻ lật và câu hỏi trắc nghiệm đếm ngược.</p>
-            <a class="card-link" href="pages/student/student-lesson-library.html">Mở thư viện học →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quy trình học 3 bước -->
-    <section class="section" aria-labelledby="flow-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Cách sử dụng</span>
-          <h2 id="flow-heading" class="section-title">Từ lý thuyết trừu tượng đến bài nộp được phản hồi</h2>
-        </div>
-
-        <div class="steps-grid">
-          <article class="step-card">
-            <span class="step-num" aria-hidden="true">1</span>
-            <h3 class="card-title">Xem học liệu trực quan</h3>
-            <p class="card-text">Đọc bài giảng mẫu theo từng chương (ER, khóa, phụ thuộc hàm, chuẩn hóa, SQL) và ôn khái niệm bằng flashcard.</p>
-          </article>
-          <article class="step-card">
-            <span class="step-num" aria-hidden="true">2</span>
-            <h3 class="card-title">Thực hành trên công cụ tương tác</h3>
-            <p class="card-text">Tự vẽ lược đồ ER, kiểm tra câu truy vấn trên 4 bảng giả lập và thực hiện từng bước tách bảng chuẩn hóa.</p>
-          </article>
-          <article class="step-card">
-            <span class="step-num" aria-hidden="true">3</span>
-            <h3 class="card-title">Nộp bài và nhận nhận xét</h3>
-            <p class="card-text">Lưu nháp hoặc gửi bài tập để giảng viên chấm theo trạng thái Đang chờ / Đạt / Chưa đạt kèm góp ý lỗi thiết kế.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Cổng truy cập theo vai trò -->
-    <section id="roles" class="section section-alt" aria-labelledby="roles-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Cổng hệ thống</span>
-          <h2 id="roles-heading" class="section-title">Truy cập nhanh theo vai trò người dùng</h2>
-          <p class="section-desc">
-            DataLesson hỗ trợ đầy đủ 4 vai trò trên cùng một bộ dữ liệu mock API (<code class="code-inline">db.json</code>).
-          </p>
-        </div>
-
-        <div class="grid grid-4">
-          <article class="card">
-            <span class="badge badge-info role-tag">Khách</span>
-            <h3 class="card-title">Khám phá &amp; Góp ý</h3>
-            <p class="card-text">Xem bài giảng chuẩn hóa công khai và đề xuất chủ đề SQL/ER cần bổ sung.</p>
-            <a class="card-link" href="pages/visitor/visitor-lesson-preview.html">Xem thử ngay →</a>
-          </article>
-
-          <article class="card">
-            <span class="badge badge-success role-tag">Sinh viên</span>
-            <h3 class="card-title">Học tập &amp; Thực hành</h3>
-            <p class="card-text">Theo dõi tiến độ module, vẽ ER, chạy SQL Playground và nộp bài tập chuẩn hóa.</p>
-            <a class="card-link" href="pages/student/student-dashboard.html">Vào góc học tập →</a>
-          </article>
-
-          <article class="card">
-            <span class="badge badge-pending role-tag">Giảng viên</span>
-            <h3 class="card-title">Học liệu &amp; Chấm bài</h3>
-            <p class="card-text">Xây schema mẫu, tạo đề SQL/chuẩn hóa, duyệt bài nộp và xem báo cáo lớp.</p>
-            <a class="card-link" href="pages/teacher/teacher-dashboard.html">Mở trang giảng viên →</a>
-          </article>
-
-          <article class="card">
-            <span class="badge badge-disabled role-tag">Quản trị viên</span>
-            <h3 class="card-title">Quản trị hệ thống</h3>
-            <p class="card-text">Quản lý tài khoản SV/GV, phân quyền, cấu hình chương học và dataset mẫu.</p>
-            <a class="card-link" href="pages/admin/admin-dashboard.html">Mở trang Admin →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <p class="footer-title">DataLesson · CSE122 (BTL-22)</p>
-          <p>Nguyên mẫu Frontend hỗ trợ giảng dạy và học tập môn Cơ sở dữ liệu, thực hiện bởi nhóm 3 sinh viên (Team 3NF).</p>
-        </div>
-        <div>
-          <p class="footer-title">Học liệu</p>
-          <ul class="footer-links">
-            <li><a href="pages/visitor/visitor-lesson-preview.html">Xem thử bài giảng</a></li>
-            <li><a href="pages/student/student-lesson-library.html">Thư viện &amp; Flashcard</a></li>
-            <li><a href="pages/visitor/visitor-topic-feedback.html">Góp ý chủ đề</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="footer-title">Công cụ thực hành</p>
-          <ul class="footer-links">
-            <li><a href="pages/student/student-er-diagram-editor.html">ER Diagram Editor</a></li>
-            <li><a href="pages/student/student-sql-playground.html">SQL Playground</a></li>
-            <li><a href="pages/student/student-normalization-exercise.html">Bài tập chuẩn hóa</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 DataLesson — Team 3NF</span>
-        <span>Frontend nhiều vai trò · Mock API (JSON Server / LocalStorage)</span>
-      </div>
-    </div>
-  </footer>
-</body>
+    </main>
+    <footer class="wrap">DataLesson　·　CSE122　/　Team 3NF</footer>
+  </body>
 </html>
