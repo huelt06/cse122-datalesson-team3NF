@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sơ đồ ER · DataLesson</title>
+    <link rel="stylesheet" href="../../css/study/overview.css" />
+    <script defer src="../../js/study/seed.js"></script>
+    <script defer src="../../js/study/api.js"></script>
+    <script defer src="../../js/study/quest.js"></script>
+    <script defer src="../../js/study/learning.js"></script>
+    <link rel="stylesheet" href="../../css/study/portal.css" />
+    <link rel="stylesheet" href="../../css/study/tutor.css" />
+    <script defer src="../../js/study/ai-rules.js"></script>
+    <script defer src="../../js/study/ai-panel.js"></script>
+    <link rel="stylesheet" href="../../css/study/study.css" />
+    <script defer src="../../js/study/study.js"></script>
+  </head>
+  <body data-view="er">
+    <a class="jump" href="#main-content">Đến nội dung</a>
+    <header>
+      <div class="wrap bar">
+        <a href="../../index.html" class="brand"
+          ><span class="logo"
+            ><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <ellipse cx="12" cy="5" rx="8" ry="3" />
+              <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" /></svg></span
+          >DataLesson</a
+        >
+        <nav aria-label="Điều hướng"></nav>
+        <div id="account"></div>
+      </div>
+    </header>
+    <main class="wrap" id="main-content">
+      <div class="heading">
+        <small>Học viên　 /　 Thiết kế dữ liệu</small>
+        <h1>Sơ đồ thực thể – quan hệ</h1>
+      </div>
+      <section class="panel diagram-editor">
+        <div class="row">
+          <p>Kéo tiêu đề bảng hoặc dùng các phím mũi tên để di chuyển.</p>
+          <button id="restore" class="soft">Khôi phục mẫu</button>
+        </div>
+        <div id="entities"></div>
+        <div class="er-grid">
+          <div class="sheet">
+            <div class="row canvas-tools">
+              <div><span class="gold">PK</span> Khóa chính　<span class="violet">FK</span> Khóa ngoại</div>
+              <button class="soft" id="fit" aria-pressed="false">Vừa khung</button>
+            </div>
+            <div class="scroll" id="canvas-view" tabindex="0" aria-label="Vùng vẽ sơ đồ">
+              <div id="paper-size">
+                <div id="board" class="grid"><svg width="800" height="390"></svg></div>
+              </div>
+            </div>
+          </div>
+          <aside class="connect">
+            <h2>Liên kết bảng</h2>
+            <div class="actions">
+              <label for="source">Bảng nguồn</label
+              ><select aria-label="Bảng nguồn" id="source"></select
+              ><label for="type">Bản số</label
+              ><select aria-label="Bản số" id="type">
+                <option>1–n</option>
+                <option>1–1</option>
+                <option>n–m</option></select
+              ><label for="target">Bảng đích</label
+              ><select aria-label="Bảng đích" id="target"></select
+              ><button id="join">Nối bảng</button><button class="soft" id="remove">Bỏ liên kết</button
+              ><button id="save">Lưu bản vẽ</button>
+            </div>
+          </aside>
+        </div>
+        <p role="status" id="status"></p>
+      </section>
+    </main>
+    <footer class="wrap">DataLesson　·　CSE122　/　Team 3NF</footer>
+  </body>
+</html>
