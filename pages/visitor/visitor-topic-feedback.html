@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Góp ý chủ đề · DataLesson</title>
+    <link rel="stylesheet" href="../../css/study/overview.css" />
+    <script defer src="../../js/study/seed.js"></script>
+    <script defer src="../../js/study/api.js"></script>
+    <script defer src="../../js/study/feedback.js"></script>
+    <script defer src="../../js/study/quest.js"></script>
+    <script defer src="../../js/study/learning.js"></script>
+    <link rel="stylesheet" href="../../css/study/portal.css" />
+    <link rel="stylesheet" href="../../css/study/study.css" />
+    <script defer src="../../js/study/study.js"></script>
+  </head>
+  <body data-view="feedback">
+    <a class="jump" href="#main-content">Đến nội dung</a>
+    <header>
+      <div class="wrap bar">
+        <a href="../../index.html" class="brand"
+          ><span class="logo"
+            ><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <ellipse cx="12" cy="5" rx="8" ry="3" />
+              <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" /></svg></span
+          >DataLesson</a
+        >
+        <nav aria-label="Điều hướng"></nav>
+        <div id="account"></div>
+      </div>
+    </header>
+    <main class="wrap" id="main-content">
+      <div class="heading">
+        <small>Góc trao đổi</small>
+        <h1>Góp ý chủ đề</h1>
+      </div>
+      <div class="feedback-layout">
+        <aside class="idea">
+          <svg class="feedback-art" viewBox="0 0 340 158" aria-hidden="true">
+            <defs>
+              <linearGradient id="ink" x2="1" y2="1">
+                <stop stop-color="#5d96ff" />
+                <stop offset="1" stop-color="#264cc5" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M14 116Q90 139 169 110T326 103"
+              fill="none"
+              stroke="#a2b8ec"
+              stroke-width="2"
+              stroke-dasharray="5 6"
+            />
+            <g transform="translate(80 40) rotate(-9)">
+              <rect width="132" height="82" rx="19" fill="#afc8fa" y="5" />
+              <rect width="132" height="82" rx="19" fill="white" stroke="#a6bef9" />
+              <path
+                d="M20 24h80M20 41h91M20 58h52"
+                stroke="#8ca9ee"
+                stroke-width="7"
+                stroke-linecap="round"
+              />
+            </g>
+            <g transform="translate(165 48) rotate(7)">
+              <path
+                d="M0 15Q0 0 15 0H88Q103 0 103 15V48Q103 63 88 63H76L79 82 53 63H15Q0 63 0 48Z"
+                fill="url(#ink)"
+              />
+              <path d="M30 32h.1m21 0h.1m21 0h.1" stroke="white" stroke-width="11" stroke-linecap="round" />
+            </g>
+            <path
+              d="M47 36v25M35 48h24M265 14v17M257 22h17"
+              stroke="#f2ad32"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <circle cx="77" cy="118" r="18" fill="#029a79" />
+            <path d="M69 118l6 6 11-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+          </svg>
+          <h2>Bạn muốn học thêm gì?</h2>
+          <p>Chọn một gợi ý để bắt đầu, sau đó sửa nội dung theo nhu cầu của bạn.</p>
+          <div id="ideas">
+            <button data-category="ER">Vẽ quan hệ nhiều – nhiều</button
+            ><button data-category="SQL">Phân biệt JOIN và LEFT JOIN</button
+            ><button data-category="Chuẩn hóa">Tìm khóa từ phụ thuộc hàm</button>
+          </div>
+        </aside>
+        <div id="workspace" aria-live="polite">Đang tải…</div>
+      </div>
+    </main>
+    <footer class="wrap">DataLesson　·　CSE122　/　Team 3NF</footer>
+  </body>
+</html>
