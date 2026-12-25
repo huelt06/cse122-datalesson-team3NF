@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bài giảng mẫu · DataLesson</title>
+    <link rel="stylesheet" href="../../css/study/overview.css" />
+    <script defer src="../../js/study/seed.js"></script>
+    <script defer src="../../js/study/api.js"></script>
+    <script defer src="../../js/study/quest.js"></script>
+    <script defer src="../../js/study/learning.js"></script>
+    <link rel="stylesheet" href="../../css/study/portal.css" />
+    <link rel="stylesheet" href="../../css/study/study.css" />
+    <script defer src="../../js/study/study.js"></script>
+  </head>
+  <body data-view="preview">
+    <a class="jump" href="#main-content">Đến nội dung</a>
+    <header>
+      <div class="wrap bar">
+        <a href="../../index.html" class="brand"
+          ><span class="logo"
+            ><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <ellipse cx="12" cy="5" rx="8" ry="3" />
+              <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" /></svg></span
+          >DataLesson</a
+        >
+        <nav aria-label="Điều hướng"></nav>
+        <div id="account"></div>
+      </div>
+    </header>
+    <main class="wrap" id="main-content">
+      <div class="heading">
+        <small>Bài giảng mẫu</small>
+        <h1>Chuẩn hóa bảng đăng ký</h1>
+      </div>
+      <section class="panel narrow">
+        <div class="reader">
+          <nav class="steps" aria-label="Chọn bước chuẩn hóa">
+            <h2>Lộ trình bài học</h2>
+            <button type="button" data-step="0"><b>1NF</b><span>Giá trị nguyên tử</span></button
+            ><button type="button" data-step="1"><b>2NF</b><span>Phụ thuộc bộ phận</span></button
+            ><button type="button" data-step="2"><b>3NF</b><span>Phụ thuộc bắc cầu</span></button
+            ><button type="button" data-step="3"><b>BCNF</b><span>Kiểm tra siêu khóa</span></button>
+            <span class="step-progress" aria-hidden="true"></span>
+          </nav>
+          <div class="stage">
+            <div id="slide" aria-live="polite"></div>
+            <div class="row">
+              <button id="back" class="soft">← Trước</button><strong id="step"></strong
+              ><button id="next">Tiếp →</button>
+            </div>
+          </div>
+        </div>
+        <hr />
+        <a href="../../pages/student/student-normalization-exercise.html" class="btn">Làm bài tập →</a>
+      </section>
+    </main>
+    <footer class="wrap">DataLesson　·　CSE122　/　Team 3NF</footer>
+  </body>
+</html>
