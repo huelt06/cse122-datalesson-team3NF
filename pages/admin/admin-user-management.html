@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý người dùng — DataLesson</title>
+  <meta name="description" content="Quản lý tài khoản DataLesson dành cho quản trị viên: tìm kiếm, lọc theo vai trò và trạng thái, thêm/sửa, phân quyền và vô hiệu hóa tài khoản sinh viên, giảng viên.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/modules/dl-store.js" defer></script>
+  <script src="../../js/modules/dl-session.js" defer></script>
+  <script src="../../js/modules/dl-ui.js" defer></script>
+  <script src="../../js/modules/admin-users.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <div class="app-shell">
+    <!-- Sidebar khu vực Quản trị -->
+    <aside id="admin-sidebar" class="sidebar" aria-label="Điều hướng khu vực quản trị">
+      <div class="sidebar-header">
+        <a class="brand" href="../../index.html" aria-label="DataLesson — Về trang chủ">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+              <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
+              <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"></path>
+            </svg>
+          </span>
+          <span>DataLesson</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Danh mục quản trị">
+        <span class="sidebar-section-label">Quản trị hệ thống</span>
+        <a class="sidebar-link" href="admin-dashboard.html">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+          </svg>
+          Bảng điều khiển
+        </a>
+        <a class="sidebar-link" href="admin-user-management.html" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          Quản lý người dùng
+        </a>
+        <a class="sidebar-link" href="admin-course-config.html">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          Cấu hình khóa học
+        </a>
+
+        <span class="sidebar-section-label">Tài khoản</span>
+        <a class="sidebar-link" href="../shared/profile.html">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          Hồ sơ cá nhân
+        </a>
+        <a class="sidebar-link" href="../shared/settings.html">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          Cài đặt
+        </a>
+        <a class="sidebar-link" href="../shared/notifications.html">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          Thông báo
+        </a>
+        <a class="sidebar-link" href="../../index.html">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Về trang chủ
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <span class="avatar avatar--admin" id="sidebar-avatar" aria-hidden="true">QT</span>
+          <div class="sidebar-user-text">
+            <span class="sidebar-user-name" id="sidebar-user-name">Quản trị hệ thống</span>
+            <span class="sidebar-user-role" id="sidebar-user-role">Quản trị viên</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm btn-block" id="btn-logout">Đăng xuất</button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Khu vực nội dung chính -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="nav-toggle"
+            aria-label="Mở menu bên"
+            aria-expanded="false"
+            aria-controls="admin-sidebar"
+            data-sidebar-toggle>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <span class="topbar-title">Quản trị hệ thống</span>
+        </div>
+
+        <div class="topbar-right" id="session-area"></div>
+      </header>
+
+      <main id="main-content" class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Quản lý người dùng</h1>
+            <p class="page-subtitle">
+              Tạo, tìm kiếm, phân quyền và vô hiệu hóa tài khoản sinh viên / giảng viên.
+              Thay đổi được lưu cục bộ trên trình duyệt (LocalStorage), không sửa <code class="code-inline">db.json</code> gốc.
+            </p>
+          </div>
+          <div class="page-actions">
+            <label class="sr-only" for="state-simulation">Kịch bản trạng thái để minh chứng</label>
+            <select id="state-simulation" class="form-control form-control--sm" title="Kịch bản mô phỏng trạng thái (dùng khi quay video OBS)">
+              <option value="">Kịch bản: Mặc định</option>
+              <option value="loading">Kịch bản: Đang tải</option>
+              <option value="empty">Kịch bản: Rỗng</option>
+              <option value="error">Kịch bản: Lỗi</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-refresh">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+              Làm mới
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-user">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Thêm người dùng
+            </button>
+          </div>
+          <span class="page-header-art" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Khối trạng thái trang (Đang tải / Rỗng / Lỗi) -->
+        <div id="page-state" aria-live="polite"></div>
+
+        <!-- Nội dung chính khi tải thành công -->
+        <div id="page-content" hidden>
+          <!-- 1. Thống kê nhanh -->
+          <section class="summary-grid" aria-label="Thống kê nhanh tài khoản">
+            <div class="summary-card">
+              <span class="summary-top">
+                <span class="summary-icon summary-icon--blue" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </span>
+                <span class="summary-label">Tổng tài khoản</span>
+              </span>
+              <strong class="summary-value" id="sum-total">0</strong>
+              <span class="summary-hint" id="sum-total-hint">trong db.json</span>
+            </div>
+            <div class="summary-card">
+              <span class="summary-top">
+                <span class="summary-icon summary-icon--emerald" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                </span>
+                <span class="summary-label">Đang hoạt động</span>
+              </span>
+              <strong class="summary-value summary-value--success" id="sum-active">0</strong>
+              <span class="summary-hint">có thể đăng nhập</span>
+            </div>
+            <div class="summary-card">
+              <span class="summary-top">
+                <span class="summary-icon summary-icon--rose" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+                  </svg>
+                </span>
+                <span class="summary-label">Vô hiệu hóa</span>
+              </span>
+              <strong class="summary-value summary-value--danger" id="sum-disabled">0</strong>
+              <span class="summary-hint">bị chặn đăng nhập</span>
+            </div>
+            <div class="summary-card">
+              <span class="summary-top">
+                <span class="summary-icon summary-icon--violet" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                </span>
+                <span class="summary-label">Quản trị &amp; Giảng viên</span>
+              </span>
+              <strong class="summary-value" id="sum-staff">0</strong>
+              <span class="summary-hint" id="sum-staff-hint">phân quyền quản lý / dạy</span>
+            </div>
+          </section>
+
+          <!-- 2. Bộ lọc & tìm kiếm -->
+          <section class="lab-panel filter-panel" aria-labelledby="filter-heading">
+            <div class="lab-panel-header">
+              <h2 id="filter-heading" class="lab-panel-title">Tìm kiếm &amp; lọc tài khoản</h2>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-filters">Xóa bộ lọc</button>
+            </div>
+            <div class="lab-panel-body">
+              <div class="filter-grid">
+                <div class="filter-field">
+                  <label class="form-label" for="search-users">Từ khóa</label>
+                  <input
+                    type="search"
+                    id="search-users"
+                    class="form-control"
+                    placeholder="Tên, email hoặc lớp (gõ không dấu vẫn tìm được)…"
+                    autocomplete="off">
+                </div>
+                <div class="filter-field">
+                  <label class="form-label" for="filter-role">Vai trò</label>
+                  <select id="filter-role" class="form-control">
+                    <option value="all">Tất cả vai trò</option>
+                    <option value="admin">Quản trị viên</option>
+                    <option value="teacher">Giảng viên</option>
+                    <option value="student">Sinh viên</option>
+                  </select>
+                </div>
+                <div class="filter-field">
+                  <label class="form-label" for="filter-status">Trạng thái</label>
+                  <select id="filter-status" class="form-control">
+                    <option value="all">Tất cả trạng thái</option>
+                    <option value="active">Đang hoạt động</option>
+                    <option value="disabled">Vô hiệu hóa</option>
+                  </select>
+                </div>
+              </div>
+              <p class="filter-meta">
+                <span id="result-count" role="status" aria-live="polite">Hiển thị 0 / 0 tài khoản</span>
+                <span>Gõ tên không dấu vẫn tìm được (ví dụ: <em>nguyen</em>, <em>cntt1</em>).</span>
+              </p>
+            </div>
+          </section>
+
+          <!-- 3. Bảng danh sách tài khoản -->
+          <section class="lab-panel" aria-labelledby="users-heading">
+            <div class="lab-panel-header">
+              <h2 id="users-heading" class="lab-panel-title">Danh sách tài khoản</h2>
+              <span class="badge badge-info" id="table-count-badge">0 tài khoản</span>
+            </div>
+            <div class="lab-panel-body">
+              <p class="scroll-hint">Vuốt ngang bảng để xem đủ các cột →</p>
+              <div class="table-wrap" id="users-table-wrap">
+                <table class="data-table users-table">
+                  <caption class="sr-only">Danh sách tài khoản trong hệ thống DataLesson</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Người dùng</th>
+                      <th scope="col">Vai trò</th>
+                      <th scope="col">Lớp</th>
+                      <th scope="col">Trạng thái</th>
+                      <th scope="col">Ngày tạo</th>
+                      <th scope="col">Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="users-tbody"></tbody>
+                </table>
+              </div>
+              <div id="users-empty" hidden></div>
+              <p class="table-note">
+                <strong>Lưu ý:</strong> Không thể tự vô hiệu hóa hoặc tự hạ quyền tài khoản đang đăng nhập; hệ thống luôn giữ ít nhất một quản trị viên đang hoạt động.
+                Tài khoản mới tạo dùng mật khẩu demo <code class="code-inline">123456</code> để đăng nhập.
+              </p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Thêm / Sửa người dùng -->
+  <div class="modal-backdrop" id="user-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="user-modal-title" aria-describedby="user-modal-subtitle">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="user-modal-title">Thêm người dùng</h2>
+          <p class="modal-subtitle" id="user-modal-subtitle">Tài khoản mới dùng mật khẩu demo 123456 để đăng nhập.</p>
+        </div>
+        <button type="button" class="modal-close" aria-label="Đóng hộp thoại" data-modal-close>×</button>
+      </div>
+
+      <form id="user-form" novalidate>
+        <div class="modal-body">
+          <div id="user-form-error" class="lab-banner lab-banner--error" role="alert" hidden></div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="user-fullname">Họ và tên <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="user-fullname" class="form-control" maxlength="60" autocomplete="off" placeholder="VD: Nguyễn Văn A" required>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="user-email">Email <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="email" id="user-email" class="form-control" maxlength="80" autocomplete="off" placeholder="VD: a.nv@sv.edu.vn" required>
+              <p class="form-hint">Dùng để đăng nhập, không được trùng với tài khoản khác.</p>
+            </div>
+
+            <div class="form-grid--2">
+              <div class="form-field">
+                <label class="form-label" for="user-role">Vai trò <span class="required-mark" aria-hidden="true">*</span></label>
+                <select id="user-role" class="form-control" required>
+                  <option value="student">Sinh viên</option>
+                  <option value="teacher">Giảng viên</option>
+                  <option value="admin">Quản trị viên</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="user-status">Trạng thái <span class="required-mark" aria-hidden="true">*</span></label>
+                <select id="user-status" class="form-control" required>
+                  <option value="active">Đang hoạt động</option>
+                  <option value="disabled">Vô hiệu hóa</option>
+                </select>
+              </div>
+            </div>
+            <p class="form-hint form-hint--block" id="user-protect-hint" hidden>
+              Đây là tài khoản đang đăng nhập: không thể tự đổi vai trò hoặc tự vô hiệu hóa chính mình.
+            </p>
+
+            <div class="form-field" id="field-classname">
+              <label class="form-label" for="user-classname">Lớp</label>
+              <input type="text" id="user-classname" class="form-control" maxlength="12" autocomplete="off" placeholder="VD: CNTT1">
+              <p class="form-hint">Chỉ áp dụng cho tài khoản Sinh viên (2–12 chữ/số, không dấu cách). Có thể để trống.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-modal-close>Hủy</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-user">Lưu tài khoản</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
