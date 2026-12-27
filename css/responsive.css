@@ -288,3 +288,125 @@
     flex-direction: column;
   }
 }
+
+/* =========================================================
+   KHỐI QUẢN TRỊ (ADMIN) — SV3 / TASK-15
+   ========================================================= */
+
+/* ---------- 7. Tablet ngang & nhỏ (<= 1024px) ---------- */
+@media (max-width: 1024px) {
+  .dash-grid,
+  .dash-grid--activity {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 8. Mobile (<= 768px) ---------- */
+@media (max-width: 768px) {
+  .page-actions {
+    width: 100%;
+  }
+
+  .page-actions .form-control {
+    flex: 1 1 170px;
+    min-width: 0;
+  }
+
+  .page-actions .btn {
+    flex: 0 0 auto;
+  }
+
+  .topbar-title {
+    max-width: 170px;
+  }
+
+  .session-chip {
+    max-width: 190px;
+  }
+
+  .sidebar-footer {
+    padding-bottom: 16px;
+  }
+
+  .bar-row {
+    grid-template-columns: 92px minmax(0, 1fr) 30px;
+  }
+
+  .er-relations ul {
+    font-size: 0.74rem;
+  }
+
+  .scroll-hint {
+    display: block;
+  }
+}
+
+/* ---------- 9. Điện thoại hẹp (<= 480px) ---------- */
+@media (max-width: 480px) {
+  .page-actions .form-control,
+  .page-actions .btn {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .bar-row {
+    grid-template-columns: 84px minmax(0, 1fr) 26px;
+    font-size: 0.8rem;
+  }
+
+  .chart-flex {
+    justify-content: center;
+  }
+
+  .legend-list {
+    width: 100%;
+  }
+
+  .donut-box {
+    width: 150px;
+    height: 150px;
+  }
+
+  .er-scroll {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* =========================================================
+   LỚP GIAO DIỆN SỐNG ĐỘNG KHỐI QUẢN TRỊ — SV3 (TASK-15 → TASK-17)
+   Tinh chỉnh theo màn hình cho mục 21 của css/admin.css.
+   ========================================================= */
+
+/* ---------- 20.1 Khung chung (TASK-15) ---------- */
+
+@media (max-width: 1024px) {
+  /* Hình mờ lớn chỉ dành cho màn hình rộng */
+  .page-header-art { display: none; }
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    padding: 15px 16px;
+    border-radius: 14px;
+  }
+
+  .page-header .page-title::before { height: 20px; }
+
+  .sidebar-link svg {
+    width: 32px;
+    height: 32px;
+    padding: 7px;
+  }
+
+  .stat-grid .stat-card { padding: 15px 16px; }
+}
+
+@media (max-width: 480px) {
+  .page-header { padding: 14px; }
+
+  .sidebar-link svg {
+    width: 30px;
+    height: 30px;
+    padding: 6px;
+  }
+}
