@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Không tìm thấy trang — DataLesson</title>
+  <meta name="description" content="Trang thông báo 404: đường dẫn bạn yêu cầu không tồn tại hoặc đã bị di chuyển trên DataLesson.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/shared.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/modules/dl-store.js" defer></script>
+  <script src="../../js/modules/dl-session.js" defer></script>
+  <script src="../../js/modules/error-pages.js" defer></script>
+</head>
+<body class="error-body" data-page="404">
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <div class="error-page">
+    <header class="error-header">
+      <a class="brand" href="../../index.html" aria-label="DataLesson — Về trang chủ">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+            <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
+            <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"></path>
+          </svg>
+        </span>
+        <span>DataLesson</span>
+      </a>
+      <a class="error-header-link" href="../../index.html">Trang chủ</a>
+    </header>
+
+    <main id="main-content" class="error-main">
+      <!-- Chip truy vấn nổi hai bên thẻ (chỉ hiện trên màn hình rộng) -->
+      <div class="error-deco" aria-hidden="true">
+        <span class="error-chip error-chip--violet">404</span>
+        <span class="error-chip">SELECT * FROM pages</span>
+        <span class="error-chip error-chip--cyan">WHERE id = ?</span>
+        <span class="error-chip error-chip--amber">0 rows</span>
+      </div>
+      <section class="error-card" aria-labelledby="error-title">
+        <span class="error-icon error-icon--404" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="8.5" y1="11" x2="13.5" y2="11"></line>
+          </svg>
+        </span>
+        <p class="error-code error-code--404" aria-hidden="true">404</p>
+        <h1 class="error-title" id="error-title">Không tìm thấy trang bạn yêu cầu</h1>
+        <p class="error-desc" id="error-desc">
+          Đường dẫn có thể bị gõ sai, đã đổi tên hoặc trang chưa được triển khai. Hãy kiểm tra lại địa chỉ hoặc quay về một trang còn hoạt động bên dưới.
+        </p>
+
+        <!-- Đường dẫn đã yêu cầu (JS điền khi mở từ địa chỉ không tồn tại) -->
+        <div class="error-context" id="error-path-row" hidden>
+          <span>Đường dẫn yêu cầu:</span>
+          <code class="error-path" id="error-path"></code>
+        </div>
+
+        <div class="error-actions">
+          <a class="btn btn-primary" id="error-login" href="login.html">Đăng nhập</a>
+          <button type="button" class="btn btn-outline" id="error-back">Quay lại trang trước</button>
+          <a class="btn btn-ghost" href="../../index.html">Về trang chủ</a>
+        </div>
+
+        <p class="error-hint">
+          Nếu bạn vừa được chuyển hướng từ một liên kết trong bài học, hãy <a href="login.html">đăng nhập</a> để mở đúng bảng điều khiển theo vai trò, hoặc trở về <a href="../../index.html">trang chủ DataLesson</a>.
+        </p>
+        <p class="error-demo-links">
+          Mô phỏng đường dẫn không tồn tại:
+          <a href="404.html?path=/pages/student/student-er-diagram-editor.html">404.html?path=/pages/student/student-er-diagram-editor.html</a> ·
+          <a href="404.html?path=/admin/bao-cao">404.html?path=/admin/bao-cao</a>
+        </p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
