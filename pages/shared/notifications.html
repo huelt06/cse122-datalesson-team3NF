@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thông báo — DataLesson</title>
+  <meta name="description" content="Danh sách thông báo bài nộp, điểm số và phản hồi chủ đề của tài khoản DataLesson; đánh dấu đã đọc hoặc chưa đọc.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/shared.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/modules/dl-store.js" defer></script>
+  <script src="../../js/modules/dl-session.js" defer></script>
+  <script src="../../js/modules/dl-ui.js" defer></script>
+  <script src="../../js/modules/account-pages.js" defer></script>
+</head>
+<body data-page="notifications">
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <div class="app-shell">
+    <!-- Sidebar khu vực tài khoản -->
+    <aside id="account-sidebar" class="sidebar" aria-label="Điều hướng khu vực tài khoản">
+      <div class="sidebar-header">
+        <a class="brand" href="../../index.html" aria-label="DataLesson — Về trang chủ">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+              <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
+              <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"></path>
+            </svg>
+          </span>
+          <span>DataLesson</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Danh mục tài khoản">
+        <span class="sidebar-section-label">Tài khoản của tôi</span>
+        <a class="sidebar-link" href="profile.html">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          Hồ sơ cá nhân
+        </a>
+        <a class="sidebar-link" href="settings.html">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          Cài đặt
+        </a>
+        <a class="sidebar-link" href="notifications.html" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          Thông báo
+        </a>
+
+        <span class="sidebar-section-label">Lối tắt</span>
+        <a class="sidebar-link" href="../student/student-dashboard.html" id="nav-dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+          </svg>
+          <span data-nav-label>Bảng điều khiển</span>
+        </a>
+        <a class="sidebar-link" href="../../index.html">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Về trang chủ
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <span class="avatar avatar--student" id="sidebar-avatar" aria-hidden="true">NA</span>
+          <div class="sidebar-user-text">
+            <span class="sidebar-user-name" id="sidebar-user-name">Nguyễn Văn A</span>
+            <span class="sidebar-user-role" id="sidebar-user-role">Sinh viên</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm btn-block" id="btn-logout">Đăng xuất</button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Khu vực nội dung chính -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="nav-toggle"
+            aria-label="Mở menu bên"
+            aria-expanded="false"
+            aria-controls="account-sidebar"
+            data-sidebar-toggle>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <span class="topbar-title">Thông báo</span>
+        </div>
+
+        <div class="topbar-right" id="session-area"></div>
+      </header>
+
+      <main id="main-content" class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Thông báo</h1>
+            <p class="page-subtitle">Bài nộp, điểm số và phản hồi chủ đề của tài khoản đang xem. Trạng thái đã đọc được lưu riêng cho từng người dùng.</p>
+          </div>
+          <div class="page-actions">
+            <label class="sr-only" for="state-simulation">Kịch bản trạng thái để minh chứng</label>
+            <select id="state-simulation" class="form-control form-control--sm" title="Kịch bản mô phỏng trạng thái (dùng khi quay video OBS)">
+              <option value="">Kịch bản: Mặc định</option>
+              <option value="loading">Kịch bản: Đang tải</option>
+              <option value="empty">Kịch bản: Rỗng</option>
+              <option value="error">Kịch bản: Lỗi</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-refresh">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+              Làm mới
+            </button>
+          </div>
+          <span class="page-header-art" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </span>
+        </div>
+
+        <div id="account-demo-banner" class="lab-banner lab-banner--info account-banner" hidden></div>
+
+        <!-- Thanh lọc theo trạng thái đọc + đánh dấu tất cả -->
+        <div class="notif-toolbar">
+          <div class="segmented" role="group" aria-label="Lọc thông báo theo trạng thái đọc">
+            <button type="button" class="segmented-btn" data-notif-filter="all" aria-pressed="true">Tất cả <span class="seg-count" id="count-all">0</span></button>
+            <button type="button" class="segmented-btn" data-notif-filter="unread" aria-pressed="false">Chưa đọc <span class="seg-count" id="count-unread">0</span></button>
+            <button type="button" class="segmented-btn" data-notif-filter="read" aria-pressed="false">Đã đọc <span class="seg-count" id="count-read">0</span></button>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-mark-all" disabled>Đánh dấu tất cả đã đọc</button>
+        </div>
+
+        <!-- Vùng thông báo cho trình đọc màn hình -->
+        <div id="notif-live" class="sr-only" role="status" aria-live="polite"></div>
+
+        <!-- Khối trạng thái Đang tải / Rỗng / Lỗi -->
+        <div id="notif-state" aria-live="polite" hidden></div>
+
+        <!-- Danh sách thông báo (JS dựng) -->
+        <ul id="notif-list" class="notif-list" aria-label="Danh sách thông báo" hidden></ul>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
