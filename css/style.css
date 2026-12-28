@@ -1362,3 +1362,260 @@ ul {
   .spinner { animation: none; }
   .btn, .form-control, .sidebar, .erd-card { transition: none; }
 }
+
+/* =========================================================
+   17. Chế độ tối (Dark theme) — ghi đè token ngữ nghĩa
+   Bật bằng thuộc tính: <html data-theme="dark">
+   ========================================================= */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #0b1220;
+  --bg-surface: #111a2e;
+  --bg-subtle: #18233b;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border-color: #24324d;
+
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --primary-soft: #16264a;
+
+  --accent-cyan: #22d3ee;
+  --accent-cyan-hover: #67e8f9;
+  --accent-cyan-soft: #0f2f3a;
+  --accent-cyan-text: #a5f3fc;
+
+  --pk-gold-soft: #3a2a0a;
+  --pk-gold-text: #fcd34d;
+  --fk-violet-soft: #2a1b4d;
+  --fk-violet-text: #c4b5fd;
+
+  --status-success-soft: #0d2e1a;
+  --status-danger-soft: #3a1517;
+  --status-disabled: #64748b;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .site-header { background-color: rgba(17, 26, 46, 0.96); }
+[data-theme="dark"] .data-table th { background-color: var(--bg-subtle); }
+[data-theme="dark"] .data-table tbody tr:hover { background-color: #16213a; }
+[data-theme="dark"] .form-control { border-color: #334155; }
+[data-theme="dark"] .btn-outline:hover { border-color: #475569; }
+[data-theme="dark"] .badge-loading { background: #24324d; color: #cbd5e1; }
+[data-theme="dark"] .badge-success { color: #86efac; }
+[data-theme="dark"] .badge-danger { color: #fca5a5; }
+[data-theme="dark"] .badge-pending { color: #fcd34d; }
+[data-theme="dark"] .badge-disabled { background: #24324d; color: #cbd5e1; }
+[data-theme="dark"] .badge-info { color: #93c5fd; }
+[data-theme="dark"] .key-badge--pk { border-color: #78591a; }
+[data-theme="dark"] .key-badge--fk { border-color: #4c3a86; }
+[data-theme="dark"] .xp-pill--gold { border-color: #78591a; }
+[data-theme="dark"] .xp-pill--violet { border-color: #4c3a86; }
+[data-theme="dark"] .xp-pill--cyan { border-color: #155e75; }
+[data-theme="dark"] .state-box--error {
+  border-color: #7f1d1d;
+  background-color: #2a1215;
+  color: #fca5a5;
+}
+[data-theme="dark"] .erd-card-head { color: #93c5fd; }
+[data-theme="dark"] .btn-primary { color: #ffffff; }
+
+/* =========================================================
+   18. Thành phần bổ sung dùng chung (Avatar, Switch, Modal, Segmented)
+   ========================================================= */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--primary-soft);
+  color: var(--primary-hover);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.avatar--student { background-color: var(--primary-soft); color: var(--primary-hover); }
+.avatar--teacher { background-color: var(--pk-gold-soft); color: var(--pk-gold-text); }
+.avatar--admin   { background-color: var(--fk-violet-soft); color: var(--fk-violet-text); }
+
+.avatar--lg {
+  width: 76px;
+  height: 76px;
+  font-size: 1.5rem;
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.switch-track {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background-color: #cbd5e1;
+  transition: background-color 0.15s ease;
+}
+
+.switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.3);
+  transition: transform 0.15s ease;
+}
+
+.switch input:checked + .switch-track { background-color: var(--primary); }
+.switch input:checked + .switch-track::after { transform: translateX(18px); }
+.switch input:focus-visible + .switch-track {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.switch input:disabled + .switch-track {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+[data-theme="dark"] .switch-track { background-color: #334155; }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(2px);
+  overflow-y: auto;
+}
+
+.modal-backdrop[hidden] { display: none; }
+
+.modal {
+  width: 100%;
+  max-width: 540px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.modal--sm { max-width: 430px; }
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.modal-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.modal-close {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.modal-body { padding: 18px 22px; }
+
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px 18px;
+  border-top: 1px solid var(--border-color);
+}
+
+body.has-modal { overflow: hidden; }
+
+.form-control--sm {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.segmented-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.segmented-btn:hover { color: var(--text-main); }
+
+.segmented-btn[aria-pressed="true"] {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch-track,
+  .switch-track::after { transition: none; }
+}

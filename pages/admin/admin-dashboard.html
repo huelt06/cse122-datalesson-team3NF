@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng điều khiển quản trị — DataLesson</title>
+  <meta name="description" content="Bảng điều khiển quản trị DataLesson: thống kê tài khoản, khóa học, bài nộp, lượt chạy SQL, sơ đồ thực thể – quan hệ và trạng thái hệ thống.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/modules/dl-store.js" defer></script>
+  <script src="../../js/modules/dl-session.js" defer></script>
+  <script src="../../js/modules/admin-dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <div class="app-shell">
+    <!-- Sidebar khu vực Quản trị -->
+    <aside id="admin-sidebar" class="sidebar" aria-label="Điều hướng khu vực quản trị">
+      <div class="sidebar-header">
+        <a class="brand" href="../../index.html" aria-label="DataLesson — Về trang chủ">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+              <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
+              <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"></path>
+            </svg>
+          </span>
+          <span>DataLesson</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Danh mục quản trị">
+        <span class="sidebar-section-label">Quản trị hệ thống</span>
+        <a class="sidebar-link" href="admin-dashboard.html" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+          </svg>
+          Bảng điều khiển
+        </a>
+        <a class="sidebar-link" href="admin-user-management.html">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          Quản lý người dùng
+        </a>
+        <a class="sidebar-link" href="admin-course-config.html">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          Cấu hình khóa học
+        </a>
+
+        <span class="sidebar-section-label">Tài khoản</span>
+        <a class="sidebar-link" href="../shared/profile.html">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          Hồ sơ cá nhân
+        </a>
+        <a class="sidebar-link" href="../shared/settings.html">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          Cài đặt
+        </a>
+        <a class="sidebar-link" href="../shared/notifications.html">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          Thông báo
+        </a>
+        <a class="sidebar-link" href="../../index.html">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Về trang chủ
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <span class="avatar avatar--admin" id="sidebar-avatar" aria-hidden="true">QT</span>
+          <div class="sidebar-user-text">
+            <span class="sidebar-user-name" id="sidebar-user-name">Quản trị hệ thống</span>
+            <span class="sidebar-user-role" id="sidebar-user-role">Quản trị viên</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm btn-block" id="btn-logout">Đăng xuất</button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Khu vực nội dung chính -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="nav-toggle"
+            aria-label="Mở menu bên"
+            aria-expanded="false"
+            aria-controls="admin-sidebar"
+            data-sidebar-toggle>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <span class="topbar-title">Quản trị hệ thống</span>
+        </div>
+
+        <div class="topbar-right" id="session-area"></div>
+      </header>
+
+      <main id="main-content" class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Bảng điều khiển quản trị</h1>
+            <p class="page-subtitle">Xin chào, <strong id="admin-greeting">Quản trị hệ thống</strong>! Tổng quan hoạt động của DataLesson trên dữ liệu mẫu.</p>
+          </div>
+          <div class="page-actions">
+            <label class="sr-only" for="state-simulation">Kịch bản trạng thái để minh chứng</label>
+            <select id="state-simulation" class="form-control form-control--sm" title="Kịch bản mô phỏng trạng thái (dùng khi quay video OBS)">
+              <option value="">Kịch bản: Mặc định</option>
+              <option value="loading">Kịch bản: Đang tải</option>
+              <option value="empty">Kịch bản: Rỗng</option>
+              <option value="error">Kịch bản: Lỗi</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-refresh">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+              Làm mới dữ liệu
+            </button>
+          </div>
+          <span class="page-header-art" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="3" y1="20" x2="21" y2="20"></line>
+            </svg>
+          </span>
+        </div>
+
+        <div id="maintenance-banner" class="lab-banner lab-banner--warning" role="status" hidden>
+          <strong>Chế độ bảo trì đang bật.</strong> Người dùng sẽ thấy thông báo tạm ngưng truy cập cho đến khi bạn tắt ở mục
+          <a href="admin-course-config.html#quyen-truy-cap">Cấu hình khóa học → Quyền truy cập</a>.
+        </div>
+
+        <!-- Trạng thái tải / rỗng / lỗi -->
+        <div id="dashboard-state" aria-live="polite">
+          <div class="state-box state-box--loading">
+            <div class="spinner" aria-hidden="true"></div>
+            <strong>Đang tải dữ liệu tổng hợp...</strong>
+            <span>Đang tổng hợp <span class="code-inline">users</span>, <span class="code-inline">courses</span>, <span class="code-inline">submissions</span> và hoạt động gần đây.</span>
+          </div>
+        </div>
+
+        <!-- Nội dung dashboard -->
+        <div id="dashboard-content" hidden>
+          <!-- 1. Thẻ thống kê -->
+          <section class="stat-grid" aria-label="Chỉ số tổng quan">
+            <article class="stat-card">
+              <div class="stat-card-head">
+                <span class="stat-label">Tài khoản</span>
+                <span class="stat-icon stat-icon--violet" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-value" id="stat-users">—</div>
+              <div class="stat-sub" id="stat-users-sub">Đang tải...</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-head">
+                <span class="stat-label">Khóa học</span>
+                <span class="stat-icon stat-icon--gold" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-value" id="stat-courses">—</div>
+              <div class="stat-sub" id="stat-courses-sub">Đang tải...</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-head">
+                <span class="stat-label">Bài nộp chờ chấm</span>
+                <span class="stat-icon" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-value" id="stat-pending">—</div>
+              <div class="stat-sub" id="stat-pending-sub">Đang tải...</div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card-head">
+                <span class="stat-label">Lượt chạy SQL</span>
+                <span class="stat-icon stat-icon--cyan" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="4 17 10 11 4 5"></polyline>
+                    <line x1="12" y1="19" x2="20" y2="19"></line>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-value" id="stat-sql">—</div>
+              <div class="stat-sub" id="stat-sql-sub">Đang tải...</div>
+            </article>
+          </section>
+
+          <!-- 2. Biểu đồ: cơ cấu vai trò & trạng thái bài nộp -->
+          <div class="dash-grid">
+            <section class="lab-panel dash-panel" aria-labelledby="roles-heading">
+              <div class="lab-panel-header">
+                <h2 id="roles-heading" class="lab-panel-title">Cơ cấu tài khoản theo vai trò</h2>
+                <span class="text-sm text-muted" id="roles-total-label">—</span>
+              </div>
+              <div class="lab-panel-body">
+                <div class="chart-flex">
+                  <div class="donut-box" id="role-donut" role="img" aria-label="Biểu đồ tròn phân bố vai trò tài khoản"></div>
+                  <ul class="legend-list" id="role-legend"></ul>
+                </div>
+              </div>
+            </section>
+
+            <section class="lab-panel dash-panel" aria-labelledby="subs-heading">
+              <div class="lab-panel-header">
+                <h2 id="subs-heading" class="lab-panel-title">Trạng thái bài nộp</h2>
+                <span class="text-sm text-muted" id="subs-total-label">—</span>
+              </div>
+              <div class="lab-panel-body" id="submission-bars-body">
+                <ul class="bar-list" id="submission-bars" aria-label="Số lượng bài nộp theo trạng thái"></ul>
+                <p class="bars-footnote">
+                  Nguồn: <span class="code-inline">db.json</span> → <span class="code-inline">submissions</span>. Trạng thái giữ đúng mã nghiệp vụ
+                  (<span class="code-inline">pending</span>, <span class="code-inline">passed</span>, <span class="code-inline">failed</span>,
+                  <span class="code-inline">rejected</span>, <span class="code-inline">archived</span>).
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <!-- 3. Sơ đồ thực thể – quan hệ của dữ liệu mock (SVG) -->
+          <section class="lab-panel dash-panel mb-3" aria-labelledby="er-heading">
+            <div class="lab-panel-header">
+              <h2 id="er-heading" class="lab-panel-title">Mô hình dữ liệu hệ thống (ER Diagram)</h2>
+              <div class="flex gap-2">
+                <span class="key-badge key-badge--pk">PK</span>
+                <span class="text-sm text-muted">Khóa chính</span>
+                <span class="key-badge key-badge--fk">FK</span>
+                <span class="text-sm text-muted">Khóa ngoại</span>
+              </div>
+            </div>
+            <div class="lab-panel-body">
+              <p class="scroll-hint">Vuốt ngang sơ đồ để xem đủ 8 thực thể →</p>
+              <div class="er-scroll">
+                <svg class="er-svg" viewBox="0 0 920 340" role="img" aria-labelledby="er-svg-title er-svg-desc">
+                  <title id="er-svg-title">Sơ đồ thực thể – quan hệ của dữ liệu DataLesson</title>
+                  <desc id="er-svg-desc">Tám thực thể: users, courses, chapters, lessons, schemaBlueprints, exercises, submissions, sqlQueries với các quan hệ một–nhiều theo khóa ngoại.</desc>
+
+                  <!-- Đường quan hệ 1–n -->
+                  <g aria-hidden="true">
+                    <path class="er-edge" d="M 192 72 H 256"></path>
+                    <path class="er-edge" d="M 428 72 H 492"></path>
+                    <path class="er-edge" d="M 664 72 H 728"></path>
+                    <path class="er-edge" d="M 70 120 V 228"></path>
+                    <path class="er-edge" d="M 138 120 V 172 Q 138 178 144 178 H 318 Q 324 178 324 184 V 228"></path>
+                    <path class="er-edge" d="M 578 120 V 228"></path>
+                    <path class="er-edge" d="M 492 276 H 428"></path>
+                    <path class="er-edge" d="M 628 120 V 170 Q 628 176 634 176 H 808 Q 814 176 814 182 V 228"></path>
+                  </g>
+
+                  <!-- Nhãn bản số -->
+                  <g aria-hidden="true">
+                    <text class="er-card" x="204" y="66">1</text>
+                    <text class="er-card" x="242" y="66">N</text>
+                    <text class="er-card" x="440" y="66">1</text>
+                    <text class="er-card" x="478" y="66">N</text>
+                    <text class="er-card" x="676" y="66">1</text>
+                    <text class="er-card" x="714" y="66">N</text>
+                    <text class="er-card" x="78" y="136">1</text>
+                    <text class="er-card" x="78" y="216">N</text>
+                    <text class="er-card" x="146" y="136">1</text>
+                    <text class="er-card" x="332" y="216">N</text>
+                    <text class="er-card" x="586" y="136">1</text>
+                    <text class="er-card" x="586" y="216">N</text>
+                    <text class="er-card" x="472" y="270">1</text>
+                    <text class="er-card" x="440" y="270">N</text>
+                    <text class="er-card" x="636" y="136">1</text>
+                    <text class="er-card" x="822" y="216">N</text>
+                  </g>
+
+                  <!-- Thực thể: users -->
+                  <g>
+                    <rect class="er-box er-box--users" x="20" y="24" width="172" height="96" rx="10"></rect>
+                    <path class="er-box-head" d="M30 24h152a10 10 0 0 1 10 10v16H20V34a10 10 0 0 1 10-10z"></path>
+                    <line x1="20" y1="50" x2="192" y2="50" stroke="var(--border-color)" stroke-width="1"></line>
+                    <text class="er-title" x="32" y="41.5">users</text>
+                    <text class="er-count" x="182" y="41.5" text-anchor="end" data-er-count="users">—</text>
+                    <text class="er-field" x="32" y="67">id<tspan class="er-pk"> PK</tspan></text>
+                    <text class="er-field" x="32" y="84">role</text>
+                    <text class="er-field" x="32" y="101">status</text>
+                  </g>
+
+                  <!-- Thực thể: courses -->
+                  <g>
+                    <rect class="er-box er-box--courses" x="256" y="24" width="172" height="96" rx="10"></rect>
+                    <path class="er-box-head" d="M266 24h152a10 10 0 0 1 10 10v16H256V34a10 10 0 0 1 10-10z"></path>
+                    <line x1="256" y1="50" x2="428" y2="50" stroke="var(--border-color)" stroke-width="1"></line>
+                    <text class="er-title" x="268" y="41.5">courses</text>
+                    <text class="er-count" x="418" y="41.5" text-anchor="end" data-er-count="courses">—</text>
+                    <text class="er-field" x="268" y="67">id<tspan class="er-pk"> PK</tspan></text>
+                    <text class="er-field" x="268" y="84">teacherId<tspan class="er-fk"> FK</tspan></text>
+                    <text class="er-field" x="268" y="101">status</text>
+                  </g>
+
+                  <!-- Thực thể: chapters -->
+                  <g>
+                    <rect class="er-box er-box--chapters" x="492" y="24" width="172" height="96" rx="10"></rect>
+                    <path class="er-box-head" d="M502 24h152a10 10 0 0 1 10 10v16H492V34a10 10 0 0 1 10-10z"></path>
+                    <line x1="492" y1="50" x2="664" y2="50" stroke="var(--border-color)" stroke-width="1"></line>
+                    <text class="er-title" x="504" y="41.5">chapters</text>
+                    <text class="er-count" x="654" y="41.5" text-anchor="end" data-er-count="chapters">—</text>
+                    <text class="er-field" x="504" y="67">id<tspan class="er-pk"> PK</tspan></text>
+                    <text class="er-field" x="504" y="84">courseId<tspan class="er-fk"> FK</tspan></text>
+                    <text class="er-field" x="504" y="101">status</text>
+                  </g>
+
+                  <!-- Thực thể: lessons -->
+                  <g>
+                    <rect class="er-box er-box--lessons" x="728" y="24" width="172" height="96" rx="10"></rect>
+                    <path class="er-box-head" d="M738 24h152a10 10 0 0 1 10 10v16H728V34a10 10 0 0 1 10-10z"></path>
+                    <line x1="728" y1="50" x2="900" y2="50" stroke="var(--border-color)" stroke-width="1"></line>
+                    <text class="er-title" x="740" y="41.5">lessons</text>
+                    <text class="er-count" x="890" y="41.5" text-anchor="end" data-er-count="lessons">—</text>
+                    <text class="er-field" x="740" y="67">id<tspan class="er-pk"> PK</tspan></text>
+                    <text class="er-field" x="740" y="84">chapterId<tspan class="er-fk"> FK</tspan></text>
+                    <text class="er-field" x="740" y="101">isPublic</text>
+                  </g>
+
+                  <!-- Thực thể: sqlQueries -->
+                  <g>
+                    <rect class="er-box er-box--sqlQueries" x="20" y="228" width="172" height="96" rx="10"></rect>
+                    <path class="er-box-head" d="M30 228h152a10 10 0 0 1 10 10v16H20v-16a10 10 0 0 1 10-10z"></path>
+                    <line x1="20" y1="254" x2="192" y2="254" stroke="var(--border-color)" stroke-width="1"></line>
+                    <text class="er-title" x="32" y="245.5">sqlQueries</text>
+                    <text class="er-count" x="182" y="245.5" text-anchor="end" data-er-count="sqlQueries">—</text>
+                    <text class="er-field" x="32" y="271">id<tspan class="er-pk"> PK</tspan></text>
+                    <text class="er-field" x="32" y="288">userId<tspan class="er-fk"> FK</tspan></text>
+                    <text class="er-field" x="32" y="305">status</text>
+                  </g>
+
+                  <!-- Thực thể: submissions -->
+                  <g>
+                    <rect class="er-box er-box--submissions" x="256" y="228" width="172" height="96" rx="10"></rect>
+                    <path class="er-box-head" d="M266 228h152a10 10 0 0 1 10 10v16H256v-16a10 10 0 0 1 10-10z"></path>
+                    <line x1="256" y1="254" x2="428" y2="254" stroke="var(--border-color)" stroke-width="1"></line>
+                    <text class="er-title" x="268" y="245.5">submissions</text>
+                    <text class="er-count" x="418" y="245.5" text-anchor="end" data-er-count="submissions">—</text>
+                    <text class="er-field" x="268" y="271">id<tspan class="er-pk"> PK</tspan></text>
+                    <text class="er-field" x="268" y="288">studentId<tspan class="er-fk"> FK</tspan></text>
+                    <text class="er-field" x="268" y="305">exerciseId<tspan class="er-fk"> FK</tspan></text>
+                  </g>
+
+                  <!-- Thực thể: exercises -->
+                  <g>
+                    <rect class="er-box er-box--exercises" x="492" y="228" width="172" height="96" rx="10"></rect>
+                    <path class="er-box-head" d="M502 228h152a10 10 0 0 1 10 10v16H492v-16a10 10 0 0 1 10-10z"></path>
+                    <line x1="492" y1="254" x2="664" y2="254" stroke="var(--border-color)" stroke-width="1"></line>
+                    <text class="er-title" x="504" y="245.5">exercises</text>
+                    <text class="er-count" x="654" y="245.5" text-anchor="end" data-er-count="exercises">—</text>
+                    <text class="er-field" x="504" y="271">id<tspan class="er-pk"> PK</tspan></text>
+                    <text class="er-field" x="504" y="288">chapterId<tspan class="er-fk"> FK</tspan></text>
+                    <text class="er-field" x="504" y="305">status</text>
+                  </g>
+
+                  <!-- Thực thể: schemaBlueprints -->
+                  <g>
+                    <rect class="er-box er-box--schemaBlueprints" x="728" y="228" width="172" height="96" rx="10"></rect>
+                    <path class="er-box-head" d="M738 228h152a10 10 0 0 1 10 10v16H728v-16a10 10 0 0 1 10-10z"></path>
+                    <line x1="728" y1="254" x2="900" y2="254" stroke="var(--border-color)" stroke-width="1"></line>
+                    <text class="er-title" x="740" y="245.5">schemaBlueprints</text>
+                    <text class="er-count" x="890" y="245.5" text-anchor="end" data-er-count="schemaBlueprints">—</text>
+                    <text class="er-field" x="740" y="271">id<tspan class="er-pk"> PK</tspan></text>
+                    <text class="er-field" x="740" y="288">chapterId<tspan class="er-fk"> FK</tspan></text>
+                    <text class="er-field" x="740" y="305">status</text>
+                  </g>
+                </svg>
+              </div>
+
+              <details class="er-relations">
+                <summary>Danh sách quan hệ 1–n (bản văn bản cho trình đọc màn hình)</summary>
+                <ul>
+                  <li>users.id → courses.teacherId (1–n)</li>
+                  <li>users.id → submissions.studentId (1–n)</li>
+                  <li>users.id → sqlQueries.userId (1–n)</li>
+                  <li>courses.id → chapters.courseId (1–n)</li>
+                  <li>chapters.id → lessons.chapterId (1–n)</li>
+                  <li>chapters.id → exercises.chapterId (1–n)</li>
+                  <li>chapters.id → schemaBlueprints.chapterId (1–n)</li>
+                  <li>exercises.id → submissions.exerciseId (1–n)</li>
+                </ul>
+              </details>
+            </div>
+          </section>
+
+          <!-- 4. Hoạt động gần đây & trạng thái hệ thống -->
+          <div class="dash-grid dash-grid--activity">
+            <section class="lab-panel dash-panel" aria-labelledby="activity-heading">
+              <div class="lab-panel-header">
+                <h2 id="activity-heading" class="lab-panel-title">Hoạt động gần đây</h2>
+                <span class="text-sm text-muted">Bài nộp · SQL · Góp ý</span>
+              </div>
+              <div class="lab-panel-body" id="activity-body">
+                <p class="scroll-hint">Vuốt ngang bảng để xem đủ 4 cột →</p>
+                <div class="table-wrap" id="activity-table-wrap">
+                  <table class="data-table activity-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Thời gian</th>
+                        <th scope="col">Hoạt động</th>
+                        <th scope="col">Người thực hiện</th>
+                        <th scope="col">Trạng thái</th>
+                      </tr>
+                    </thead>
+                    <tbody id="activity-tbody"></tbody>
+                  </table>
+                </div>
+                <div id="activity-empty" hidden></div>
+              </div>
+            </section>
+
+            <section class="lab-panel dash-panel" aria-labelledby="system-heading">
+              <div class="lab-panel-header">
+                <h2 id="system-heading" class="lab-panel-title">Trạng thái hệ thống</h2>
+                <span class="badge badge-success" id="system-health-badge">Ổn định</span>
+              </div>
+              <div class="lab-panel-body">
+                <ul class="status-list" id="system-status-list"></ul>
+
+                <div class="quick-links" aria-label="Truy cập nhanh">
+                  <a class="quick-link" href="admin-user-management.html">Quản lý người dùng <span>Thêm · Phân quyền →</span></a>
+                  <a class="quick-link" href="admin-course-config.html">Cấu hình khóa học <span>Chương · Dataset →</span></a>
+                  <a class="quick-link" href="../shared/settings.html">Cài đặt hệ thống <span>Giao diện · Dữ liệu →</span></a>
+                </div>
+
+                <div class="panel-actions mt-2">
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-reset-data">Đặt lại dữ liệu mẫu</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
