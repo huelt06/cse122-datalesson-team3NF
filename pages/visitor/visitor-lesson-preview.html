@@ -3,58 +3,163 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Bài giảng mẫu · DataLesson</title>
-    <link rel="stylesheet" href="../../css/study/overview.css" />
+    <title>Chuẩn hóa dữ liệu · Bài giảng mẫu | DB Quest</title>
+    <script src="../../js/study/theme.js" data-default-theme="dark"></script>
+    <link rel="stylesheet" href="../../css/study/theme.css" />
+    <link rel="stylesheet" href="../../css/study/db-bot.css" />
+    <link rel="stylesheet" href="../../css/study/preview.css" />
     <script defer src="../../js/study/seed.js"></script>
     <script defer src="../../js/study/api.js"></script>
-    <script defer src="../../js/study/quest.js"></script>
     <script defer src="../../js/study/learning.js"></script>
-    <link rel="stylesheet" href="../../css/study/portal.css" />
-    <link rel="stylesheet" href="../../css/study/study.css" />
-    <script defer src="../../js/study/study.js"></script>
+    <script defer src="../../js/study/ai-rules.js"></script>
+    <script defer src="../../js/study/db-tutor.js"></script>
+    <script defer src="../../js/study/db-bot-page.js"></script>
+    <script defer src="../../js/study/preview.js"></script>
+    <script defer src="../../js/study/db-bot.js"></script>
   </head>
   <body data-view="preview">
-    <a class="jump" href="#main-content">Đến nội dung</a>
-    <header>
-      <div class="wrap bar">
-        <a href="../../index.html" class="brand"
-          ><span class="logo"
-            ><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <ellipse cx="12" cy="5" rx="8" ry="3" />
-              <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" /></svg></span
-          >DataLesson</a
-        >
-        <nav aria-label="Điều hướng"></nav>
-        <div id="account"></div>
-      </div>
-    </header>
-    <main class="wrap" id="main-content">
-      <div class="heading">
-        <small>Bài giảng mẫu</small>
-        <h1>Chuẩn hóa bảng đăng ký</h1>
-      </div>
-      <section class="panel narrow">
-        <div class="reader">
-          <nav class="steps" aria-label="Chọn bước chuẩn hóa">
-            <h2>Lộ trình bài học</h2>
-            <button type="button" data-step="0"><b>1NF</b><span>Giá trị nguyên tử</span></button
-            ><button type="button" data-step="1"><b>2NF</b><span>Phụ thuộc bộ phận</span></button
-            ><button type="button" data-step="2"><b>3NF</b><span>Phụ thuộc bắc cầu</span></button
-            ><button type="button" data-step="3"><b>BCNF</b><span>Kiểm tra siêu khóa</span></button>
-            <span class="step-progress" aria-hidden="true"></span>
-          </nav>
-          <div class="stage">
-            <div id="slide" aria-live="polite"></div>
-            <div class="row">
-              <button id="back" class="soft">← Trước</button><strong id="step"></strong
-              ><button id="next">Tiếp →</button>
-            </div>
-          </div>
+    <header class="lesson-header">
+      <a class="home" href="../../index.html"
+        ><svg width="25" height="26" fill="#3468ef" viewBox="0 0 24 26" aria-hidden="true">
+          <ellipse cx="12" cy="5" rx="10" ry="4" />
+          <path d="M2 8q10 6 20 0v5q-10 7-20 0Zm0 7q10 7 20 0v5q-10 8-20 0Z" /></svg
+        ><strong>DB QUEST</strong><span>← Về Trang chủ</span></a
+      >
+      <div class="breadcrumb">
+        <div>
+          <span>Khóa học CSDL　›　</span><button id="browse">Xem thử bài giảng</button>　›　<b id="crumb"></b>
         </div>
-        <hr />
-        <a href="../../pages/student/student-normalization-exercise.html" class="btn">Làm bài tập →</a>
+        <span id="duration"></span>
+      </div>
+
+      <div id="account"></div>
+      <dialog id="more" class="popup">
+        <button class="close" aria-label="Đóng">×</button>
+        <h2>Bài giảng</h2>
+        <nav aria-label="Điều hướng"></nav>
+      </dialog>
+    </header>
+    <main id="main-content">
+      <nav id="lesson-toc" class="sidebar" aria-label="Lộ trình bài học">
+        <div class="chapter">
+          <button
+            type="button"
+            id="toc-toggle"
+            aria-controls="lesson-toc"
+            aria-expanded="true"
+            aria-label="Thu gọn mục lục"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="2.5" y="4" width="19" height="16" rx="3" />
+              <path d="M9 4v16m7-11-3 3 3 3" />
+            </svg>
+          </button>
+          <h2>Mục lục bài giảng</h2>
+          <span id="ring"></span>
+        </div>
+        <div id="goal"></div>
+        <div id="steps"></div>
+        <span id="compact-xp" aria-live="polite"></span>
+        <div id="xp"></div>
+        <button id="readings">☷　Bài giảng công khai</button
+        ><a href="../student/student-normalization-exercise.html">Làm bài tập chuẩn hóa ↗</a>
+        <div class="reward">✦　Nhận giấy xác nhận khi hoàn thành bài mẫu</div>
+      </nav>
+      <section class="studio" aria-labelledby="stage-title">
+        <div class="lesson-title">
+          <h1 id="stage-title" aria-live="polite"></h1>
+          <button id="hint" popovertarget="advice">
+            <img src="../../assets/db-bot.svg" alt="" width="26" height="26" />Mẹo DB Bot
+          </button>
+        </div>
+        <div id="advice" popover>
+          <strong>Mẹo thực hành</strong>
+          <p id="tip"></p>
+          <button data-chat class="tip" aria-haspopup="dialog" aria-controls="db-chat">Hỏi DB Bot →</button>
+        </div>
+        <p id="summary"></p>
+        <div class="lab">
+          <div id="tools">
+            <button id="play" class="primary">▶ Phát mô phỏng</button>
+            <div class="switcher" role="group" aria-label="So sánh bảng">
+              <button id="before">Trước khi tách</button><button id="after">Sau khi tách</button>
+            </div>
+            <button id="replay" title="Phát lại hiệu ứng" aria-label="Phát lại hiệu ứng">
+              ↻ <span>Phát lại</span>
+            </button>
+            <label
+              >Tốc độ<select id="rate" aria-label="Tốc độ">
+                <option value=".5">0.5x</option>
+                <option value="1" selected>1x</option>
+                <option value="1.5">1.5x</option>
+                <option value="2">2x</option>
+              </select></label
+            >
+            <label
+              >Zoom<select id="zoom" aria-label="Zoom">
+                <option value="75">75%</option>
+                <option value="90">90%</option>
+                <option value="100" selected>100%</option>
+                <option value="110">110%</option>
+                <option value="125">125%</option>
+                <option value="150">150%</option>
+              </select></label
+            >
+            <button id="expand-lab" type="button" title="Toàn màn hình" aria-label="Phóng to mô phỏng toàn màn hình" aria-pressed="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>
+                <path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/>
+              </svg>
+              <span>Thoát · Esc</span>
+            </button>
+          </div>
+          <div id="viewport"><div id="canvas"></div></div>
+          <div id="remember"></div>
+        </div>
       </section>
     </main>
-    <footer class="wrap">DataLesson　·　CSE122　/　Team 3NF</footer>
+    <footer class="controls">
+      <button id="back">← Quay lại</button>
+      <div class="foot-progress">
+        <div id="dots"></div>
+        <span id="step"></span>
+      </div>
+      <button id="next" class="primary"></button>
+    </footer>
+    <dialog id="join" class="popup">
+      <button class="close" aria-label="Đóng">×</button>
+      <h2>Đăng ký học miễn phí</h2>
+      <p>Tạo hồ sơ học thử trên trình duyệt này. Tên hiển thị và tiến độ chỉ được lưu trên thiết bị này.</p>
+      <form id="profile">
+        <label
+          >Tên hiển thị<input
+            name="nickname"
+            autocomplete="nickname"
+            required
+            maxlength="40"
+            placeholder="Ví dụ: Minh Anh"
+        /></label>
+        <button class="primary">Tạo hồ sơ học tập →</button>
+        <p role="status"></p>
+      </form>
+    </dialog>
+    <dialog id="certificate" class="popup">
+      <button class="close" aria-label="Đóng">×</button><strong>DB QUEST · CSE122</strong>
+      <h2>Xác nhận hoàn thành bài mẫu</h2>
+      <h3></h3>
+      <p>Đã học 4 dạng chuẩn và vượt qua kiểm tra nhanh bài Chuẩn hóa dữ liệu.</p>
+      <p>Giấy xác nhận tự học trên thiết bị cá nhân.</p>
+      <button class="primary" id="print">In hoặc lưu PDF</button>
+    </dialog>
   </body>
 </html>
