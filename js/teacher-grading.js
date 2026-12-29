@@ -44,7 +44,7 @@
     var el = document.getElementById("detail"), cur = state.sel && sub(state.sel);
     if (!cur) { el.innerHTML = DL.empty("Chọn một bài nộp ở danh sách bên trái để bắt đầu chấm."); return; }
     var ex = DL.exercise(cur.exerciseId), u = DL.user(cur.studentId);
-    var body = '<div class="text-sm text-slate-600 mb-4"><b class="text-slate-900">' + E(u.fullName) + "</b> · " + E(u.className) + " · nộp " + DL.fmtDate(cur.submittedAt) + "</div>" +
+    var body = '<div class="text-sm text-slate-600 mb-4"><b class="text-slate-900">' + E(u.fullName) + "</b> · " + E(u.className) + " · nộp " + DL.fmtDate(cur.submittedAt) + (ex.dueDate ? " · Hạn " + DL.fmtDate(ex.dueDate) + (cur.submittedAt > ex.dueDate ? " " + DL.badge("red", "Nộp muộn") : " " + DL.badge("green", "Đúng hạn")) : "") + "</div>" +
       '<div class="grid md:grid-cols-2 gap-4 mb-5"><div><h3 class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1.5">Bài làm sinh viên</h3><pre class="whitespace-pre-wrap font-mono text-xs bg-cyan-50 border border-cyan-100 rounded-xl p-3 min-h-28">' + E(cur.content) + "</pre></div>" +
       '<div><h3 class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1.5">Đáp án tham khảo</h3><pre class="whitespace-pre-wrap font-mono text-xs bg-green-50 border border-green-100 rounded-xl p-3 min-h-28">' + E(ex.solution) + "</pre></div></div>" +
       '<details class="mb-5 text-sm"><summary class="cursor-pointer font-semibold text-slate-700">Đề bài</summary><p class="mt-2 text-slate-600">' + E(ex.description) + "</p></details>" +
