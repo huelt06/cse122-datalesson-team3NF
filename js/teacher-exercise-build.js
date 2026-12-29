@@ -3,7 +3,7 @@
   var db = DL.db, E = DL.esc, C = DL.cls;
   var form = null, tried = false;
   var diffTone = { easy: "green", medium: "amber", hard: "red" };
-  var blank = function () { return { id: 0, chapterId: db.chapters[0].id, type: "sql", normalForm: null, title: "", difficulty: "easy", maxScore: 10, status: "active", description: "", solution: "", createdAt: "" }; };
+  var blank = function () { return { id: 0, chapterId: db.chapters[0].id, type: "sql", normalForm: null, title: "", difficulty: "auto", dueDate: null, maxScore: 10, status: "active", description: "", solution: "", createdAt: "" }; };
   var chapOpts = db.chapters.map(function (c) { return [c.id, "Chương " + c.order + ": " + c.title]; });
 
   document.getElementById("page").innerHTML = DL.pageHeader("TASK-11 · teacher-exercise-build", "Tạo bài tập",
@@ -14,6 +14,11 @@
     '<select id="fc" aria-label="Lọc chương" class="' + C.input + ' !w-auto"><option value="all">Mọi chương</option>' + DL.options(db.chapters.map(function (c) { return [c.id, "Chương " + c.order]; })) + "</select></div>" +
     '<div id="cards"></div></div><div id="form-wrap" class="xl:col-span-3 xl:sticky xl:top-6 hidden"></div></div>';
 
+  var toLocalInput = function (iso) { if (!iso) return ""; var d = new Date(iso); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };
+  var hintHtml = function () {
+    var r = DL.estimateDifficulty(form);
+    return "Đề xuất: " + DL.badge(diffTone[r.level], DL.diffLabel[r.level]) + ' <span class="text-xs text-slate-500">(' + r.points + " điểm" + (r.reasons.length ? " — " + E(r.reasons.join(", ")) : "") + ")</span>";
+  };
   var subCount = function (id) { return db.submissions.filter(function (s) { return s.exerciseId === id; }).length; };
 
   function renderCards() {
@@ -27,6 +32,7 @@
         DL.badge("blue", DL.typeLabel[e.type] + (e.normalForm ? " · " + e.normalForm : "")) + DL.badge(diffTone[e.difficulty], DL.diffLabel[e.difficulty]) + DL.badge(DL.statusTone(e.status), e.status === "active" ? "Đang mở" : "Đã tắt") + "</div>" +
         '<h3 class="font-bold leading-snug">' + E(e.title) + '</h3><p class="text-sm text-slate-600 mt-1 line-clamp-2">' + E(e.description) + "</p>" +
         '<div class="text-xs text-slate-500 mt-3">Chương ' + DL.chapter(e.chapterId).order + " · " + e.maxScore + " điểm · " + subCount(e.id) + ' bài nộp</div><div class="text-xs text-slate-400">Cập nhật ' + DL.fmtDate(e.updatedAt) + "</div>" +
+        '<div class="text-xs mt-1 font-medium ' + (e.dueDate ? (DL.dueState(e.dueDate).late ? "text-red-600" : "text-blue-700") : "text-slate-400") + '">Hạn nộp: ' + (e.dueDate ? DL.fmtDate(e.dueDate) + " · " + DL.dueState(e.dueDate).text : "Không giới hạn") + "</div>" +
         '<div class="flex gap-2 mt-3"><button data-act="edit" data-id="' + e.id + '" class="' + C.outline + ' !py-1">Sửa</button><button data-act="toggle" data-id="' + e.id + '" class="' + C.outline + ' !py-1">' + (e.status === "active" ? "Tắt" : "Mở") +
         '</button><button data-act="del" data-id="' + e.id + '" class="' + C.danger + ' !py-1">Xóa</button></div></article>';
     }).join("") : DL.empty("Không có bài tập phù hợp bộ lọc.");
@@ -39,6 +45,8 @@
     if (!form.solution.trim()) e.solution = "Cần nhập đáp án tham khảo để chấm bài.";
     if (!(form.maxScore > 0 && form.maxScore <= 100)) e.maxScore = "Điểm tối đa từ 1 đến 100.";
     if (form.type === "normalization" && !form.normalForm) e.normalForm = "Chọn dạng chuẩn.";
+    if (form.dueDate && isNaN(new Date(form.dueDate))) e.dueDate = "Hạn nộp không hợp lệ.";
+    else if (form.dueDate && form.dueDate !== form._origDue && new Date(form.dueDate) <= new Date()) e.dueDate = "Hạn nộp phải sau thời điểm hiện tại.";
     return e;
   }
   function renderForm() {
@@ -50,8 +58,10 @@
       DL.field("Tiêu đề *", '<input data-f="title" class="' + C.input + '" value="' + E(f.title) + '" placeholder="VD: Truy vấn JOIN nhiều bảng">', er.title) +
       '<div class="grid sm:grid-cols-3 gap-4">' +
       DL.field("Loại bài", '<select data-f="type" class="' + C.input + '">' + DL.options(Object.keys(DL.typeLabel).map(function (k) { return [k, DL.typeLabel[k]]; }), f.type) + "</select>") +
-      DL.field("Độ khó", '<select data-f="difficulty" class="' + C.input + '">' + DL.options(Object.keys(DL.diffLabel).map(function (k) { return [k, DL.diffLabel[k]]; }), f.difficulty) + "</select>") +
+      DL.field("Độ khó", '<select data-f="difficulty" class="' + C.input + '">' + DL.options([["auto", "Tự động xác định"]].concat(Object.keys(DL.diffLabel).map(function (k) { return [k, DL.diffLabel[k]]; })), f.difficulty) + "</select>") +
       DL.field("Điểm tối đa", '<input data-f="maxScore" type="number" class="' + C.input + '" value="' + f.maxScore + '">', er.maxScore) + "</div>" +
+      '<div id="diff-hint" class="rounded-lg bg-cyan-50 border border-cyan-100 text-sm text-cyan-900 px-3 py-2">' + hintHtml() + "</div>" +
+      '<div class="grid sm:grid-cols-2 gap-4">' + DL.field("Hạn nộp (tùy chọn)", '<input data-f="dueDate" type="datetime-local" class="' + C.input + '" value="' + toLocalInput(f.dueDate) + '">', er.dueDate, "Để trống nếu không giới hạn thời gian.") + "</div>" +
       '<div class="grid sm:grid-cols-2 gap-4">' + DL.field("Chương", '<select data-f="chapterId" class="' + C.input + '">' + DL.options(chapOpts, f.chapterId) + "</select>") +
       (f.type === "normalization" ? DL.field("Dạng chuẩn *", '<select data-f="normalForm" class="' + C.input + '"><option value="">— chọn —</option>' + DL.options(["1NF", "2NF", "3NF", "BCNF"].map(function (n) { return [n, n]; }), f.normalForm) + "</select>", er.normalForm) : "") + "</div>" +
       DL.field("Đề bài *", '<textarea data-f="description" rows="4" class="' + C.input + '">' + E(f.description) + "</textarea>", er.description, "") +
@@ -59,7 +69,7 @@
       '<div class="flex gap-2 pt-1"><button type="submit" class="' + C.primary + '">' + (f.id ? "Lưu thay đổi" : "Tạo bài tập") + '</button><button type="button" data-act="close" class="' + C.outline + '">Hủy</button></div></form>';
     wrap.innerHTML = DL.card(f.id ? "Chỉnh sửa bài tập" : "Bài tập mới", body, { right: '<button type="button" data-act="close" class="text-sm text-slate-500 hover:underline cursor-pointer">Đóng</button>' });
   }
-  function open(f) { form = f; tried = false; renderForm(); renderCards(); if (f) document.getElementById("form-wrap").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  function open(f) { form = f; if (f) f._origDue = f.dueDate || null; tried = false; renderForm(); renderCards(); if (f) document.getElementById("form-wrap").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
 
   ["q", "ft", "fc"].forEach(function (id) { document.getElementById(id).addEventListener("input", renderCards); });
   document.getElementById("new").onclick = function () { open(blank()); };
@@ -77,10 +87,13 @@
   wrap.addEventListener("click", function (e) { if (e.target.closest('[data-act="close"]')) open(null); });
   wrap.addEventListener("input", function (e) {
     var k = e.target.dataset.f; if (!k) return;
-    form[k] = k === "maxScore" || k === "chapterId" ? +e.target.value : e.target.value || (k === "normalForm" ? null : "");
+    if (k === "dueDate") form.dueDate = e.target.value ? new Date(e.target.value).toISOString() : null;
+    else form[k] = k === "maxScore" || k === "chapterId" ? +e.target.value : e.target.value || (k === "normalForm" ? null : "");
+    document.getElementById("diff-hint").innerHTML = hintHtml();
   });
   wrap.addEventListener("change", function (e) {
     if (e.target.dataset.f === "type") { if (form.type !== "normalization") form.normalForm = null; renderForm(); }
+    else if (e.target.dataset.f === "normalForm") document.getElementById("diff-hint").innerHTML = hintHtml();
   });
   wrap.addEventListener("submit", function (e) {
     e.preventDefault(); tried = true;
@@ -88,6 +101,8 @@
     var isNew = !form.id;
     form.createdAt = form.createdAt || new Date().toISOString();
     if (form.type !== "normalization") form.normalForm = null;
+    if (form.difficulty === "auto") form.difficulty = DL.estimateDifficulty(form).level;
+    delete form._origDue;
     DL.upsertExercise(form);
     DL.flash(document.getElementById("flash"), isNew ? "Đã tạo bài tập mới." : "Đã cập nhật bài tập.");
     open(null);
