@@ -75,7 +75,7 @@
   };
   DL.card = function (title, body, opts) {
     opts = opts || {};
-    return '<section class="bg-white border border-slate-200 rounded-2xl shadow-sm ' + (opts.cls || "") + '">' +
+    return '<section class="min-w-0 bg-white border border-slate-200 rounded-2xl shadow-sm ' + (opts.cls || "") + '">' +
       (title ? '<header class="flex items-center justify-between px-5 py-3.5 border-b border-slate-100"><h2 class="font-bold text-slate-900">' + title + "</h2>" + (opts.right || "") + "</header>" : "") +
       '<div class="p-5">' + body + "</div></section>";
   };
@@ -137,6 +137,41 @@
     document.getElementById("menu-open").onclick = function () { toggle(true); };
     ov.onclick = function () { toggle(false); };
     document.getElementById("reset-data").onclick = function () { if (confirm("Khôi phục toàn bộ dữ liệu mẫu ban đầu?")) DL.reset(); };
+  };
+
+
+  /* ---------- Tự xác định độ khó của đề ---------- */
+  DL.estimateDifficulty = function (f) {
+    var pts = 0, why = [], sol = f.solution || "", desc = f.description || "", s = strip(sol);
+    var count = function (re, text) { return (text.match(re) || []).length; };
+    if (f.type === "sql") {
+      var joins = count(/\bjoin\b/g, s), sel = count(/\bselect\b/g, s);
+      if (joins) { pts += joins * 1.5; why.push(joins + " phép JOIN"); }
+      if (sel > 1) { pts += 2; why.push("truy vấn con"); }
+      [["group by", 1.5, "GROUP BY"], ["having", 1.5, "HAVING"], ["union", 1.5, "UNION"], ["exists", 1.5, "EXISTS"], ["distinct", 0.5, "DISTINCT"], ["order by", 0.5, "ORDER BY"], ["like", 0.5, "LIKE"]].forEach(function (c) {
+        if (new RegExp("\\b" + c[0] + "\\b").test(s)) { pts += c[1]; why.push(c[2]); }
+      });
+    } else if (f.type === "er") {
+      var ents = count(/[A-Za-z_]\w*\s*\(/g, sol), nn = count(/\bn\s*[–—-]\s*n\b/gi, sol);
+      if (ents) { pts += ents * 0.8; why.push(ents + " thực thể/bảng"); }
+      if (nn) { pts += nn * 1.5; why.push(nn + " quan hệ n–n"); }
+      if (/đa trị|phức hợp|kế thừa|thực thể yếu|da tri|phuc hop|ke thua|thuc the yeu/i.test(desc + " " + sol)) { pts += 1.5; why.push("khái niệm nâng cao"); }
+    } else {
+      var base = { "1NF": 0.5, "2NF": 1.5, "3NF": 2.5, "BCNF": 4.5 }[f.normalForm] || 2;
+      pts += base; why.push("dạng chuẩn " + (f.normalForm || "chưa chọn"));
+      var fds = count(/->|→/g, desc + " " + sol), tbs = count(/[A-Za-z_]\w*\s*\(/g, sol);
+      if (fds) { pts += fds * 0.4; why.push(fds + " phụ thuộc hàm"); }
+      if (tbs) { pts += tbs * 0.4; why.push(tbs + " bảng sau tách"); }
+    }
+    var words = desc.trim() ? desc.trim().split(/\s+/).length : 0;
+    if (words > 120) { pts += 2; why.push("đề bài dài"); } else if (words > 60) { pts += 1; why.push("đề bài khá dài"); }
+    if (sol.split("\n").length > 6) { pts += 1; why.push("đáp án nhiều bước"); }
+    return { level: pts < 3 ? "easy" : pts < 6 ? "medium" : "hard", points: Math.round(pts * 10) / 10, reasons: why };
+  };
+  DL.dueState = function (iso) {
+    if (!iso) return null;
+    var diff = new Date(iso) - new Date();
+    return diff < 0 ? { late: true, text: "Quá hạn" } : { late: false, text: diff < 864e5 * 2 ? "Sắp đến hạn" : "Còn hạn" };
   };
 
   /* ---------- Chấm tự động ---------- */
