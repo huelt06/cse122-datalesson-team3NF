@@ -1,0 +1,350 @@
+#theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+#theme-toggle:hover {
+  background: #e9f2ff;
+  color: #245ddc;
+}
+.dark #theme-toggle:hover {
+  background: var(--high);
+  color: white;
+}
+.visitor-layout .bar #theme-toggle {
+  align-self: center;
+}
+.visitor-layout header > #theme-toggle {
+  position: absolute;
+  left: 68px;
+  top: 11px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+.dark .visitor-layout header > #theme-toggle {
+  background: var(--surface);
+}
+@media (max-width: 390px) {
+  body:not([data-view="home"]) .bar {
+    gap: 6px;
+  }
+  .bar #account {
+    gap: 3px;
+  }
+  .bar .brand {
+    gap: 6px;
+  }
+}
+#theme-toggle .sun,
+.dark #theme-toggle .moon {
+  display: none;
+}
+.dark #theme-toggle .sun {
+  display: block;
+  color: #ffcf69;
+}
+:root.dark {
+  color-scheme: dark;
+  --line: #304462;
+  --surface: #142239;
+  --inset: #0c182b;
+  --high: #233958;
+  --muted: #b5c6df;
+  --accent: #8ebaff;
+  color: #edf4ff;
+  background: #0c1526;
+}
+.dark body {
+  background:
+    radial-gradient(ellipse at 78% 20%, #19365c, transparent 50%), linear-gradient(#0b1526, #0d192c);
+}
+
+.dark body:not([data-view="home"]) {
+  --ink: #edf4ff;
+  --muted: #b5c6df;
+  --accent: #8ebaff;
+  --line: #304462;
+  --bg-page: #0c1526;
+  --bg-surface: var(--surface);
+  --bg-subtle: var(--inset);
+  --text-main: var(--ink);
+  --text-muted: var(--muted);
+  --border-color: var(--line);
+  --green: #82ebc4;
+  --red: #ffacb3;
+  --gold: #ffcf77;
+  --violet: #d1acff;
+  --cyan: #69ddec;
+  --primary-soft: #21395f;
+  --pk-gold-soft: #43351d;
+  --pk-gold-text: var(--gold);
+  --fk-violet-soft: #342857;
+  --fk-violet-text: var(--violet);
+  --accent-cyan-soft: #153f50;
+  --accent-cyan-text: var(--cyan);
+  --status-success-soft: #103e38;
+  --status-danger-soft: #482737;
+  color: var(--ink);
+}
+.dark body:not([data-view="home"]) :is(a:not(.btn), summary, .heading small, .page-title) {
+  color: var(--accent);
+}
+.dark body:not([data-view="home"]) :is(.brand, .lab-heading, .lab-panel-title, h1, h2, h3) {
+  color: var(--ink);
+}
+.dark
+  body:not([data-view="home"])
+  :is(
+    header:not(.visitor-layout > header),
+    .bar,
+    .panel,
+    .entity,
+    .lab-panel,
+    .lab-panel-header,
+    .erd-card,
+    .adventure section,
+    .reading,
+    .reader .stage,
+    #slide,
+    .jump,
+    .t-output,
+    .t-log
+  ) {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.dark body.visitor-layout header {
+  background: transparent;
+}
+.dark .visitor-layout .rail-toggle {
+  background: var(--high);
+  border-color: var(--line);
+  color: var(--accent);
+}
+.dark
+  body:not([data-view="home"])
+  :is(
+    nav a,
+    .fields label,
+    .connect label,
+    .timer-option,
+    #char-count,
+    .erd-col-type,
+    #challenge-prompt,
+    .lab-panel .text-muted,
+    .tutor p,
+    .tutor ol,
+    .module p
+  ) {
+  color: var(--muted);
+}
+.dark
+  body:not([data-view="home"])
+  :is(
+    .soft,
+    nav a.active,
+    nav a:hover,
+    .steps button[aria-current],
+    .reading[open] summary,
+    #ideas button,
+    #answers button,
+    #learning td a,
+    .erd-card-head,
+    .erd-card-head:hover,
+    .stream-stage-head,
+    .tutor .t-light,
+    #account .btn.soft,
+    #learning .metrics .panel:last-child .bad
+  ) {
+  background: var(--high);
+  color: #bcdaff;
+  border-color: #43628c;
+}
+.dark
+  body:not([data-view="home"])
+  :is(
+    input:not([type="checkbox"]),
+    select,
+    textarea,
+    .tutor textarea:read-only,
+    .sql-editor,
+    .reading pre,
+    .steps,
+    #exercise,
+    .connect,
+    .idea,
+    .empty,
+    .stream-funnel,
+    .hint-box,
+    #status,
+    .history-item
+  ) {
+  color: var(--ink);
+  background: var(--inset);
+  border-color: #3d5472;
+  caret-color: var(--accent);
+}
+.dark
+  body:not([data-view="home"])
+  :is(button:disabled, .steps button b, th, .badge-disabled, .badge-loading) {
+  background: var(--high);
+  color: var(--muted);
+  border-color: var(--line);
+}
+.dark :is(.steps button, .steps button b) {
+  color: var(--muted);
+}
+.dark .steps button[aria-current] b {
+  background: #245bd3;
+  color: white;
+}
+.dark .step-progress {
+  background: linear-gradient(90deg, #38d9ab var(--done), var(--line) var(--done));
+}
+.dark
+  body:not([data-view="home"])
+  :is(
+    td,
+    th,
+    .reader .stage > .row,
+    .reading summary,
+    .connect,
+    .sheet,
+    hr,
+    .erd-col-item,
+    .erd-card-head,
+    .stream-stage
+  ) {
+  border-color: var(--line);
+}
+.dark body:not([data-view="home"]) :is(input, textarea)::placeholder {
+  color: #a7b9d2;
+}
+.dark body:not([data-view="home"]) :focus-visible {
+  outline-color: #8ebaff;
+}
+.dark
+  body:not([data-view="home"])
+  :is(
+    .ok,
+    .tag,
+    .badge-success,
+    .lab-banner--success,
+    .stream-row--match td,
+    .stream-stage:last-child .stream-stage-head,
+    #ai-status.t-success
+  ) {
+  background: #103e38;
+  color: var(--green);
+}
+.dark
+  body:not([data-view="home"])
+  :is(
+    .bad,
+    .badge-danger,
+    .state-box--error,
+    .lab-banner--error,
+    .stream-row--filtered td,
+    #ai-status.t-error
+  ) {
+  background: #482737;
+  color: var(--red);
+}
+.dark body:not([data-view="home"]) :is(.gold, #slide .gold, #bonus, .badge-pending) {
+  background: #43351d;
+  color: var(--gold);
+}
+.dark
+  body:not([data-view="home"])
+  :is(
+    .violet,
+    #slide .violet,
+    #slide code,
+    .t-icon,
+    .t-head h2 span,
+    .tutor #ai-toggle,
+    .tutor .t-preset,
+    #ai-status.t-info,
+    #flash[data-face="Định nghĩa"]
+  ) {
+  background: #342857;
+  color: var(--violet);
+  border-color: #614995;
+}
+.dark #learning tbody tr:hover,
+.dark .data-table tbody tr:hover {
+  background: var(--high);
+}
+.dark #flash,
+.dark #flash[data-face="Thuật ngữ"] {
+  background: var(--high);
+  color: #c6dcff;
+}
+.dark #flash:before {
+  color: var(--muted);
+}
+.dark #canvas-view,
+.dark .erd-list {
+  background:
+    radial-gradient(#344966 1px, transparent 1px) 0 0/14px 14px,
+    var(--inset);
+}
+.dark #board .entity b {
+  background: #233e68;
+  color: #c2deff;
+}
+.dark #board .entity:nth-of-type(even) b {
+  background: #342857;
+  color: var(--violet);
+}
+.dark #board svg path {
+  stroke: #b89aff;
+}
+.dark #board svg text {
+  fill: #decaff;
+  stroke: var(--inset);
+}
+.dark .tutor {
+  --ink-t: var(--ink);
+  --violet-t: var(--violet);
+  --line-t: #47537a;
+  background: linear-gradient(120deg, #211f40, var(--surface));
+  border-color: var(--line-t);
+}
+.dark #ai-status {
+  background: var(--inset);
+  color: var(--muted);
+}
+.dark body[data-view="sql"] .handin {
+  background: var(--surface);
+}
+.dark body[data-view="sql"] #response {
+  color: var(--green);
+}
+.dark .stream-funnel [style*="#166534"] {
+  color: var(--green) !important;
+}
+.dark .stream-funnel [style*="#991b1b"] {
+  color: var(--red) !important;
+}
+
+:root:not(.dark) { color-scheme: light; }
+.dark body[data-view="sql"] a.skip-link {color:white}
+.dark .badge-info, .dark .clause-kw, .dark .module h3 span {color:#aacfff}
+.dark .module .icon {background:var(--high);color:var(--accent)}
+.dark .module:nth-child(2) .icon {background:#163e50;color:var(--cyan)}
+.dark .module:nth-child(3) .icon {background:#43351d;color:var(--gold)}
+.dark .module:nth-child(4) .icon {background:#342857;color:var(--violet)}
+.dark #flash {box-shadow:0 5px 0 #304462;border-color:#50658a}
+.dark .visitor-layout.rail-compact .bar .rail-label {color:#edf4ff}
+.dark #sql-progress::-webkit-progress-bar {background:var(--high)}
+.dark .steps button:disabled {opacity:.7}

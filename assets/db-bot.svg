@@ -1,0 +1,84 @@
+<svg id="hello" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280" fill="none" stroke="#173755" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<style>
+  /* Chỉ chuyển động khi trang chủ gọi hình với #hello. */
+  @media (prefers-reduced-motion: no-preference) {
+    #hello:target .float { animation: hover-bot 3.6s ease-in-out infinite; }
+    #hello:target .shadow {
+      transform-origin: 147px 262px;
+      animation: breathe 3.6s ease-in-out infinite;
+    }
+    #hello:target .forearm {
+      transform-origin: 73px 177px;
+      animation: lift-arm 5.6s ease-in-out infinite;
+    }
+    #hello:target .hand {
+      transform-origin: 45px 161px;
+      animation: wave 5.6s ease-in-out infinite;
+    }
+  }
+  @keyframes hover-bot {
+    0%, 100% { transform: translateY(7px); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1.06); opacity: .28; }
+    50% { transform: scale(.83); opacity: .16; }
+  }
+  @keyframes lift-arm {
+    0%, 42%, 100% { transform: rotate(0); }
+    9%, 22% { transform: rotate(13deg); }
+    15%, 29% { transform: rotate(5deg); }
+    35% { transform: rotate(11deg); }
+  }
+  @keyframes wave {
+    0%, 42%, 100% { transform: rotate(0); }
+    10%, 23% { transform: rotate(10deg); }
+    16%, 29% { transform: rotate(-13deg); }
+    35% { transform: rotate(7deg); }
+  }
+</style>
+<defs>
+ <radialGradient id="shell" cx=".32" cy=".22" r=".82"><stop stop-color="#fff"/><stop offset=".55" stop-color="#edf6ff"/><stop offset=".82" stop-color="#c6d8ea"/><stop offset="1" stop-color="#89a6c5"/></radialGradient>
+ <linearGradient id="metal" x2=".6" y2="1"><stop stop-color="#cbefff"/><stop offset=".5" stop-color="#74b9ed"/><stop offset="1" stop-color="#3569a1"/></linearGradient>
+ <linearGradient id="glass" x2=".2" y2="1"><stop stop-color="#456580"/><stop offset=".7" stop-color="#183751"/><stop offset="1" stop-color="#264765"/></linearGradient>
+ <radialGradient id="screen"><stop stop-color="#88edff"/><stop offset="1" stop-color="#589ee2"/></radialGradient>
+ <filter id="blur" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<ellipse class="shadow" cx="147" cy="262" rx="49" ry="7" fill="#6687a7" opacity=".24" stroke="none" filter="url(#blur)"/>
+<g class="float">
+<g transform="rotate(7 142 139)">
+ <path d="M97 169Q84 176 73 177" stroke-width="21"/><path d="M97 169Q84 176 73 177" stroke="url(#metal)" stroke-width="15"/>
+ <g class="forearm">
+ <path d="M74 167Q59 168 46 153L31 170Q52 194 75 187Z" fill="url(#shell)"/>
+ <g class="hand">
+ <g transform="translate(40 155) rotate(-37)">
+  <path d="M-13 3Q-21-3-23-13C-24-21-15-22-13-15L-12-28C-11-36-2-35-2-27V-33C-1-41 9-40 9-32V-27C11-34 20-31 19-23L17-10C24-21 31-12 24-4L13 7Z" fill="url(#shell)"/>
+  <path d="M-13-15L-11-9M-2-27V-15M9-27V-16M17-10Q8-12 6-5" stroke-width="2"/>
+  <rect x="-13" y="3" width="27" height="9" rx="4" fill="url(#metal)"/>
+ </g>
+ </g>
+ </g>
+ <path d="M188 165Q216 169 222 199" stroke-width="20"/><path d="M188 165Q216 169 222 199" stroke="url(#metal)" stroke-width="14"/>
+ <g transform="translate(222 207) rotate(-22)">
+  <path d="M-10 2Q-16 6-15 17C-14 25-7 23-6 17V24C-6 32 3 31 4 24C7 29 14 25 14 20L12 6Z" fill="url(#shell)"/>
+  <path d="M4 24V16M-6 17V13" stroke-width="2"/>
+  <rect x="-11" y="-7" width="23" height="16" rx="7" fill="url(#metal)"/>
+  <rect x="-15" y="-35" width="30" height="39" rx="13" fill="url(#shell)"/>
+ </g>
+ <path d="M91 170C91 133 192 133 194 169C195 202 178 242 143 242S94 205 91 170Z" fill="url(#shell)"/>
+ <path d="M100 177Q111 233 146 232" stroke="white" stroke-width="5" opacity=".7"/>
+ <ellipse cx="143" cy="153" rx="34" ry="10" fill="url(#metal)"/>
+ <path d="M117 179Q117 173 124 173H163Q170 173 169 180L166 200Q165 207 157 207H128Q121 207 120 201Z" fill="url(#screen)" stroke="#5079a2"/>
+ <g stroke="#d9fbff" stroke-width="2.5"><path d="M139 182h20m-20 7h17m-17 7h12m-22-14h2m-2 7h2m-2 7h2"/></g>
+ <path d="M142 38V15" stroke-width="6"/><circle cx="142" cy="13" r="8" fill="url(#metal)"/>
+ <ellipse cx="142" cy="41" rx="20" ry="8" fill="url(#metal)"/>
+ <rect x="56" y="79" width="174" height="46" rx="15" fill="url(#metal)"/>
+ <path d="M69 101C69 55 85 39 140 38C197 37 217 54 217 101C217 143 195 154 144 154C94 154 69 143 69 101Z" fill="url(#shell)"/>
+ <path d="M84 72Q92 48 135 47" stroke="white" stroke-width="6"/>
+ <path d="M83 102C83 71 96 63 142 63S203 71 203 102C203 131 190 140 143 140S83 130 83 102Z" fill="url(#glass)" stroke="#67829a" stroke-width="4"/>
+ <path d="M91 92Q94 70 133 71" stroke="#fff" opacity=".16" stroke-width="5"/>
+ <path d="M104 103C105 89 121 88 123 103M164 103C166 88 182 89 183 103" stroke="#8cf4ff" stroke-width="5"/>
+ <path d="M131 112H155C153 128 134 128 131 112Z" fill="#88edff" stroke="#88edff" stroke-width="2"/>
+ <path d="M101 112h9m66 0h9" stroke="#72c8fa" opacity=".5" stroke-width="4"/>
+</g>
+</g></svg>
