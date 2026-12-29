@@ -1,0 +1,594 @@
+{
+ "users": [
+  {
+   "id": 2,
+   "fullName": "TS. Nguyễn Minh Quân",
+   "email": "quan.nm@datalesson.edu.vn",
+   "role": "teacher",
+   "status": "active"
+  },
+  {
+   "id": 10,
+   "fullName": "Nguyễn Văn A",
+   "role": "student",
+   "status": "active",
+   "className": "CNTT1"
+  },
+  {
+   "id": 11,
+   "fullName": "Đỗ Minh Khoa",
+   "role": "student",
+   "status": "active",
+   "className": "CNTT1"
+  },
+  {
+   "id": 12,
+   "fullName": "Vũ Thu Hà",
+   "role": "student",
+   "status": "active",
+   "className": "CNTT1"
+  },
+  {
+   "id": 13,
+   "fullName": "Bùi Quốc Bảo",
+   "role": "student",
+   "status": "active",
+   "className": "CNTT1"
+  },
+  {
+   "id": 14,
+   "fullName": "Dương Hải Đăng",
+   "role": "student",
+   "status": "active",
+   "className": "CNTT2"
+  },
+  {
+   "id": 15,
+   "fullName": "Trần Thị Bình",
+   "role": "student",
+   "status": "active",
+   "className": "CNTT2"
+  },
+  {
+   "id": 16,
+   "fullName": "Lê Hoàng Nam",
+   "role": "student",
+   "status": "active",
+   "className": "CNTT2"
+  },
+  {
+   "id": 17,
+   "fullName": "Phạm Gia Huy",
+   "role": "student",
+   "status": "active",
+   "className": "CNTT2"
+  },
+  {
+   "id": 18,
+   "fullName": "Hoàng Mai Anh",
+   "role": "student",
+   "status": "active",
+   "className": "CNTT3"
+  },
+  {
+   "id": 19,
+   "fullName": "Ngô Đức Long",
+   "role": "student",
+   "status": "active",
+   "className": "CNTT3"
+  },
+  {
+   "id": 20,
+   "fullName": "Đặng Thùy Linh",
+   "role": "student",
+   "status": "active",
+   "className": "CNTT3"
+  },
+  {
+   "id": 21,
+   "fullName": "Phan Tuấn Kiệt",
+   "role": "student",
+   "status": "active",
+   "className": "CNTT3"
+  }
+ ],
+ "chapters": [
+  {
+   "id": 1,
+   "title": "Mô hình Thực thể – Quan hệ (ER)"
+  },
+  {
+   "id": 2,
+   "title": "Mô hình dữ liệu quan hệ & Khóa"
+  },
+  {
+   "id": 3,
+   "title": "Phụ thuộc hàm & Bao đóng"
+  },
+  {
+   "id": 4,
+   "title": "Chuẩn hóa 1NF, 2NF, 3NF và BCNF"
+  },
+  {
+   "id": 5,
+   "title": "Ngôn ngữ truy vấn SQL"
+  }
+ ],
+ "schemaBlueprints": [
+  {
+   "id": 1,
+   "title": "Quản lý thư viện",
+   "chapterId": 1,
+   "desc": "Mô hình thư viện gồm độc giả, sách và phiếu mượn; mỗi phiếu mượn ứng với một độc giả và một cuốn sách.",
+   "entities": [
+    "DocGia",
+    "Sach",
+    "PhieuMuon"
+   ],
+   "status": "published",
+   "updatedAt": "2026-12-10T14:00:00Z",
+   "createdBy": 2
+  },
+  {
+   "id": 2,
+   "title": "Quản lý sinh viên – học phần",
+   "chapterId": 1,
+   "desc": "Lược đồ chuẩn hóa cho đăng ký học phần: sinh viên, học phần, lượt đăng ký và điểm.",
+   "entities": [
+    "Student",
+    "Course",
+    "Enrollment",
+    "Grade"
+   ],
+   "status": "published",
+   "updatedAt": "2026-12-11T14:00:00Z",
+   "createdBy": 2
+  },
+  {
+   "id": 3,
+   "title": "Bán hàng minimarket",
+   "chapterId": 2,
+   "desc": "Mô hình bán hàng có nhà cung cấp, sản phẩm và hóa đơn. Bảng ChiTietHoaDon minh họa khóa chính tổ hợp kiêm khóa ngoại.",
+   "entities": [
+    "NhaCungCap",
+    "SanPham",
+    "HoaDon",
+    "ChiTietHoaDon"
+   ],
+   "status": "published",
+   "updatedAt": "2026-12-12T14:00:00Z",
+   "createdBy": 2
+  },
+  {
+   "id": 4,
+   "title": "Đặt phòng khách sạn",
+   "chapterId": 4,
+   "desc": "Bản nháp mô hình đặt phòng: khách hàng, phòng và phiếu đặt phòng.",
+   "entities": [
+    "KhachHang",
+    "Phong",
+    "DatPhong"
+   ],
+   "status": "draft",
+   "updatedAt": "2026-12-14T14:00:00Z",
+   "createdBy": 2
+  },
+  {
+   "id": 5,
+   "title": "Quản lý nhân sự (Bản cũ)",
+   "chapterId": 5,
+   "desc": "Mô hình nhân sự – phòng ban của học kỳ trước, đã được lưu trữ.",
+   "entities": [
+    "NhanVien",
+    "PhongBan"
+   ],
+   "status": "archived",
+   "updatedAt": "2026-12-05T14:00:00Z",
+   "createdBy": 2
+  }
+ ],
+ "exercises": [
+  {
+   "id": 1,
+   "title": "Vẽ ER quản lý mượn trả sách thư viện",
+   "chapterId": 1,
+   "type": "er",
+   "normalForm": null,
+   "difficulty": "medium",
+   "desc": "Từ mô tả nghiệp vụ thư viện, hãy xác định thực thể, thuộc tính, khóa chính và tỉ số bản số.",
+   "maxScore": 10,
+   "status": "active",
+   "answer": "DocGia(maDG, hoTen)\nSach(maSach, tenSach)\nPhieuMuon(maPhieu, maDG, maSach, ngayMuon)",
+   "updatedAt": "2026-12-11T09:00:00Z"
+  },
+  {
+   "id": 2,
+   "title": "Loại bỏ phụ thuộc bộ phận khỏi bảng HoaDonChiTiet",
+   "chapterId": 4,
+   "type": "normalization",
+   "normalForm": "2NF",
+   "difficulty": "easy",
+   "desc": "Bảng HoaDonChiTiet(maHD, maSP, tenSP, donGia, soLuong) có phụ thuộc bộ phận.",
+   "maxScore": 10,
+   "status": "active",
+   "answer": "SanPham(maSP, tenSP)\nHoaDonChiTiet(maHD, maSP, donGia, soLuong)",
+   "updatedAt": "2026-12-11T09:00:00Z"
+  },
+  {
+   "id": 3,
+   "title": "Chuẩn hóa lược đồ DangKyHoc về 3NF",
+   "chapterId": 4,
+   "type": "normalization",
+   "normalForm": "3NF",
+   "difficulty": "medium",
+   "desc": "DangKyHoc(maSV, maMH, tenMH, soTC, maGV, tenGV) có các phụ thuộc bắc cầu.",
+   "maxScore": 10,
+   "status": "active",
+   "answer": "SinhVien(maSV)\nMonHoc(maMH, tenMH, soTC, maGV)\nGiangVien(maGV, tenGV)\nDangKy(maSV, maMH)",
+   "updatedAt": "2026-12-11T09:00:00Z"
+  },
+  {
+   "id": 4,
+   "title": "Kiểm tra và tách bảng về dạng chuẩn BCNF",
+   "chapterId": 4,
+   "type": "normalization",
+   "normalForm": "BCNF",
+   "difficulty": "hard",
+   "desc": "Cho quan hệ LichDay(maGV, maMH, phongHoc) với các phụ thuộc hàm.",
+   "maxScore": 10,
+   "status": "active",
+   "answer": "GiangVienPhong(maGV, phongHoc)\nPhanCong(maGV, maMH)",
+   "updatedAt": "2026-12-11T09:00:00Z"
+  },
+  {
+   "id": 5,
+   "title": "Truy vấn điểm trung bình theo từng lớp (JOIN + GROUP BY)",
+   "chapterId": 5,
+   "type": "sql",
+   "normalForm": null,
+   "difficulty": "medium",
+   "desc": "Viết truy vấn nối bảng students, enrollments, grades để tính điểm trung bình từng lớp.",
+   "maxScore": 10,
+   "status": "disabled",
+   "answer": "",
+   "updatedAt": "2026-12-11T09:00:00Z"
+  },
+  {
+   "id": 6,
+   "title": "Truy vấn TOP sinh viên GPA cao nhất (ORDER BY + LIMIT)",
+   "chapterId": 5,
+   "type": "sql",
+   "normalForm": null,
+   "difficulty": "easy",
+   "desc": "Liệt kê 3 sinh viên có điểm GPA cao nhất gồm id, name, class, gpa.",
+   "maxScore": 10,
+   "status": "active",
+   "answer": "SELECT id, name, class, gpa FROM students ORDER BY gpa DESC LIMIT 3;",
+   "updatedAt": "2026-12-11T09:00:00Z"
+  }
+ ],
+ "submissions": [
+  {
+   "id": 1,
+   "studentId": 10,
+   "exerciseId": 1,
+   "status": "pending",
+   "score": null,
+   "feedback": "",
+   "answer": "DocGia(maDG, hoTen)\nSach(maSach, tenSach)\nPhieuMuon(maPhieu, maDG, maSach, ngayMuon)",
+   "submittedAt": "2026-12-20T14:00:00Z"
+  },
+  {
+   "id": 2,
+   "studentId": 11,
+   "exerciseId": 1,
+   "status": "passed",
+   "score": 7.5,
+   "feedback": "Làm tốt.",
+   "answer": "DocGia(maDG, hoTen)\nSach(maSach, tenSach)\nPhieuMuon(maPhieu, maDG, maSach, ngayMuon)",
+   "submittedAt": "2026-12-21T14:00:00Z"
+  },
+  {
+   "id": 3,
+   "studentId": 12,
+   "exerciseId": 1,
+   "status": "passed",
+   "score": 8,
+   "feedback": "Làm tốt.",
+   "answer": "DocGia(maDG, hoTen)\nSach(maSach, tenSach)",
+   "submittedAt": "2026-12-22T14:00:00Z"
+  },
+  {
+   "id": 4,
+   "studentId": 13,
+   "exerciseId": 1,
+   "status": "failed",
+   "score": 4,
+   "feedback": "Cần ôn lại khóa.",
+   "answer": "DocGia(maDG, hoTen)\nSach(maSach, tenSach)\nPhieuMuon(maPhieu, maDG, maSach, ngayMuon)",
+   "submittedAt": "2026-12-23T14:00:00Z"
+  },
+  {
+   "id": 5,
+   "studentId": 14,
+   "exerciseId": 1,
+   "status": "pending",
+   "score": null,
+   "feedback": "",
+   "answer": "DocGia(maDG, hoTen)\nSach(maSach, tenSach)\nPhieuMuon(maPhieu, maDG, maSach, ngayMuon)",
+   "submittedAt": "2026-12-24T14:00:00Z"
+  },
+  {
+   "id": 6,
+   "studentId": 15,
+   "exerciseId": 1,
+   "status": "passed",
+   "score": 6,
+   "feedback": "Làm tốt.",
+   "answer": "DocGia(maDG, hoTen)\nSach(maSach, tenSach)",
+   "submittedAt": "2026-12-25T14:00:00Z"
+  },
+  {
+   "id": 7,
+   "studentId": 16,
+   "exerciseId": 1,
+   "status": "passed",
+   "score": 7.5,
+   "feedback": "Làm tốt.",
+   "answer": "DocGia(maDG, hoTen)\nSach(maSach, tenSach)\nPhieuMuon(maPhieu, maDG, maSach, ngayMuon)",
+   "submittedAt": "2026-12-26T14:00:00Z"
+  },
+  {
+   "id": 8,
+   "studentId": 17,
+   "exerciseId": 1,
+   "status": "passed",
+   "score": 8,
+   "feedback": "Làm tốt.",
+   "answer": "DocGia(maDG, hoTen)\nSach(maSach, tenSach)\nPhieuMuon(maPhieu, maDG, maSach, ngayMuon)",
+   "submittedAt": "2026-12-20T14:00:00Z"
+  },
+  {
+   "id": 9,
+   "studentId": 18,
+   "exerciseId": 2,
+   "status": "pending",
+   "score": null,
+   "feedback": "",
+   "answer": "SanPham(maSP, tenSP)",
+   "submittedAt": "2026-12-21T14:00:00Z"
+  },
+  {
+   "id": 10,
+   "studentId": 19,
+   "exerciseId": 2,
+   "status": "passed",
+   "score": 10,
+   "feedback": "Làm tốt.",
+   "answer": "SanPham(maSP, tenSP)\nHoaDonChiTiet(maHD, maSP, donGia, soLuong)",
+   "submittedAt": "2026-12-22T14:00:00Z"
+  },
+  {
+   "id": 11,
+   "studentId": 20,
+   "exerciseId": 2,
+   "status": "failed",
+   "score": 4,
+   "feedback": "Cần ôn lại khóa.",
+   "answer": "SanPham(maSP, tenSP)\nHoaDonChiTiet(maHD, maSP, donGia, soLuong)",
+   "submittedAt": "2026-12-23T14:00:00Z"
+  },
+  {
+   "id": 12,
+   "studentId": 21,
+   "exerciseId": 2,
+   "status": "passed",
+   "score": 7.5,
+   "feedback": "Làm tốt.",
+   "answer": "SanPham(maSP, tenSP)",
+   "submittedAt": "2026-12-24T14:00:00Z"
+  },
+  {
+   "id": 13,
+   "studentId": 10,
+   "exerciseId": 2,
+   "status": "pending",
+   "score": null,
+   "feedback": "",
+   "answer": "SanPham(maSP, tenSP)\nHoaDonChiTiet(maHD, maSP, donGia, soLuong)",
+   "submittedAt": "2026-12-25T14:00:00Z"
+  },
+  {
+   "id": 14,
+   "studentId": 11,
+   "exerciseId": 3,
+   "status": "passed",
+   "score": 9,
+   "feedback": "Làm tốt.",
+   "answer": "SinhVien(maSV)\nMonHoc(maMH, tenMH, soTC, maGV)\nGiangVien(maGV, tenGV)\nDangKy(maSV, maMH)",
+   "submittedAt": "2026-12-26T14:00:00Z"
+  },
+  {
+   "id": 15,
+   "studentId": 12,
+   "exerciseId": 3,
+   "status": "passed",
+   "score": 10,
+   "feedback": "Làm tốt.",
+   "answer": "SinhVien(maSV)\nMonHoc(maMH, tenMH, soTC, maGV)\nGiangVien(maGV, tenGV)",
+   "submittedAt": "2026-12-20T14:00:00Z"
+  },
+  {
+   "id": 16,
+   "studentId": 13,
+   "exerciseId": 3,
+   "status": "passed",
+   "score": 6,
+   "feedback": "Làm tốt.",
+   "answer": "SinhVien(maSV)\nMonHoc(maMH, tenMH, soTC, maGV)\nGiangVien(maGV, tenGV)\nDangKy(maSV, maMH)",
+   "submittedAt": "2026-12-21T14:00:00Z"
+  },
+  {
+   "id": 17,
+   "studentId": 14,
+   "exerciseId": 3,
+   "status": "pending",
+   "score": null,
+   "feedback": "",
+   "answer": "SinhVien(maSV)\nMonHoc(maMH, tenMH, soTC, maGV)\nGiangVien(maGV, tenGV)\nDangKy(maSV, maMH)",
+   "submittedAt": "2026-12-22T14:00:00Z"
+  },
+  {
+   "id": 18,
+   "studentId": 15,
+   "exerciseId": 3,
+   "status": "failed",
+   "score": 4,
+   "feedback": "Cần ôn lại khóa.",
+   "answer": "SinhVien(maSV)\nMonHoc(maMH, tenMH, soTC, maGV)\nGiangVien(maGV, tenGV)",
+   "submittedAt": "2026-12-23T14:00:00Z"
+  },
+  {
+   "id": 19,
+   "studentId": 16,
+   "exerciseId": 4,
+   "status": "passed",
+   "score": 9,
+   "feedback": "Làm tốt.",
+   "answer": "GiangVienPhong(maGV, phongHoc)\nPhanCong(maGV, maMH)",
+   "submittedAt": "2026-12-24T14:00:00Z"
+  },
+  {
+   "id": 20,
+   "studentId": 17,
+   "exerciseId": 4,
+   "status": "passed",
+   "score": 10,
+   "feedback": "Làm tốt.",
+   "answer": "GiangVienPhong(maGV, phongHoc)\nPhanCong(maGV, maMH)",
+   "submittedAt": "2026-12-25T14:00:00Z"
+  },
+  {
+   "id": 21,
+   "studentId": 18,
+   "exerciseId": 4,
+   "status": "pending",
+   "score": null,
+   "feedback": "",
+   "answer": "GiangVienPhong(maGV, phongHoc)",
+   "submittedAt": "2026-12-26T14:00:00Z"
+  },
+  {
+   "id": 22,
+   "studentId": 19,
+   "exerciseId": 4,
+   "status": "passed",
+   "score": 7.5,
+   "feedback": "Làm tốt.",
+   "answer": "GiangVienPhong(maGV, phongHoc)\nPhanCong(maGV, maMH)",
+   "submittedAt": "2026-12-20T14:00:00Z"
+  },
+  {
+   "id": 23,
+   "studentId": 20,
+   "exerciseId": 6,
+   "status": "passed",
+   "score": 8,
+   "feedback": "Làm tốt.",
+   "answer": "SELECT id, name, class, gpa FROM students ORDER BY gpa DESC LIMIT 3;",
+   "submittedAt": "2026-12-21T14:00:00Z"
+  },
+  {
+   "id": 24,
+   "studentId": 21,
+   "exerciseId": 6,
+   "status": "passed",
+   "score": 9,
+   "feedback": "Làm tốt.",
+   "answer": "SELECT id, name, class, gpa FROM students ORDER BY gpa DESC LIMIT 3;",
+   "submittedAt": "2026-12-22T14:00:00Z"
+  },
+  {
+   "id": 25,
+   "studentId": 10,
+   "exerciseId": 6,
+   "status": "pending",
+   "score": null,
+   "feedback": "",
+   "answer": "SELECT id, name, class, gpa FROM students ORDER BY gpa DESC LIMIT 3;",
+   "submittedAt": "2026-12-23T14:00:00Z"
+  },
+  {
+   "id": 26,
+   "studentId": 11,
+   "exerciseId": 6,
+   "status": "passed",
+   "score": 6,
+   "feedback": "Làm tốt.",
+   "answer": "SELECT id, name, class, gpa FROM students ORDER BY gpa DESC LIMIT 3;",
+   "submittedAt": "2026-12-24T14:00:00Z"
+  },
+  {
+   "id": 27,
+   "studentId": 12,
+   "exerciseId": 6,
+   "status": "passed",
+   "score": 7.5,
+   "feedback": "Làm tốt.",
+   "answer": "SELECT id, name, class, gpa FROM students ORDER BY gpa DESC LIMIT 3;",
+   "submittedAt": "2026-12-25T14:00:00Z"
+  },
+  {
+   "id": 28,
+   "studentId": 13,
+   "exerciseId": 6,
+   "status": "passed",
+   "score": 8,
+   "feedback": "Làm tốt.",
+   "answer": "SELECT id, name, class, gpa FROM students ORDER BY gpa DESC LIMIT 3;",
+   "submittedAt": "2026-12-26T14:00:00Z"
+  },
+  {
+   "id": 29,
+   "studentId": 14,
+   "exerciseId": 6,
+   "status": "pending",
+   "score": null,
+   "feedback": "",
+   "answer": "SELECT id, name, class, gpa FROM students ORDER BY gpa DESC LIMIT 3;",
+   "submittedAt": "2026-12-20T14:00:00Z"
+  },
+  {
+   "id": 30,
+   "studentId": 15,
+   "exerciseId": 6,
+   "status": "passed",
+   "score": 10,
+   "feedback": "Làm tốt.",
+   "answer": "SELECT id, name, class, gpa FROM students ORDER BY gpa DESC LIMIT 3;",
+   "submittedAt": "2026-12-21T14:00:00Z"
+  },
+  {
+   "id": 31,
+   "studentId": 16,
+   "exerciseId": 6,
+   "status": "passed",
+   "score": 6,
+   "feedback": "Làm tốt.",
+   "answer": "SELECT id, name, class, gpa FROM students ORDER BY gpa DESC LIMIT 3;",
+   "submittedAt": "2026-12-22T14:00:00Z"
+  }
+ ],
+ "sqlQueries": [
+  {
+   "id": 1,
+   "userId": 1,
+   "status": "error"
+  },
+  {
+   "id": 2,
+   "userId": 3,
+   "status": "success"
+  }
+ ]
+}
