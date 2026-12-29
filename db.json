@@ -56,10 +56,12 @@
     { "id": 5, "exerciseId": 4, "studentId": 5, "status": "archived", "score": 8.0, "feedback": "Bài nộp kỳ trước đã lưu trữ.", "submittedAt": "2026-11-30T20:00:00Z" }
   ],
   "topicFeedbacks": [
-    { "id": 1, "authorName": "Phạm Minh Đức", "email": "duc.pm@example.com", "category": "SQL", "topic": "Thêm bài tập subquery và HAVING", "status": "approved", "createdAt": "2026-12-15T10:00:00Z" },
-    { "id": 2, "authorName": "Vũ Thu Hà", "email": "ha.vt@example.com", "category": "ER", "topic": "Ví dụ thực thể yếu (Weak Entity)", "status": "pending", "createdAt": "2026-12-16T11:30:00Z" },
-    { "id": 3, "authorName": "Hoàng Quốc Bảo", "email": "bao.hq@example.com", "category": "Chuẩn hóa", "topic": "Phân biệt 3NF và BCNF bằng sơ đồ màu", "status": "approved", "createdAt": "2026-12-17T09:45:00Z" },
-    { "id": 4, "authorName": "Đỗ Lan Anh", "email": "anh.dl@example.com", "category": "SQL", "topic": "Mô phỏng thứ tự thực thi câu SELECT", "status": "pending", "createdAt": "2026-12-18T15:20:00Z" },
-    { "id": 5, "authorName": "Khách ẩn danh", "email": "guest@example.com", "category": "Khác", "topic": "Nội dung ngoài phạm vi môn CSDL", "status": "rejected", "createdAt": "2026-12-19T08:00:00Z" }
+    {"id":1,"authorName":"Phạm Minh Đức","email":"duc.pm@example.com","category":"SQL","topic":"Thêm bài tập subquery và HAVING","status":"approved","createdAt":"2026-12-15T10:00:00Z","votes":12,"reply":"Team 3NF đã tiếp nhận đề xuất và đang chọn bộ dữ liệu thực hành."},
+    {"id":2,"authorName":"Vũ Thu Hà","email":"ha.vt@example.com","category":"ER","topic":"Ví dụ thực thể yếu (Weak Entity)","status":"pending","createdAt":"2026-12-16T11:30:00Z","votes":6,"reply":""},
+    {"id":3,"authorName":"Hoàng Quốc Bảo","email":"bao.hq@example.com","category":"Chuẩn hóa","topic":"Phân biệt 3NF và BCNF bằng sơ đồ màu","status":"approved","createdAt":"2026-12-17T09:45:00Z","votes":14,"reply":"Chúng mình đã bổ sung hình minh họa ở bài chuẩn hóa mẫu."},
+    {"id":4,"authorName":"Đỗ Lan Anh","email":"anh.dl@example.com","category":"SQL","topic":"Mô phỏng thứ tự thực thi câu SELECT","status":"pending","createdAt":"2026-12-18T15:20:00Z","votes":9,"reply":""},
+    {"id":5,"authorName":"Khách ẩn danh","email":"guest@example.com","category":"Khác","topic":"Nội dung ngoài phạm vi môn CSDL","status":"rejected","createdAt":"2026-12-19T08:00:00Z","votes":2,"reply":"Bạn có thể mô tả cụ thể phần liên quan đến cơ sở dữ liệu mà bạn muốn học thêm không?"},
+    {"id":6,"authorName":"Đỗ Ngọc Linh","email":"ngoclinh@example.com","category":"Khác","topic":"Mình muốn có hướng dẫn bật chế độ tối khi học vào buổi tối.","status":"completed","votes":7,"createdAt":"2026-12-20T09:00:00Z","reply":"Bạn có thể dùng nút mặt trăng ở góc phải. Lựa chọn sẽ được giữ khi chuyển trang."},
+    {"id":7,"authorName":"Nguyễn Minh Anh","email":"minhanh@example.com","category":"SQL","topic":"Mong Team 3NF bổ sung 5 bài tập LEFT JOIN nhiều bảng kèm dữ liệu mẫu trên SQL Playground.","status":"review","votes":18,"createdAt":"2026-12-28T09:10:00Z","reply":"Team 3NF đang thử bộ dữ liệu sinh viên và đăng ký môn học cho bài LEFT JOIN kết hợp GROUP BY."}
   ]
 }

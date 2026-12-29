@@ -71,6 +71,7 @@
         ),
       );
     }
+    $("keyword").value = params.get("q") || "";
     $("keyword").oninput = $("chapter").onchange = filter;
     filter();
   }

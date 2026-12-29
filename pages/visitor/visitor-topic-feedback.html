@@ -2,91 +2,235 @@
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Góp ý chủ đề · DataLesson</title>
-    <link rel="stylesheet" href="../../css/study/overview.css" />
+    <script src="../../js/study/theme.js" data-default-theme="dark"></script>
+    <link rel="stylesheet" href="../../css/study/feedback.css" />
+    <link rel="stylesheet" href="../../css/study/db-bot.css" />
     <script defer src="../../js/study/seed.js"></script>
-    <script defer src="../../js/study/api.js"></script>
     <script defer src="../../js/study/feedback.js"></script>
-    <script defer src="../../js/study/quest.js"></script>
-    <script defer src="../../js/study/learning.js"></script>
-    <link rel="stylesheet" href="../../css/study/portal.css" />
-    <link rel="stylesheet" href="../../css/study/study.css" />
-    <script defer src="../../js/study/study.js"></script>
+    <script defer src="../../js/study/ai-rules.js"></script>
+    <script defer src="../../js/study/db-tutor.js"></script>
+    <script defer src="../../js/study/db-bot-page.js"></script>
+    <script defer src="../../js/study/db-bot.js"></script>
   </head>
   <body data-view="feedback">
-    <a class="jump" href="#main-content">Đến nội dung</a>
-    <header>
-      <div class="wrap bar">
-        <a href="../../index.html" class="brand"
-          ><span class="logo"
-            ><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <ellipse cx="12" cy="5" rx="8" ry="3" />
-              <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" /></svg></span
-          >DataLesson</a
-        >
-        <nav aria-label="Điều hướng"></nav>
+    <a class="skip" href="#main-content">Đến nội dung</a>
+    <header class="top">
+      <nav class="wrap" aria-label="Điều hướng">
+        <a class="control home" href="../../index.html" aria-label="Về Trang chủ">
+          ←
+          <span>Về Trang chủ</span>
+        </a>
+        <a class="brand" href="../../index.html">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="10" fill="#2988ff" />
+            <g fill="none" stroke="white" stroke-width="2">
+              <ellipse cx="16" cy="9" rx="9" ry="4" />
+              <path d="M7 9v14a9 4 0 0018 0V9M7 16a9 4 0 0018 0" />
+            </g>
+          </svg>
+          DataLesson
+        </a>
+        <span class="crumb">›　Góp ý chủ đề</span>
+        <a class="lesson" href="visitor-lesson-preview.html">Bài giảng mẫu</a>
+        <button id="show-data" title="Xem dữ liệu góp ý" aria-haspopup="dialog">
+          <span>&lt;/&gt;</span>
+          db.json
+        </button>
         <div id="account"></div>
-      </div>
+      </nav>
     </header>
     <main class="wrap" id="main-content">
-      <div class="heading">
-        <small>Góc trao đổi</small>
-        <h1>Góp ý chủ đề</h1>
-      </div>
+      <section class="hero">
+        <div>
+          <span class="eyebrow">Team 3NF · Cộng đồng học liệu</span>
+          <h1>
+            Góp ý
+            <span>chủ đề học tập</span>
+          </h1>
+          <p>Đề xuất bài giảng, bài tập SQL hoặc sơ đồ ER bạn muốn học thêm.</p>
+        </div>
+        <div class="stats" id="summary"></div>
+      </section>
       <div class="feedback-layout">
-        <aside class="idea">
-          <svg class="feedback-art" viewBox="0 0 340 158" aria-hidden="true">
-            <defs>
-              <linearGradient id="ink" x2="1" y2="1">
-                <stop stop-color="#5d96ff" />
-                <stop offset="1" stop-color="#264cc5" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M14 116Q90 139 169 110T326 103"
-              fill="none"
-              stroke="#a2b8ec"
-              stroke-width="2"
-              stroke-dasharray="5 6"
-            />
-            <g transform="translate(80 40) rotate(-9)">
-              <rect width="132" height="82" rx="19" fill="#afc8fa" y="5" />
-              <rect width="132" height="82" rx="19" fill="white" stroke="#a6bef9" />
-              <path
-                d="M20 24h80M20 41h91M20 58h52"
-                stroke="#8ca9ee"
-                stroke-width="7"
-                stroke-linecap="round"
-              />
-            </g>
-            <g transform="translate(165 48) rotate(7)">
-              <path
-                d="M0 15Q0 0 15 0H88Q103 0 103 15V48Q103 63 88 63H76L79 82 53 63H15Q0 63 0 48Z"
-                fill="url(#ink)"
-              />
-              <path d="M30 32h.1m21 0h.1m21 0h.1" stroke="white" stroke-width="11" stroke-linecap="round" />
-            </g>
-            <path
-              d="M47 36v25M35 48h24M265 14v17M257 22h17"
-              stroke="#f2ad32"
-              stroke-width="5"
-              stroke-linecap="round"
-            />
-            <circle cx="77" cy="118" r="18" fill="#029a79" />
-            <path d="M69 118l6 6 11-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" />
-          </svg>
-          <h2>Bạn muốn học thêm gì?</h2>
-          <p>Chọn một gợi ý để bắt đầu, sau đó sửa nội dung theo nhu cầu của bạn.</p>
-          <div id="ideas">
-            <button data-category="ER">Vẽ quan hệ nhiều – nhiều</button
-            ><button data-category="SQL">Phân biệt JOIN và LEFT JOIN</button
-            ><button data-category="Chuẩn hóa">Tìm khóa từ phụ thuộc hàm</button>
+        <section id="workspace" class="box">
+          <div class="row">
+            <h2>
+              <span class="pencil" data-icon="edit"></span>
+              Gửi góp ý chủ đề mới
+            </h2>
+            <small>
+              <i>*</i>
+              Bắt buộc
+            </small>
           </div>
+          <p>
+            Viết ý tưởng của bạn hoặc
+            <a href="#suggestions">chọn một gợi ý</a>
+            để điền nhanh.
+          </p>
+          <form id="proposal" novalidate>
+            <div class="pair">
+              <label>
+                Họ và tên
+                <i>*</i>
+                <span class="input-icon" data-icon="person">
+                  <input
+                    name="authorName"
+                    autocomplete="name"
+                    placeholder="VD: Nguyễn Minh Anh"
+                    maxlength="80"
+                    required
+                    aria-describedby="authorName-error"
+                  />
+                </span>
+                <small id="authorName-error" class="error"></small>
+              </label>
+              <label>
+                Email
+                <i>*</i>
+                <span class="input-icon" data-icon="mail">
+                  <input
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="VD: minhanh@tlu.edu.vn"
+                    required
+                    maxlength="120"
+                    aria-describedby="email-error"
+                  />
+                </span>
+                <small id="email-error" class="error"></small>
+              </label>
+            </div>
+            <div>
+              <div class="row">
+                <label for="category">
+                  Chọn chủ đề
+                  <i>*</i>
+                </label>
+                <select id="category" name="category" required></select>
+              </div>
+              <div id="chips" role="group" aria-label="Chọn nhanh chủ đề"></div>
+            </div>
+            <div>
+              <div class="row">
+                <label for="topic">
+                  Nội dung góp ý
+                  <i>*</i>
+                </label>
+                <output for="topic" id="char-count">0 / 500</output>
+              </div>
+              <textarea
+                id="topic"
+                name="topic"
+                minlength="5"
+                maxlength="500"
+                required
+                aria-describedby="topic-error char-count"
+              ></textarea>
+              <small class="error" id="topic-error"></small>
+              <div id="inserts">
+                <small>Chèn nhanh</small>
+                <button type="button">+ Thêm bài tập thực hành</button>
+                <button type="button">+ Kèm sơ đồ minh họa</button>
+                <button type="button">+ Giải thích từng bước</button>
+              </div>
+            </div>
+            <div class="actions">
+              <button type="submit" class="primary">Gửi góp ý →</button>
+              <button type="reset">Xóa trắng</button>
+            </div>
+            <small class="mode" id="mode" role="status">Đang kiểm tra kết nối…</small>
+          </form>
+        </section>
+        <aside id="suggestions">
+          <div class="row">
+            <h2>Chủ đề gợi ý</h2>
+            <small>Chạm để điền nhanh</small>
+          </div>
+          <div id="ideas"></div>
         </aside>
-        <div id="workspace" aria-live="polite">Đang tải…</div>
       </div>
+      <section class="guide box">
+        <h2>Hướng dẫn sử dụng</h2>
+        <ol>
+          <li>
+            Điền thông tin và
+            <b>chọn chủ đề</b>
+            .
+          </li>
+          <li>
+            Mô tả vấn đề hoặc
+            <b>chọn gợi ý</b>
+            .
+          </li>
+          <li>
+            Xem
+            <a href="#history">trạng thái và phản hồi</a>
+            .
+          </li>
+        </ol>
+        <button type="button" data-chat aria-haspopup="dialog" aria-controls="db-chat">
+          <img src="../../assets/db-bot.svg" alt="" width="48" height="50" />
+          <span>
+            <b>DB Bot</b>
+            · Bạn chưa biết viết thế nào? Mình có thể gợi ý một ví dụ theo chủ đề bạn chọn.
+          </span>
+        </button>
+      </section>
+      <section id="history">
+        <div class="row history-head">
+          <div>
+            <h2>Lịch sử góp ý &amp; trạng thái</h2>
+            <p>Theo dõi phản hồi và ủng hộ ý tưởng bạn muốn học.</p>
+          </div>
+          <div class="demo">
+            <label>
+              <input id="moderate" type="checkbox" role="switch" />
+              Chế độ duyệt (Demo)
+            </label>
+            <button id="restore">↻ Khôi phục mẫu</button>
+          </div>
+        </div>
+        <div id="stats" class="stats"></div>
+        <div class="box filters">
+          <div id="statuses" role="group" aria-label="Lọc theo trạng thái"></div>
+          <div class="search">
+            <span class="input-icon" data-icon="search">
+              <input
+                type="search"
+                id="search"
+                aria-label="Tìm góp ý"
+                placeholder="Tìm theo tên, nội dung góp ý hoặc phản hồi…"
+              />
+            </span>
+            <select id="filter" aria-label="Lọc theo chủ đề"></select>
+            <select id="sort" aria-label="Sắp xếp">
+              <option value="new">Mới nhất</option>
+              <option value="popular">Nhiều ủng hộ</option>
+              <option value="old">Cũ nhất</option>
+            </select>
+          </div>
+        </div>
+        <div id="entries"></div>
+      </section>
     </main>
-    <footer class="wrap">DataLesson　·　CSE122　/　Team 3NF</footer>
+    <footer class="wrap">DataLesson · Team 3NF · CSE122</footer>
+    <dialog id="data-dialog" aria-labelledby="json-title">
+      <div class="row">
+        <h2 id="json-title">Dữ liệu góp ý</h2>
+        <button id="close-data">Đóng</button>
+      </div>
+      <p>
+        Email được che trong cửa sổ này. JSON Server lưu email đầy đủ vào db.json nên chỉ dùng dữ liệu mẫu. Để thử, chạy
+        <code>npx json-server@0.17.4 --watch db.json --host 127.0.0.1 --port 3000</code>
+        trong thư mục dự án, rồi
+        <a href="?api=3000">mở chế độ JSON Server</a>. <a href="?local=1">Dùng bản cục bộ</a>.
+      </p>
+      <pre></pre>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
   </body>
 </html>

@@ -3,152 +3,403 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Trang chủ · DataLesson</title>
-    <link rel="stylesheet" href="css/study/overview.css" />
+    <title>DB QUEST · Học cơ sở dữ liệu qua thực hành</title>
+    <script src="js/study/theme.js"></script>
+    <link rel="stylesheet" href="css/study/home.css" />
+    <script defer src="js/study/roadmap.js"></script>
+    <script defer src="js/study/home.js"></script>
+    <link rel="stylesheet" href="css/study/db-bot.css" />
     <script defer src="js/study/seed.js"></script>
-    <script defer src="js/study/api.js"></script>
-    <script defer src="js/study/quest.js"></script>
-    <script defer src="js/study/learning.js"></script>
-    <link rel="stylesheet" href="css/study/portal.css" />
-    <link rel="stylesheet" href="css/study/study.css" />
-    <script defer src="js/study/study.js"></script>
+    <script defer src="js/study/ai-rules.js"></script>
+    <script defer src="js/study/db-tutor.js"></script>
+    <script defer src="js/study/db-bot-page.js"></script>
+    <script defer src="js/study/db-bot.js"></script>
+    <link rel="stylesheet" href="css/study/theme.css" />
   </head>
   <body data-view="home">
     <a class="jump" href="#main-content">Đến nội dung</a>
     <header>
       <div class="wrap bar">
-        <a href="index.html" class="brand"
-          ><span class="logo"
-            ><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <ellipse cx="12" cy="5" rx="8" ry="3" />
-              <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" /></svg></span
-          >DataLesson</a
+        <button id="menu" aria-label="Mở menu" aria-expanded="false" aria-controls="links">
+          <svg viewBox="0 0 24 24" width="24" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+        <a href="index.html" class="brand" aria-current="page">
+          <svg viewBox="0 0 24 26" width="25" fill="#2563eb" aria-hidden="true">
+            <ellipse cx="12" cy="5" rx="10" ry="4" />
+            <path d="M2 8q10 6 20 0v5q-10 7-20 0Zm0 7q10 7 20 0v5q-10 8-20 0Z" />
+          </svg>
+          DB QUEST
+        </a>
+        <nav id="links" aria-label="Điều hướng">
+          <a href="#practice">Lộ trình</a>
+          <a href="pages/visitor/visitor-lesson-preview.html">Bài giảng</a>
+          <a href="pages/student/student-sql-playground.html">SQL Playground</a>
+          <a href="pages/visitor/visitor-topic-feedback.html">Góp ý</a>
+          <a href="pages/student/student-lesson-library.html">Thư viện</a>
+        </nav>
+        <button id="search-open" aria-label="Tìm bài học" title="Tìm bài học" popovertarget="lesson-search">
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="M15 15l6 6" />
+          </svg>
+        </button>
+        <form
+          id="lesson-search"
+          popover
+          role="search"
+          action="pages/student/student-lesson-library.html#library"
         >
-        <nav aria-label="Điều hướng"></nav>
-        <div id="account"></div>
+          <label for="lesson-query">Tìm bài học</label>
+          <div>
+            <input
+              type="search"
+              id="lesson-query"
+              name="q"
+              placeholder="Ví dụ: JOIN, khóa, 3NF"
+              maxlength="100"
+              autofocus
+              required
+            />
+            <button type="submit" class="btn">Tìm</button>
+          </div>
+        </form>
+        <a class="btn start" href="pages/student/student-dashboard.html">Vào học ngay</a>
       </div>
     </header>
-    <main class="wrap" id="main-content">
+    <button
+      class="quick-chat"
+      hidden
+      data-chat
+      aria-label="Hỏi DB Bot"
+      aria-haspopup="dialog"
+      aria-controls="db-chat"
+    >
+      <img src="assets/db-bot.svg" alt="" width="42" height="44" />
+    </button>
+    <main id="main-content" class="wrap">
       <section class="hero">
-        <div>
-          <small>DB QUEST · CƠ SỞ DỮ LIỆU</small>
-          <h1>Học cơ sở dữ liệu<br />qua <span>thực hành.</span></h1>
-          <p>Từ sơ đồ ER đến câu truy vấn SQL, học từng bước qua ví dụ và thực hành ngay trên trình duyệt.</p>
-          <div class="actions">
-            <a href="pages/student/student-dashboard.html" class="btn">Vào góc học tập →</a
-            ><a href="pages/visitor/visitor-lesson-preview.html" class="btn soft">Xem bài giảng mẫu</a>
+        <div class="intro">
+          <small>— DB QUEST · CƠ SỞ DỮ LIỆU</small>
+          <h1>Học cơ sở dữ liệu<br /><span>qua thực hành.</span></h1>
+        </div>
+        <button class="bot" data-chat aria-label="Hỏi DB Bot" aria-haspopup="dialog" aria-controls="db-chat">
+          <svg
+            id="db-mascot"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 260 280"
+            fill="none"
+            stroke="#173755"
+            stroke-width="3"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <defs>
+              <radialGradient id="shell" cx=".32" cy=".22" r=".82">
+                <stop stop-color="#fff" />
+                <stop offset=".55" stop-color="#edf6ff" />
+                <stop offset=".82" stop-color="#c6d8ea" />
+                <stop offset="1" stop-color="#89a6c5" />
+              </radialGradient>
+              <linearGradient id="metal" x2=".6" y2="1">
+                <stop stop-color="#cbefff" />
+                <stop offset=".5" stop-color="#74b9ed" />
+                <stop offset="1" stop-color="#3569a1" />
+              </linearGradient>
+              <linearGradient id="glass" x2=".2" y2="1">
+                <stop stop-color="#456580" />
+                <stop offset=".7" stop-color="#183751" />
+                <stop offset="1" stop-color="#264765" />
+              </linearGradient>
+              <radialGradient id="screen">
+                <stop stop-color="#88edff" />
+                <stop offset="1" stop-color="#589ee2" />
+              </radialGradient>
+              <filter id="blur" x="-20%" y="-100%" width="140%" height="300%">
+                <feGaussianBlur stdDeviation="3" />
+              </filter>
+            </defs>
+            <ellipse
+              class="shadow"
+              cx="147"
+              cy="262"
+              rx="49"
+              ry="7"
+              fill="#6687a7"
+              opacity=".24"
+              stroke="none"
+              filter="url(#blur)"
+            />
+            <g class="float">
+              <g class="face" transform="rotate(7 142 139)">
+                <path d="M97 169Q84 176 73 177" stroke-width="21" />
+                <path d="M97 169Q84 176 73 177" stroke="url(#metal)" stroke-width="15" />
+                <g class="forearm">
+                  <path d="M74 167Q59 168 46 153L31 170Q52 194 75 187Z" fill="url(#shell)" />
+                  <g class="hand">
+                    <g transform="translate(40 155) rotate(-37)">
+                      <path
+                        d="M-13 3Q-21-3-23-13C-24-21-15-22-13-15L-12-28C-11-36-2-35-2-27V-33C-1-41 9-40 9-32V-27C11-34 20-31 19-23L17-10C24-21 31-12 24-4L13 7Z"
+                        fill="url(#shell)"
+                      />
+                      <path d="M-13-15L-11-9M-2-27V-15M9-27V-16M17-10Q8-12 6-5" stroke-width="2" />
+                      <rect x="-13" y="3" width="27" height="9" rx="4" fill="url(#metal)" />
+                    </g>
+                  </g>
+                </g>
+                <path d="M188 165Q216 169 222 199" stroke-width="20" />
+                <path d="M188 165Q216 169 222 199" stroke="url(#metal)" stroke-width="14" />
+                <g transform="translate(222 207) rotate(-22)">
+                  <path
+                    d="M-10 2Q-16 6-15 17C-14 25-7 23-6 17V24C-6 32 3 31 4 24C7 29 14 25 14 20L12 6Z"
+                    fill="url(#shell)"
+                  />
+                  <path d="M4 24V16M-6 17V13" stroke-width="2" />
+                  <rect x="-11" y="-7" width="23" height="16" rx="7" fill="url(#metal)" />
+                  <rect x="-15" y="-35" width="30" height="39" rx="13" fill="url(#shell)" />
+                </g>
+                <path
+                  d="M91 170C91 133 192 133 194 169C195 202 178 242 143 242S94 205 91 170Z"
+                  fill="url(#shell)"
+                />
+                <path d="M100 177Q111 233 146 232" stroke="white" stroke-width="5" opacity=".7" />
+                <ellipse cx="143" cy="153" rx="34" ry="10" fill="url(#metal)" />
+                <path
+                  d="M117 179Q117 173 124 173H163Q170 173 169 180L166 200Q165 207 157 207H128Q121 207 120 201Z"
+                  fill="url(#screen)"
+                  stroke="#5079a2"
+                />
+                <g stroke="#d9fbff" stroke-width="2.5">
+                  <path d="M139 182h20m-20 7h17m-17 7h12m-22-14h2m-2 7h2m-2 7h2" />
+                </g>
+                <g id="hero-face"></g>
+              </g>
+            </g></svg
+          ><span>Hỏi DB Bot</span>
+        </button>
+        <p>Từ sơ đồ ER đến câu truy vấn SQL, học từng bước qua ví dụ và thực hành ngay trên trình duyệt.</p>
+        <div class="actions">
+          <a id="resume" class="btn" href="pages/student/student-dashboard.html"
+            ><span id="resume-label">Vào góc học tập</span><span aria-hidden="true">→</span></a
+          >
+          <a class="btn soft" href="pages/visitor/visitor-lesson-preview.html">Xem bài giảng mẫu</a>
+          <div id="learning-progress" hidden>
+            <progress id="completion" max="100" value="0" aria-labelledby="completion-label"></progress
+            ><span id="completion-label"></span>
           </div>
         </div>
-        <section class="demo panel" aria-label="Thử lọc dữ liệu SQL">
+      </section>
+      <section class="demo panel" aria-labelledby="demo-title">
+        <div class="demo-controls">
           <div class="row">
-            <h2>Thử lọc dữ liệu</h2>
-            <label for="demo-class"
-              >Lớp
-              <select id="demo-class">
+            <h2 id="demo-title">Thử lọc dữ liệu</h2>
+            <button id="replay" type="button">↻ Chạy lại</button>
+          </div>
+          <div class="choice">
+            <label
+              >Lớp<select id="demo-class">
                 <option>CNTT1</option>
                 <option>CNTT2</option>
                 <option>ANM1</option>
+                <option>CNTT3</option>
               </select></label
+            ><small>Đổi lớp để xem kết quả</small>
+          </div>
+          <div class="sql-box">
+            <button type="button" id="copy-query" aria-label="Sao chép câu SQL">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 20 20"
+                stroke="currentColor"
+                fill="none"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <rect x="7" y="6" width="10" height="12" rx="2" />
+                <path d="M4 14H3V2h10v1" /></svg
+              ><span aria-live="polite">Copy</span>
+            </button>
+            <code id="sample-query"
+              ><b>SELECT</b> *<br /><b>FROM</b> students<br /><b>WHERE</b>
+              <span class="sql-field">class</span> = <span id="condition"></span>;</code
             >
           </div>
-          <div class="grid flow">
-            <div class="entity">
-              <b>students</b>
-              <div id="demo-source"></div>
-            </div>
-            <svg viewBox="0 0 120 216" preserveAspectRatio="none" aria-hidden="true">
-              <g id="paths" stroke-width="2.2" fill="none"></g>
-              <rect
-                x="35"
-                y="83"
-                width="50"
-                height="50"
-                rx="15"
-                fill="#f4efff"
-                stroke="#c6b3fc"
-                stroke-width="2"
-              />
-              <path
-                d="M46 97h28l-11 13v11l-6-3v-8Z"
-                stroke-linejoin="round"
-                fill="#a786f8"
-                stroke="#6537bf"
-                stroke-width="2"
-              />
-            </svg>
-            <div class="entity">
-              <b>Kết quả</b>
-              <div id="demo-output"></div>
+        </div>
+        <div class="flow">
+          <table>
+            <caption>
+              students
+            </caption>
+            <thead>
+              <tr>
+                <th>Họ tên</th>
+                <th>Lớp</th>
+              </tr>
+            </thead>
+            <tbody id="demo-source"></tbody>
+          </table>
+          <div class="pipes" aria-hidden="true">
+            <svg id="paths" preserveAspectRatio="none"></svg>
+            <div class="filter">
+              <svg viewBox="0 0 56 56" fill="none" stroke="#6930a8" stroke-width="2" stroke-linejoin="round">
+                <defs>
+                  <linearGradient id="purple">
+                    <stop stop-color="#ab75e3" />
+                    <stop offset=".45" stop-color="#f3e7ff" />
+                    <stop offset="1" stop-color="#9143ce" />
+                  </linearGradient>
+                </defs>
+                <path d="M4 10L22 33V51L34 44V33L52 10Z" fill="url(#purple)" />
+                <ellipse cx="28" cy="10" rx="24" ry="6" fill="url(#purple)" /></svg
+              >LỌC
             </div>
           </div>
-          <code
-            ><strong>SELECT</strong> * <strong>FROM</strong> students<br /><strong>WHERE</strong> class =
-            <span id="condition"></span>;</code
-          >
-          <div class="flow-caption" role="status" id="flow-count"></div>
-        </section>
+          <table>
+            <caption>
+              Kết quả
+              <span id="matched-count"></span>
+            </caption>
+            <thead>
+              <tr>
+                <th>Họ tên</th>
+                <th>Lớp</th>
+              </tr>
+            </thead>
+            <tbody id="demo-output"></tbody>
+          </table>
+        </div>
+        <p id="empty-result" hidden>Không có sinh viên nào khớp điều kiện. Thử đổi lớp khác nhé!</p>
+        <div role="status" id="flow-count"></div>
       </section>
-      <h2>Phòng thực hành</h2>
-      <div class="modules">
-        <a href="pages/student/student-er-diagram-editor.html" class="panel module"
-          ><span class="icon"
-            ><svg
-              viewBox="0 0 24 24"
-              width="25"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linejoin="round"
+      <section aria-labelledby="practice">
+        <h2 id="practice">Lộ trình học 3 bước</h2>
+        <ol class="roadmap">
+          <li>
+            <a class="panel module" href="pages/student/student-er-diagram-editor.html">
+              <svg viewBox="0 0 56 52" aria-hidden="true">
+                <path d="M12 13v13h32V13M28 26v13" />
+                <g fill="#e0ecff">
+                  <rect x="2" y="3" width="20" height="14" rx="3" />
+                  <rect x="34" y="3" width="20" height="14" rx="3" />
+                  <rect x="18" y="34" width="20" height="15" rx="3" />
+                </g>
+                <path d="M4 7h16m16 0h16M20 38h16" stroke="#548bfa" stroke-width="4" />
+                <circle cx="28" cy="26" r="3" fill="white" />
+              </svg>
+              <div>
+                <h3>01. Sơ đồ ER</h3>
+                <p>Hiểu mối quan hệ giữa các bảng qua sơ đồ.</p>
+              </div></a
             >
-              <path d="M4 4h6v6H4zM14 14h6v6h-6zM7 10v7h7" /></svg
-          ></span>
-          <h3>Sơ đồ ER <span aria-hidden="true">↗</span></h3>
-          <p>Di chuyển bảng và kết nối các thực thể.</p></a
-        ><a href="pages/student/student-sql-playground.html" class="panel module"
-          ><span class="icon"
-            ><svg
-              viewBox="0 0 24 24"
-              width="25"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linejoin="round"
+          </li>
+          <li>
+            <a class="panel module" href="pages/student/student-normalization-exercise.html">
+              <svg viewBox="0 0 56 52" aria-hidden="true">
+                <rect x="2" y="12" width="33" height="32" rx="3" fill="#d3e4ff" />
+                <path d="M2 20h30M2 28h30M2 36h30M10 20v24" />
+                <rect x="15" y="5" width="39" height="42" rx="4" fill="#f2f7ff" />
+                <path fill="#6898f6" d="M15 14V9q0-4 4-4h31q4 0 4 4v5Z" />
+                <path d="M15 22h39M15 30h39M15 38h39M25 14v33M39 14v33" />
+              </svg>
+              <div>
+                <h3>02. Chuẩn hóa</h3>
+                <p>Tách bảng để tránh lưu trùng dữ liệu.</p>
+              </div></a
             >
-              <path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18" /></svg
-          ></span>
-          <h3>SQL Playground <span aria-hidden="true">↗</span></h3>
-          <p>Viết truy vấn, xem dòng dữ liệu và nhận XP.</p></a
-        ><a href="pages/student/student-normalization-exercise.html" class="panel module"
-          ><span class="icon"
-            ><svg
-              viewBox="0 0 24 24"
-              width="25"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linejoin="round"
+          </li>
+          <li>
+            <a class="panel module" href="pages/student/student-sql-playground.html">
+              <svg viewBox="0 0 56 52" aria-hidden="true">
+                <rect x="2" y="5" width="44" height="33" rx="4" fill="#263952" />
+                <path fill="#bfd6ff" d="M2 13V9q0-4 4-4h36q4 0 4 4v4Z" />
+                <path d="M7 9h1m4 0h1m4 0h1" />
+                <path stroke="white" d="m11 19-5 5 5 5m10-10 5 5-5 5m-3-11-4 12" />
+                <rect x="29" y="22" width="25" height="25" rx="3" fill="#deebff" />
+                <path d="M29 29h25M34 34h14M34 39h9" stroke="#4775bf" />
+              </svg>
+              <div>
+                <h3>03. Truy vấn SQL</h3>
+                <p>Lấy, lọc và nối dữ liệu với SELECT, WHERE và JOIN.</p>
+              </div></a
             >
-              <path d="M12 3L2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5" /></svg
-          ></span>
-          <h3>Chuẩn hóa <span aria-hidden="true">↗</span></h3>
-          <p>Tách bảng từng bước từ 1NF đến BCNF.</p></a
-        ><a href="pages/student/student-lesson-library.html" class="panel module"
-          ><span class="icon"
-            ><svg
-              viewBox="0 0 24 24"
-              width="25"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linejoin="round"
+          </li>
+        </ol>
+      </section>
+      <section aria-labelledby="benefit-title">
+        <h2 id="benefit-title">Điểm nổi bật</h2>
+        <div class="benefits">
+          <div>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="2" y="4" width="28" height="19" rx="3" />
+              <path d="M16 23v5m-6 0h12M3 18h26" />
+            </svg>
+            <div>
+              <h3>100% trên trình duyệt</h3>
+              <p>Chạy SQL mà không cần cài SQL Server.</p>
+            </div>
+          </div>
+          <div>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="14" cy="18" r="12" />
+              <circle cx="14" cy="18" r="6" />
+              <path d="m14 18 9-9V5l5-4v4h3l-4 5h-5" />
+            </svg>
+            <div>
+              <h3>Bài tập trực quan</h3>
+              <p>Theo dõi từng dòng dữ liệu qua bộ lọc.</p>
+            </div>
+          </div>
+          <button type="button" data-chat aria-haspopup="dialog" aria-controls="db-chat">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="4" y="9" width="24" height="18" rx="7" />
+              <path d="M16 4v5M1 15v6m30-6v6M11 15v2m10-2v2m-8 4q3 3 6 0" />
+              <circle cx="16" cy="3" r="2" /></svg
+            ><span
+              ><strong>Hỏi DB Bot 24/7 ↗</strong
+              ><span>Ôn kiến thức và xem ví dụ ngay cả khi ngoại tuyến.</span></span
             >
-              <path d="M8 3h12v15H8zM4 6v15h12M11 8h6M11 12h4" /></svg
-          ></span>
-          <h3>Thư viện <span aria-hidden="true">↗</span></h3>
-          <p>Ôn thuật ngữ và thử sức với đố nhanh.</p></a
-        >
-      </div>
+          </button>
+        </div>
+      </section>
     </main>
-    <footer class="wrap">DataLesson　·　CSE122　/　Team 3NF</footer>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div>
+          <a class="brand" href="#main-content"
+            ><svg viewBox="0 0 24 26" width="25" fill="#2563eb" aria-hidden="true">
+              <ellipse cx="12" cy="5" rx="10" ry="4" />
+              <path d="M2 8q10 6 20 0v5q-10 7-20 0Zm0 7q10 7 20 0v5q-10 8-20 0Z" />
+            </svg>
+            DB QUEST</a
+          >
+          <p>Học cơ sở dữ liệu qua thực hành.</p>
+        </div>
+        <div>
+          <h3>Liên kết nhanh</h3>
+          <div class="shortcuts">
+            <a href="#practice">Lộ trình</a><a href="pages/visitor/visitor-lesson-preview.html">Bài giảng</a
+            ><a href="pages/student/student-sql-playground.html">SQL Playground</a
+            ><a href="pages/student/student-lesson-library.html">Thư viện</a>
+          </div>
+        </div>
+        <div>
+          <h3>Thông tin dự án</h3>
+          <p>Team 3NF · CSE122</p>
+          <a href="https://github.com/huelt06/cse122-datalesson-team3NF">Xem trên GitHub ↗</a>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>
