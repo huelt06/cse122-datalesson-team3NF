@@ -700,6 +700,577 @@
 }
 
 /* =========================================================
+   CẤU HÌNH KHÓA HỌC — SV3 / TASK-17
+   ========================================================= */
+
+/* Thuộc tính hidden phải thắng các lớp đặt display (grid/flex/inline-flex) */
+[hidden] { display: none !important; }
+
+/* ---------- 15. Thanh tab cấu hình ---------- */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: -1px;
+  padding: 10px 14px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab:hover {
+  color: var(--text-main);
+  background-color: var(--bg-subtle);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.tab svg { flex-shrink: 0; }
+
+.tab-count {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background-color: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.tab[aria-selected="true"] .tab-count {
+  background-color: var(--primary-soft);
+  color: var(--primary-hover);
+}
+
+.tab-count--warning,
+.tab[aria-selected="true"] .tab-count--warning {
+  background-color: var(--pk-gold-soft);
+  color: var(--pk-gold-text);
+}
+
+.tab-panel { outline: none; }
+.tab-panel[hidden] { display: none; }
+.tab-panel:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.summary-value--warning { color: var(--status-pending); }
+
+/* ---------- 16. Danh sách khóa học ---------- */
+.courses-panel { margin-bottom: 18px; }
+
+.filter-grid--course {
+  grid-template-columns: minmax(220px, 1fr) minmax(160px, 230px);
+}
+
+.courses-table tbody tr { cursor: pointer; }
+
+.courses-table tbody tr.is-selected,
+.courses-table tbody tr.is-selected:hover {
+  background-color: var(--primary-soft);
+}
+
+.courses-table td { vertical-align: middle; }
+
+.course-cell {
+  display: grid;
+  gap: 3px;
+  min-width: 210px;
+}
+
+.course-cell-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.course-code {
+  padding: 1px 7px;
+  border-radius: var(--radius-sm);
+  background-color: var(--pk-gold-soft);
+  color: var(--pk-gold-text);
+  font-family: var(--font-code);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.course-title-btn {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text-main);
+  text-align: left;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.course-title-btn:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.course-title-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.course-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.chapter-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-weight: 600;
+}
+
+.chapter-count small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+#courses-empty { margin-top: 4px; }
+
+/* ---------- 17. Danh sách chương học ---------- */
+.chapter-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+#chapters-heading { outline: none; }
+#chapters-heading:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.chapter-course-badge {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+#chapter-archived-note { margin: 0 0 12px; }
+
+.chapter-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapter-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+}
+
+.chapter-item.is-archived { background-color: var(--bg-subtle); }
+.chapter-item.is-archived .chapter-title { color: var(--text-muted); }
+
+.chapter-order {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-subtle);
+  color: var(--text-muted);
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.chapter-main {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.chapter-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.chapter-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.chapter-item .row-actions {
+  margin-left: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.chapter-move {
+  min-width: 32px;
+  padding-left: 8px;
+  padding-right: 8px;
+  font-family: var(--font-code);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.chapter-move:disabled { opacity: 0.35; }
+
+#chapters-empty { margin-top: 2px; }
+
+/* ---------- 18. Thẻ dataset mẫu ---------- */
+#dataset-banner { margin: 0 0 14px; }
+
+.dataset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.dataset-bar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.dataset-loaded {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.dataset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 4px;
+}
+
+.dataset-card { min-width: 0; }
+
+.dataset-card .lab-panel-header { gap: 4px 10px; }
+
+.dataset-card-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.dataset-table-name {
+  font-family: var(--font-code);
+  font-weight: 700;
+}
+
+.dataset-table-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.dataset-card .lab-panel-body { padding: 12px 14px 14px; }
+
+.dataset-cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.dataset-col {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background-color: var(--bg-subtle);
+  font-family: var(--font-code);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.dataset-col-ref {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.dataset-card .table-wrap { border-radius: var(--radius-sm); }
+
+.dataset-card .data-table { font-size: 0.8rem; }
+
+.dataset-card .data-table th,
+.dataset-card .data-table td {
+  padding: 7px 10px;
+}
+
+.dataset-card .data-table th { font-size: 0.7rem; }
+
+#dataset-empty { margin-top: 4px; }
+
+/* ---------- 19. Biểu mẫu quyền truy cập ---------- */
+.access-form {
+  display: grid;
+  gap: 18px;
+}
+
+#access-error { margin: 0; }
+
+.access-panel-title { margin: 0; }
+
+.access-group {
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.access-group:last-of-type { margin-bottom: 0; }
+
+.access-subhead {
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.access-subhead--spaced { margin-top: 20px; }
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.choice-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.choice-card:hover { border-color: var(--primary); }
+
+.choice-card:has(input:checked) {
+  border-color: var(--primary);
+  background-color: var(--primary-soft);
+}
+
+.choice-card input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.choice-radio {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  border: 2px solid var(--status-disabled);
+  border-radius: 50%;
+  background-color: var(--bg-surface);
+  transition: border-color 0.15s ease;
+}
+
+.choice-radio::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  transform: scale(0);
+  transition: transform 0.12s ease;
+}
+
+.choice-card input:checked + .choice-radio { border-color: var(--primary); }
+.choice-card input:checked + .choice-radio::after { transform: scale(1); }
+
+.choice-card input:focus-visible + .choice-radio {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.choice-body { display: grid; gap: 2px; min-width: 0; }
+
+.choice-title { font-size: 0.9rem; font-weight: 600; }
+
+.choice-desc {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.setting-list { display: grid; }
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.setting-row:first-child { border-top: 0; padding-top: 2px; }
+.setting-row:last-child { padding-bottom: 2px; }
+
+.setting-text { display: grid; gap: 2px; min-width: 0; }
+
+.setting-title { font-size: 0.9rem; font-weight: 600; }
+
+.setting-desc {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.setting-row .switch { flex-shrink: 0; }
+
+/* ---------- 20. Bài giảng công khai & chân biểu mẫu ---------- */
+.panel-lead {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.lesson-list { display: grid; }
+
+.lesson-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.lesson-row:first-child { border-top: 0; padding-top: 2px; }
+.lesson-row:last-child { padding-bottom: 2px; }
+
+.lesson-text {
+  display: grid;
+  gap: 3px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.lesson-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.lesson-row .switch { flex-shrink: 0; }
+
+#lessons-empty { margin-top: 2px; }
+
+.access-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+#access-dirty { margin-right: auto; }
+
+#course-form-error,
+#chapter-form-error { margin: 0 0 14px; }
+
+/* Ghi đè màu viền cảnh báo dịu hơn ở chế độ tối */
+[data-theme="dark"] .lab-banner--info,
+[data-theme="dark"] .lab-banner--warning,
+[data-theme="dark"] .lab-banner--error,
+[data-theme="dark"] .lab-banner--success {
+  border-color: var(--border-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .chapter-item,
+  .choice-card,
+  .choice-radio,
+  .choice-radio::after { transition: none; }
+}
+
+/* =========================================================
    21. LỚP GIAO DIỆN SỐNG ĐỘNG CHO KHỐI QUẢN TRỊ — SV3 (TASK-15 → TASK-17)
    Phủ lên 3 trang admin (chỉ các trang này nạp admin.css).
    Phong cách “điều hành” tiết chế: nền gradient nhạt, thẻ có dải màu
@@ -1390,4 +1961,261 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .summary-grid .summary-card { transition: none; }
   .summary-grid .summary-card:hover { transform: none; }
+}
+
+/* ---------- 21.4 Cấu hình khóa học (TASK-17): tab, chương, dataset, quyền truy cập ---------- */
+
+/* Thẻ tóm tắt trang Cấu hình khóa học (khoá theo id chỉ số) */
+.summary-card:has(#sum-courses) { background-image: linear-gradient(180deg, rgba(37, 99, 235, 0.10), rgba(37, 99, 235, 0) 58%); }
+.summary-card:has(#sum-courses)::before { background-image: var(--ad-grad-blue); }
+.summary-card:has(#sum-courses) .summary-value { color: #1d4ed8; }
+
+.summary-card:has(#sum-chapters) { background-image: linear-gradient(180deg, rgba(16, 185, 129, 0.11), rgba(16, 185, 129, 0) 58%); }
+.summary-card:has(#sum-chapters)::before { background-image: var(--ad-grad-emerald); }
+
+.summary-card:has(#sum-lessons) { background-image: linear-gradient(180deg, rgba(245, 158, 11, 0.12), rgba(245, 158, 11, 0) 58%); }
+.summary-card:has(#sum-lessons)::before { background-image: var(--ad-grad-amber); }
+
+.summary-card:has(#sum-mode) { background-image: linear-gradient(180deg, rgba(124, 58, 237, 0.09), rgba(124, 58, 237, 0) 58%); }
+.summary-card:has(#sum-mode)::before { background-image: var(--ad-grad-violet); }
+.summary-card:has(#sum-mode) .summary-value:not(.summary-value--success):not(.summary-value--warning):not(.summary-value--danger) { color: #6d28d9; }
+
+/* Thanh tab: tab đang chọn có nền chuyển sắc nhạt, vạch gradient dưới chân, số đếm tô gradient */
+.tabs {
+  gap: 6px;
+  border-bottom-color: #e4e9f6;
+}
+
+.tab {
+  position: relative;
+  border-radius: 10px 10px 0 0;
+}
+
+.tab:hover {
+  background-color: transparent;
+  background-image: linear-gradient(180deg, rgba(37, 99, 235, 0.02), rgba(37, 99, 235, 0.08));
+}
+
+.tab[aria-selected="true"] {
+  color: var(--primary-hover);
+  border-bottom-color: transparent;
+  background-color: transparent;
+  background-image: linear-gradient(180deg, rgba(37, 99, 235, 0.11), rgba(124, 58, 237, 0.05));
+}
+
+.tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background-image: var(--ad-grad-line);
+}
+
+.tab[aria-selected="true"] .tab-count {
+  background-color: transparent;
+  background-image: var(--ad-grad-brand);
+  color: #ffffff;
+}
+
+.tab-count--warning,
+.tab[aria-selected="true"] .tab-count--warning {
+  background-color: var(--pk-gold-soft);
+  background-image: none;
+  color: var(--pk-gold-text);
+}
+
+/* Vạch màu tiêu đề panel trang Cấu hình khóa học */
+#courses-heading::before { background-image: var(--ad-grad-amber); }
+#chapters-heading::before { background-image: var(--ad-grad-emerald); }
+#access-mode-heading::before { background-image: var(--ad-grad-blue); }
+#public-lessons-heading::before { background-image: var(--ad-grad-cyan); }
+
+/* Bảng khóa học: dòng đang chọn có nền chuyển sắc nhẹ */
+.courses-table tbody tr.is-selected,
+.courses-table tbody tr.is-selected:hover {
+  background-image: linear-gradient(90deg, rgba(37, 99, 235, 0.08), rgba(37, 99, 235, 0) 72%);
+}
+
+/* Chương học: thẻ bo 12px, số thứ tự nổi màu, hover nhấc nhẹ */
+.chapter-item {
+  border-color: #e4e9f6;
+  border-radius: 12px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.chapter-item:hover {
+  border-color: #c7d2fe;
+  box-shadow: 0 10px 22px -18px rgba(30, 58, 138, 0.5);
+  transform: translateX(2px);
+}
+
+.chapter-order {
+  border-color: #c7d2fe;
+  background-color: var(--primary-soft);
+  background-image: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(124, 58, 237, 0.14));
+  color: #4338ca;
+}
+
+.chapter-item.is-archived .chapter-order {
+  border-color: var(--border-color);
+  background-color: var(--bg-surface);
+  background-image: none;
+  color: var(--text-muted);
+}
+
+/* Dataset: thanh nguồn nhuộm sắc xanh–lam, mỗi thẻ bảng có dải màu đầu thẻ, chip PK/FK tô màu */
+.dataset-bar {
+  padding: 8px 12px;
+  border: 1px solid #e4e9f6;
+  border-radius: 12px;
+  background-color: var(--bg-surface);
+  background-image: linear-gradient(90deg, rgba(37, 99, 235, 0.05), rgba(6, 182, 212, 0.05));
+}
+
+.dataset-grid .dataset-card {
+  position: relative;
+  border-color: #e4e9f6;
+  border-radius: 15px;
+}
+
+.dataset-grid .dataset-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 2;
+  background-image: var(--ad-grad-line);
+}
+
+.dataset-grid .dataset-card:nth-child(2)::before { background-image: var(--ad-grad-amber); }
+.dataset-grid .dataset-card:nth-child(3)::before { background-image: var(--ad-grad-emerald); }
+.dataset-grid .dataset-card:nth-child(4)::before { background-image: var(--ad-grad-violet); }
+
+.dataset-col:has(.key-badge--pk) {
+  border-color: #fde68a;
+  background-color: var(--pk-gold-soft);
+}
+
+.dataset-col:has(.key-badge--fk) {
+  border-color: #ddd6fe;
+  background-color: var(--fk-violet-soft);
+}
+
+/* Thẻ lựa chọn quyền truy cập: hover nâng nhẹ, khi chọn có viền gradient + quầng sáng */
+.choice-card {
+  border-color: #e4e9f6;
+  border-radius: 12px;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.choice-card:hover:not(:has(input:checked)) {
+  border-color: #93c5fd;
+  background-color: #f8fbff;
+  transform: translateY(-1px);
+}
+
+.choice-card:has(input:checked) {
+  border-color: transparent;
+  background-color: var(--bg-surface);
+  background-image: linear-gradient(var(--bg-surface), var(--bg-surface)), var(--ad-grad-brand);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0 12px 24px -20px rgba(79, 70, 229, 0.7);
+}
+
+.choice-card input:checked + .choice-radio {
+  border-color: transparent;
+  background-color: #4f46e5;
+  background-image: var(--ad-grad-brand);
+}
+
+.choice-card input:checked + .choice-radio::after { background-color: #ffffff; }
+
+/* Công tắc: khi bật dùng gradient tím–xanh + bóng mềm */
+.switch input:checked + .switch-track {
+  background-color: #4f46e5;
+  background-image: var(--ad-grad-brand);
+  box-shadow: 0 6px 12px -6px rgba(79, 70, 229, 0.7);
+}
+
+/* Bài giảng công khai: dòng đang bật nhuộm sắc lam nhạt bên trái */
+.lesson-row {
+  padding-left: 10px;
+  padding-right: 10px;
+  border-radius: 10px;
+  transition: background-color 0.16s ease, background-image 0.16s ease;
+}
+
+.lesson-row:hover { background-color: var(--bg-subtle); }
+
+.lesson-row:has(.lesson-public-toggle:checked) {
+  background-image: linear-gradient(90deg, rgba(6, 182, 212, 0.09), rgba(6, 182, 212, 0) 64%);
+}
+
+/* Nhãn “có thay đổi chưa lưu” nhấp nháy viền hổ phách để gây chú ý */
+@keyframes ad-blink {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+  50% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0); }
+}
+
+#access-dirty:not([hidden]) { animation: ad-blink 1.8s ease-in-out infinite; }
+
+/* Chế độ tối cho cấu hình khóa học */
+[data-theme="dark"] .summary-card:has(#sum-courses) { background-image: linear-gradient(180deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0) 60%); }
+[data-theme="dark"] .summary-card:has(#sum-courses) .summary-value { color: #93c5fd; }
+[data-theme="dark"] .summary-card:has(#sum-chapters) { background-image: linear-gradient(180deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0) 60%); }
+[data-theme="dark"] .summary-card:has(#sum-lessons) { background-image: linear-gradient(180deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0) 60%); }
+[data-theme="dark"] .summary-card:has(#sum-mode) { background-image: linear-gradient(180deg, rgba(139, 92, 246, 0.22), rgba(139, 92, 246, 0) 60%); }
+[data-theme="dark"] .summary-card:has(#sum-mode) .summary-value:not(.summary-value--success):not(.summary-value--warning):not(.summary-value--danger) { color: #c4b5fd; }
+
+[data-theme="dark"] .tabs { border-bottom-color: #24324d; }
+
+[data-theme="dark"] .tab:hover {
+  background-image: linear-gradient(180deg, rgba(59, 130, 246, 0.05), rgba(59, 130, 246, 0.13));
+}
+
+[data-theme="dark"] .tab[aria-selected="true"] {
+  color: #93c5fd;
+  background-image: linear-gradient(180deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.1));
+}
+
+[data-theme="dark"] .chapter-item { border-color: #24324d; }
+
+[data-theme="dark"] .chapter-item:hover {
+  border-color: #3b4d7a;
+  box-shadow: 0 10px 22px -18px rgba(0, 0, 0, 0.8);
+}
+
+[data-theme="dark"] .chapter-order { border-color: #33416a; color: #a5b4fc; }
+
+[data-theme="dark"] .dataset-bar {
+  border-color: #24324d;
+  background-color: #111a2e;
+  background-image: linear-gradient(90deg, rgba(59, 130, 246, 0.10), rgba(34, 211, 238, 0.08));
+}
+
+[data-theme="dark"] .dataset-col:has(.key-badge--pk) { border-color: #78591a; }
+[data-theme="dark"] .dataset-col:has(.key-badge--fk) { border-color: #4c3a86; }
+
+[data-theme="dark"] .choice-card { border-color: #24324d; }
+
+[data-theme="dark"] .choice-card:hover:not(:has(input:checked)) {
+  border-color: #3b5bdb;
+  background-color: #131e38;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-item,
+  .choice-card,
+  .lesson-row { transition: none; }
+
+  .chapter-item:hover,
+  .choice-card:hover:not(:has(input:checked)) { transform: none; }
+
+  #access-dirty:not([hidden]) { animation: none; }
 }

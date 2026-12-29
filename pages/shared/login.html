@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập — DataLesson</title>
+  <meta name="description" content="Đăng nhập DataLesson theo vai trò Sinh viên, Giảng viên hoặc Quản trị viên để vào đúng không gian làm việc.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/shared.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/modules/dl-store.js" defer></script>
+  <script src="../../js/modules/dl-session.js" defer></script>
+  <script src="../../js/modules/dl-ui.js" defer></script>
+  <script src="../../js/modules/auth-pages.js" defer></script>
+</head>
+<body class="auth-body" data-page="login">
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+
+  <div class="auth-shell">
+    <!-- Cột giới thiệu -->
+    <aside class="auth-aside" aria-label="Giới thiệu DataLesson">
+      <a class="brand" href="../../index.html" aria-label="DataLesson — Về trang chủ">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+            <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
+            <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"></path>
+          </svg>
+        </span>
+        <span>DataLesson</span>
+      </a>
+
+      <div class="auth-aside-body">
+        <p class="auth-eyebrow">CSE122 · BTL-22 · Cơ sở dữ liệu</p>
+        <p class="auth-headline">Học Cơ sở dữ liệu bằng cách <span>thực hành trực quan</span></p>
+        <p class="auth-lede">
+          Không gian học tập cho môn Cơ sở dữ liệu: vẽ mô hình ER, chuẩn hóa 1NF → 3NF/BCNF,
+          viết SQL trên dữ liệu mẫu và theo dõi tiến độ ngay trên trình duyệt.
+        </p>
+        <ul class="auth-points">
+          <li>
+            <span class="auth-point-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>3 vai trò riêng biệt: Sinh viên, Giảng viên và Quản trị viên — mỗi vai trò có bảng điều khiển và quyền truy cập riêng.</span>
+          </li>
+          <li>
+            <span class="auth-point-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>Dữ liệu mẫu lưu cục bộ trên trình duyệt (LocalStorage), không cần máy chủ và không gửi thông tin ra ngoài.</span>
+          </li>
+          <li>
+            <span class="auth-point-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>Mọi màn hình đều có trạng thái Đang tải / Rỗng / Lỗi và phản hồi rõ ràng khi thao tác sai.</span>
+          </li>
+        </ul>
+        <div class="auth-code" aria-hidden="true">
+          <span class="kw">SELECT</span> s.name, g.score<br>
+          <span class="kw">FROM</span> students s<br>
+          <span class="kw">JOIN</span> grades g <span class="kw">ON</span> s.id = g.studentId<br>
+          <span class="kw">WHERE</span> g.score &gt;= <span class="num">8.0</span>;
+        </div>
+      </div>
+
+      <p class="auth-aside-foot">© 2026 DataLesson · Nhóm 3NF · CSE122</p>
+    </aside>
+
+    <!-- Cột biểu mẫu -->
+    <main id="main-content" class="auth-main">
+      <!-- Chip khái niệm CSDL nổi quanh thẻ (chỉ hiện trên desktop rộng) -->
+      <div class="auth-deco" aria-hidden="true">
+        <span class="deco-chip">PK → FK</span>
+        <span class="deco-chip deco-chip--violet">3NF ✓</span>
+        <span class="deco-chip deco-chip--cyan">BCNF</span>
+        <span class="deco-chip deco-chip--amber">SELECT</span>
+      </div>
+      <div class="auth-card">
+        <h1 class="auth-title">Đăng nhập</h1>
+        <p class="auth-subtitle">Dùng tài khoản được cấp hoặc tài khoản demo bên dưới để vào đúng không gian làm việc theo vai trò.</p>
+
+        <!-- Thông báo trạng thái chung: lỗi / thành công / bảo trì / tạm khóa -->
+        <div id="login-banner" class="lab-banner" role="alert" hidden></div>
+
+        <!-- Thẻ phiên đang đăng nhập (JS dựng khi đã có phiên) -->
+        <div id="login-session" class="auth-session" hidden></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email</label>
+            <input
+              class="form-control"
+              id="login-email"
+              name="email"
+              type="email"
+              autocomplete="username"
+              inputmode="email"
+              placeholder="ten@sv.edu.vn"
+              required
+              aria-describedby="login-email-hint">
+            <p class="form-hint" id="login-email-hint">
+              Ví dụ: <code class="code-inline">a.nv@sv.edu.vn</code> (Sinh viên) hoặc <code class="code-inline">admin@datalesson.edu.vn</code> (Quản trị viên).
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Mật khẩu</label>
+            <div class="password-field">
+              <input
+                class="form-control"
+                id="login-password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Nhập mật khẩu"
+                required
+                aria-describedby="login-password-hint">
+              <button type="button" class="password-toggle" data-password-toggle="login-password" aria-label="Hiện mật khẩu" aria-pressed="false">Hiện</button>
+            </div>
+            <p class="form-hint" id="login-password-hint">
+              Tài khoản demo trong <code class="code-inline">db.json</code> dùng mật khẩu chung <code class="code-inline">123456</code>.
+            </p>
+          </div>
+
+          <div class="auth-row">
+            <label class="checkbox-field" for="login-remember">
+              <input type="checkbox" id="login-remember" name="remember" checked>
+              <span>Ghi nhớ đăng nhập trên thiết bị này</span>
+            </label>
+            <a href="forgot-password.html">Quên mật khẩu?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="login-submit" data-idle-label="Đăng nhập">Đăng nhập</button>
+        </form>
+
+        <div class="auth-links">
+          <p id="login-register-area">Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a></p>
+          <a href="../../index.html">← Về trang chủ DataLesson</a>
+        </div>
+
+        <!-- Tài khoản demo: bấm để điền nhanh email + mật khẩu -->
+        <div class="demo-box" aria-label="Tài khoản demo">
+          <p class="demo-box-title">Tài khoản demo (bấm để điền nhanh)</p>
+          <div class="demo-grid">
+            <button type="button" class="demo-account" data-demo-email="a.nv@sv.edu.vn">
+              <span class="avatar avatar--sm avatar--student" aria-hidden="true">NA</span>
+              <span class="demo-account-text">
+                <span class="demo-account-name">Nguyễn Văn A · Sinh viên</span>
+                <span class="demo-account-mail">a.nv@sv.edu.vn</span>
+              </span>
+            </button>
+            <button type="button" class="demo-account" data-demo-email="quan.nm@datalesson.edu.vn">
+              <span class="avatar avatar--sm avatar--teacher" aria-hidden="true">QN</span>
+              <span class="demo-account-text">
+                <span class="demo-account-name">TS. Nguyễn Minh Quân · Giảng viên</span>
+                <span class="demo-account-mail">quan.nm@datalesson.edu.vn</span>
+              </span>
+            </button>
+            <button type="button" class="demo-account" data-demo-email="admin@datalesson.edu.vn">
+              <span class="avatar avatar--sm avatar--admin" aria-hidden="true">QT</span>
+              <span class="demo-account-text">
+                <span class="demo-account-name">Quản trị hệ thống · Quản trị viên</span>
+                <span class="demo-account-mail">admin@datalesson.edu.vn</span>
+              </span>
+            </button>
+            <button type="button" class="demo-account demo-account--locked" data-demo-email="c.lv@sv.edu.vn">
+              <span class="avatar avatar--sm avatar--student" aria-hidden="true">LC</span>
+              <span class="demo-account-text">
+                <span class="demo-account-name">Lê Văn C · Tài khoản bị vô hiệu hóa</span>
+                <span class="demo-account-mail">c.lv@sv.edu.vn</span>
+              </span>
+            </button>
+          </div>
+          <p class="demo-box-hint">
+            Mật khẩu chung: <code class="code-inline">123456</code> · Tài khoản bị vô hiệu hóa dùng để thử trạng thái lỗi khi đăng nhập.
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -29,8 +29,8 @@
 | 12 | Giảng viên | Duyệt bài nộp ER/chuẩn hóa, nhập điểm và phản hồi lỗi thiết kế | Chấm bài | `pages/teacher/teacher-grading.html` | `R/U` — Đang chờ / Đạt / Chưa đạt / Bị từ chối / Đã lưu trữ | `db.json` → `submissions`, `exercises`, `users` | SV2 | `SV2-04-teacher-grading.mp4` | Chưa làm |
 | 13 | Giảng viên | Báo cáo năng lực ER/SQL/chuẩn hóa theo chương và heatmap tiến độ lớp | Phân tích lớp | `pages/teacher/teacher-class-analysis.html` | `R` | `db.json` → `submissions`, `sqlQueries`, `users`, `chapters` | SV2 | `SV2-05-teacher-class-analysis.mp4` | Chưa làm |
 | 14 | Quản trị viên | Tổng quan số lượng tài khoản, khóa học, bài giảng và hoạt động hệ thống | Bảng điều khiển Admin | `pages/admin/admin-dashboard.html` | `R` | `db.json` → tổng hợp các thực thể | SV3 | `SV3-01-admin-dashboard.mp4` | Code xong (chờ PR/OBS) |
-| 15 | Quản trị viên | Tạo, sửa, tìm kiếm, phân quyền và vô hiệu hóa tài khoản SV/GV | Quản lý người dùng | `pages/admin/admin-user-management.html` | `C/R/U/D` — Đang hoạt động / Vô hiệu hóa | `db.json` → `users` | SV3 | `SV3-02-admin-user-management.mp4` | Chưa làm |
-| 16 | Quản trị viên | Cấu hình khóa học, chương học, quyền truy cập và dataset mẫu | Cấu hình khóa học | `pages/admin/admin-course-config.html` | `C/R/U` — Đang hoạt động / Đã lưu trữ / Đóng | `db.json` → `courses`, `chapters` + `sql-sample.json` | SV3 | `SV3-03-admin-course-config.mp4` | Chưa làm |
+| 15 | Quản trị viên | Tạo, sửa, tìm kiếm, phân quyền và vô hiệu hóa tài khoản SV/GV | Quản lý người dùng | `pages/admin/admin-user-management.html` | `C/R/U/D` — Đang hoạt động / Vô hiệu hóa | `db.json` → `users` | SV3 | `SV3-02-admin-user-management.mp4` | Code xong (chờ PR/OBS) |
+| 16 | Quản trị viên | Cấu hình khóa học, chương học, quyền truy cập và dataset mẫu | Cấu hình khóa học | `pages/admin/admin-course-config.html` | `C/R/U` — Đang hoạt động / Đã đóng (khóa học) / Đã lưu trữ (chương) | `db.json` → `courses`, `chapters`, `lessons` + `sql-sample.json` + `LocalStorage` | SV3 | `SV3-03-admin-course-config.mp4` | Code xong (chờ PR/OBS) |
 
 ---
 
@@ -40,14 +40,14 @@
 
 | # | Màn hình | Đường dẫn tệp | Chức năng chính | CRUD / Trạng thái | Phụ trách | Video OBS dự kiến | Trạng thái |
 | :-: | :--- | :--- | :--- | :--- | :-: | :--- | :--- |
-| 17 | Đăng nhập | `pages/shared/login.html` | Đăng nhập giả lập theo vai trò SV/GV/Admin, điều hướng đúng dashboard | `R` — Lỗi / Thành công | SV3 | `SV3-04-login.mp4` | Chưa làm |
-| 18 | Đăng ký | `pages/shared/register.html` | Tạo tài khoản sinh viên mới, kiểm tra hợp lệ email và mật khẩu | `C` — Lỗi / Thành công | SV3 | `SV3-05-register.mp4` | Chưa làm |
-| 19 | Quên mật khẩu | `pages/shared/forgot-password.html` | Biểu mẫu yêu cầu khôi phục mật khẩu mô phỏng | `C` — Đang chờ / Thành công | SV3 | `SV3-06-forgot-password.mp4` | Chưa làm |
-| 20 | Hồ sơ cá nhân | `pages/shared/profile.html` | Xem và cập nhật thông tin cá nhân, lớp học | `R/U` — Đang lưu / Thành công | SV3 | `SV3-07-profile.mp4` | Chưa làm |
-| 21 | Cài đặt | `pages/shared/settings.html` | Tùy chọn hiển thị, thông báo, đặt lại dữ liệu mẫu `LocalStorage` | `R/U` — Thành công | SV3 | `SV3-08-settings.mp4` | Chưa làm |
-| 22 | Thông báo | `pages/shared/notifications.html` | Danh sách thông báo bài nộp, điểm và phản hồi chủ đề | `R/U` — Chưa đọc / Đã đọc | SV3 | `SV3-09-notifications.mp4` | Chưa làm |
-| 23 | Không có quyền | `pages/shared/403.html` | Trang báo lỗi 403 khi truy cập sai vai trò, nút quay về dashboard | `R` | SV3 | `SV3-10-403.mp4` | Chưa làm |
-| 24 | Không tìm thấy | `pages/shared/404.html` | Trang báo lỗi 404 kèm liên kết quay lại trang chủ | `R` | SV3 | `SV3-11-404.mp4` | Chưa làm |
+| 17 | Đăng nhập | `pages/shared/login.html` | Đăng nhập giả lập theo vai trò SV/GV/Admin, điều hướng đúng dashboard | `R` — Lỗi / Thành công | SV3 | `SV3-04-login.mp4` | Code xong (chờ PR/OBS) |
+| 18 | Đăng ký | `pages/shared/register.html` | Tạo tài khoản sinh viên mới, kiểm tra hợp lệ email và mật khẩu | `C` — Lỗi / Thành công | SV3 | `SV3-05-register.mp4` | Code xong (chờ PR/OBS) |
+| 19 | Quên mật khẩu | `pages/shared/forgot-password.html` | Biểu mẫu yêu cầu khôi phục mật khẩu mô phỏng | `C` — Đang chờ / Thành công | SV3 | `SV3-06-forgot-password.mp4` | Code xong (chờ PR/OBS) |
+| 20 | Hồ sơ cá nhân | `pages/shared/profile.html` | Xem và cập nhật thông tin cá nhân, lớp học | `R/U` — Đang lưu / Thành công | SV3 | `SV3-07-profile.mp4` | Code xong (chờ PR/OBS) |
+| 21 | Cài đặt | `pages/shared/settings.html` | Tùy chọn hiển thị, thông báo, đặt lại dữ liệu mẫu `LocalStorage` | `R/U` — Thành công | SV3 | `SV3-08-settings.mp4` | Code xong (chờ PR/OBS) |
+| 22 | Thông báo | `pages/shared/notifications.html` | Danh sách thông báo bài nộp, điểm và phản hồi chủ đề | `R/U` — Chưa đọc / Đã đọc | SV3 | `SV3-09-notifications.mp4` | Code xong (chờ PR/OBS) |
+| 23 | Không có quyền | `pages/shared/403.html` | Trang báo lỗi 403 khi truy cập sai vai trò, nút quay về dashboard | `R` | SV3 | `SV3-10-403.mp4` | Code xong (chờ PR/OBS) |
+| 24 | Không tìm thấy | `pages/shared/404.html` | Trang báo lỗi 404 kèm liên kết quay lại trang chủ | `R` | SV3 | `SV3-11-404.mp4` | Code xong (chờ PR/OBS) |
 
 ---
 

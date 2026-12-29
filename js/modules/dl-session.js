@@ -1,9 +1,11 @@
 /* =========================================================
    DataLesson (CSE122) — Phiên đăng nhập giả lập & phân quyền
-   Tệp: js/modules/dl-session.js (SV3 — TASK-15)
+   Tệp: js/modules/dl-session.js (SV3 — TASK-15, bổ sung TASK-18)
    - Lưu phiên trong LocalStorage / sessionStorage (không lưu mật khẩu)
    - Băm mật khẩu một chiều cho tài khoản tự đăng ký (demo phía client)
    - Điều hướng về đúng dashboard theo vai trò, chặn sai vai trò -> 403
+   - TASK-18: update() cập nhật hồ sơ trong phiên, resolveLanding() chọn
+     trang đích theo vai trò (tự lùi về trang thay thế nếu dashboard chưa có)
    ========================================================= */
 
 (() => {
@@ -29,6 +31,38 @@
     teacher: "badge-pending",
     student: "badge-success"
   };
+
+  // Hồ sơ mẫu khớp tài khoản seed trong db.json, dùng khi chưa đăng nhập
+  const DEMO_PROFILES = {
+    admin: {
+      userId: 1,
+      role: "admin",
+      fullName: "Quản trị hệ thống",
+      email: "admin@datalesson.edu.vn",
+      className: null,
+      loginAt: null
+    },
+    teacher: {
+      userId: 2,
+      role: "teacher",
+      fullName: "TS. Nguyễn Minh Quân",
+      email: "quan.nm@datalesson.edu.vn",
+      className: null,
+      loginAt: null
+    },
+    student: {
+      userId: 3,
+      role: "student",
+      fullName: "Nguyễn Văn A",
+      email: "a.nv@sv.edu.vn",
+      className: "CNTT1",
+      loginAt: null
+    }
+  };
+
+  function demoProfile(role) {
+    return { ...(DEMO_PROFILES[role] || DEMO_PROFILES.student) };
+  }
 
   function roleLabel(role) {
     return ROLE_LABELS[role] || "Người dùng";
@@ -85,6 +119,50 @@
       /* Bỏ qua nếu trình duyệt chặn storage */
     }
     return session;
+  }
+
+  // Cập nhật thông tin hiển thị trong phiên (sau khi sửa hồ sơ) mà không đổi vai trò / thời điểm đăng nhập
+  function update(patch = {}) {
+    const current = get();
+    if (!current) return null;
+
+    const next = { ...current };
+    ["fullName", "email", "className"].forEach((key) => {
+      if (key in patch) next[key] = patch[key];
+    });
+
+    let target = window.localStorage;
+    try {
+      target = window.localStorage.getItem(SESSION_KEY) ? window.localStorage : window.sessionStorage;
+      target.setItem(SESSION_KEY, JSON.stringify(next));
+    } catch {
+      /* Bỏ qua nếu trình duyệt chặn storage */
+    }
+    return next;
+  }
+
+  // Kiểm tra tệp đích có tồn tại không bằng HEAD; lỗi mạng / mở file:// thì tin tưởng đường dẫn mặc định
+  async function fileExists(url) {
+    try {
+      const res = await fetch(url, { method: "HEAD", cache: "no-store" });
+      return res.ok;
+    } catch {
+      return true;
+    }
+  }
+
+  // Chọn trang đích theo vai trò; dashboard của SV1/SV2 có thể chưa merge nên cần trang thay thế
+  async function resolveLanding(role) {
+    const primary = homeFor(role);
+    if (await fileExists(primary)) return { href: primary, fallback: false, label: "Bảng điều khiển" };
+
+    if (role === "student") {
+      const playground = "../student/student-sql-playground.html";
+      if (await fileExists(playground)) {
+        return { href: playground, fallback: true, label: "SQL Playground" };
+      }
+    }
+    return { href: "../../index.html", fallback: true, label: "Trang chủ" };
   }
 
   function clear() {
@@ -168,9 +246,11 @@
   }
 
   window.DLSession = {
+    SESSION_KEY,
     DEMO_PASSWORD,
     get,
     set,
+    update,
     clear,
     logout,
     hashPassword,
@@ -178,7 +258,9 @@
     authenticate,
     guardRole,
     resolveRedirect,
+    resolveLanding,
     homeFor,
+    demoProfile,
     roleLabel,
     roleBadgeClass,
     initials
