@@ -35,7 +35,7 @@ const mime = {
 async function publicFile(url) {
   const file = url === "/" ? "index.html" : url.slice(1);
   if (
-    !/^(?:index\.html|pages\/[\w-]+\/[\w-]+\.html|(?:js|css)\/(?:[\w-]+\/)?[\w-]+\.(?:js|css)|assets\/[\w-]+\.svg|assets\/quest-win\.wav|assets\/data\/sql-sample\.json)$/.test(
+    !/^(?:index\.html|db\.json|pages\/[\w-]+\/[\w-]+\.html|(?:js|css)\/(?:[\w-]+\/)?[\w-]+\.(?:js|css)|assets\/[\w-]+\.svg|assets\/quest-win\.wav|assets\/data\/sql-sample\.json)$/.test(
       file,
     )
   )
