@@ -32,7 +32,7 @@ const mime = {
   ".svg": "image/svg+xml",
   ".json": "application/json",
 };
-async function publicFile(url) {
+async function publicFile(url, headOnly) {
   const file = url === "/" ? "index.html" : url.slice(1);
   if (
     !/^(?:index\.html|db\.json|pages\/[\w-]+\/[\w-]+\.html|(?:js|css)\/(?:[\w-]+\/)?[\w-]+\.(?:js|css)|assets\/[\w-]+\.svg|assets\/quest-win\.wav|assets\/data\/sql-sample\.json)$/.test(
@@ -42,7 +42,14 @@ async function publicFile(url) {
     return;
   const real = await fs.realpath(path.join(__dirname, file)).catch(() => null);
   if (!real || path.relative(__dirname, real).split(path.sep).join("/") !== file) return;
-  return { data: await fs.readFile(real), type: mime[path.extname(file)] };
+  const type = mime[path.extname(file)];
+  if (headOnly) {
+    const info = await fs.stat(real);
+    if (!info.isFile()) return;
+    return { type, size: info.size };
+  }
+  const data = await fs.readFile(real);
+  return { type, size: data.length, data };
 }
 function valid(messages) {
   return (
@@ -72,11 +79,16 @@ function createServer({ key = localKey, request = fetch } = {}) {
     try {
       if ("http://" + req.headers.host !== origin) return json(403, { error: "origin" });
       const url = req.url.split("?")[0];
-      if (req.method === "GET") {
-        if (url === "/api/db-bot/status") return json(200, { configured: Boolean(await key()) });
-        const file = await publicFile(url);
+      if (req.method === "GET" && url === "/api/db-bot/status")
+        return json(200, { configured: Boolean(await key()) });
+      const headOnly = req.method === "HEAD";
+      if (req.method === "GET" || headOnly) {
+        const file = await publicFile(url, headOnly);
         if (!file) return json(404, { error: "missing" });
-        res.writeHead(200, { "Content-Type": file.type + "; charset=utf-8" });
+        res.writeHead(200, {
+          "Content-Type": file.type + "; charset=utf-8",
+          "Content-Length": file.size,
+        });
         return res.end(file.data);
       }
       if (req.method !== "POST" || url !== "/api/db-bot") return json(404, { error: "missing" });
