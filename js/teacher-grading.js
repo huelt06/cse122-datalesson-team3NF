@@ -9,7 +9,7 @@
   document.getElementById("page").innerHTML = DL.pageHeader("TASK-12 · teacher-grading", "Chấm bài",
     "Xem bài làm của sinh viên cạnh đáp án tham khảo, nhập điểm và nhận xét. Điểm từ 50% thang điểm được tính là đạt.",
     '<button id="batch" class="' + DL.cls.cyan + '"></button>') +
-    '<div id="batch-msg"></div><div class="grid lg:grid-cols-5 gap-6 items-start"><div class="lg:col-span-2"><div id="tabs" role="tablist" class="flex flex-wrap gap-1.5 mb-3"></div>' +
+    '<div id="grade-notice" role="status"></div><div id="batch-msg"></div><div class="grid lg:grid-cols-5 gap-6 items-start"><div class="lg:col-span-2"><div id="tabs" role="tablist" class="flex flex-wrap gap-1.5 mb-3"></div>' +
     '<select id="exf" aria-label="Lọc bài tập" class="' + DL.cls.input + ' mb-3"><option value="all">Tất cả bài tập</option>' + db.exercises.map(function (e) { return '<option value="' + e.id + '">' + E(e.title) + "</option>"; }).join("") + "</select>" +
     '<ul id="list" class="space-y-2 max-h-[65vh] overflow-auto pr-1"></ul></div><div id="detail" class="lg:col-span-3 lg:sticky lg:top-6"></div></div>';
 
@@ -77,13 +77,18 @@
     if (state.filter === "pending") {
       var next = getList().filter(function (s) { return s.status === "pending" && s.id !== cur.id; })[0];
       select(next ? next.id : null);
-    } else { select(cur.id); say("Đã lưu kết quả chấm.", true); renderList(); }
-    var pend = document.querySelector("#sidebar a[href='teacher-grading.html'] span:last-child");
-    if (pend && /^\d+$/.test(pend.textContent)) { var c = counts("pending"); if (c) pend.textContent = c; else pend.remove(); }
+    } else if (getList().some(function (s) { return s.id === cur.id; })) select(cur.id);
+    else select(null);
+    DL.flash(document.getElementById("grade-notice"), "Đã lưu kết quả chấm.");
+    DL.refreshPendingBadge();
+  }
+  function applyFilter() {
+    if (state.sel && !getList().some(function (s) { return s.id === state.sel; })) select(null);
+    else renderList();
   }
 
-  document.getElementById("exf").onchange = function (e) { state.ex = e.target.value; renderList(); };
-  document.getElementById("tabs").onclick = function (e) { var b = e.target.closest("[data-tab]"); if (b) { state.filter = b.dataset.tab; renderList(); } };
+  document.getElementById("exf").onchange = function (e) { state.ex = e.target.value; applyFilter(); };
+  document.getElementById("tabs").onclick = function (e) { var b = e.target.closest("[data-tab]"); if (b) { state.filter = b.dataset.tab; applyFilter(); } };
   document.getElementById("list").onclick = function (e) { var b = e.target.closest("[data-sel]"); if (b) select(+b.dataset.sel); };
   document.getElementById("detail").onclick = function (e) {
     var t = e.target;
@@ -106,7 +111,10 @@
       DL.grade(s.id, r.score, r.score >= e.maxScore / 2 ? "passed" : "failed", r.feedback); done++;
     });
     document.getElementById("batch-msg").innerHTML = '<div role="status" class="mb-4 rounded-lg bg-cyan-50 border border-cyan-200 text-cyan-900 text-sm px-4 py-2.5">Đã tự động chấm ' + done + " bài. " + review + " bài cần giảng viên xem lại.</div>";
+    DL.refreshPendingBadge();
     select(null);
   };
-  select(state.sel);
+  var initial = sub(state.sel);
+  if (initial && initial.status !== "pending") state.filter = "all";
+  select(initial ? initial.id : null);
 })();
