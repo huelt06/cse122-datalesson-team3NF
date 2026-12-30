@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="../../css/shared.css">
   <link rel="stylesheet" href="../../css/responsive.css">
   <script src="../../js/main.js" defer></script>
+  <script src="../../js/backend-config.js" defer></script>
+  <script src="../../js/modules/dl-backend.js" defer></script>
   <script src="../../js/modules/dl-store.js" defer></script>
   <script src="../../js/modules/dl-session.js" defer></script>
   <script src="../../js/modules/dl-ui.js" defer></script>
@@ -168,7 +170,7 @@
             <div class="lab-panel-body">
               <div id="profile-banner" class="lab-banner" role="status" hidden></div>
 
-              <form id="profile-form" novalidate>
+              <form method="post" id="profile-form" novalidate>
                 <div class="form-grid">
                   <div class="form-group">
                     <label class="form-label" for="profile-fullname">Họ và tên</label>
@@ -220,7 +222,7 @@
                   Bạn đang xem hồ sơ mẫu nên chưa thể đổi mật khẩu. <a href="login.html">Đăng nhập</a> để dùng tính năng này.
                 </p>
 
-                <form id="password-form" novalidate>
+                <form method="post" id="password-form" novalidate>
                   <div class="form-group">
                     <label class="form-label" for="password-current">Mật khẩu hiện tại</label>
                     <div class="password-field">

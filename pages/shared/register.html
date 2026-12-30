@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="../../css/shared.css">
   <link rel="stylesheet" href="../../css/responsive.css">
   <script src="../../js/main.js" defer></script>
+  <script src="../../js/backend-config.js" defer></script>
+  <script src="../../js/modules/dl-backend.js" defer></script>
   <script src="../../js/modules/dl-store.js" defer></script>
   <script src="../../js/modules/dl-session.js" defer></script>
   <script src="../../js/modules/dl-ui.js" defer></script>
@@ -92,7 +94,7 @@
         <div id="register-body">
           <div id="register-banner" class="lab-banner" role="alert" hidden></div>
 
-          <form id="register-form" novalidate>
+          <form method="post" id="register-form" novalidate>
             <div class="form-group">
               <label class="form-label" for="register-fullname">Họ và tên</label>
               <input

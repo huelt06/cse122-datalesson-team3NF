@@ -87,7 +87,34 @@
   }
 
   // ---------- 1. Lưu / đọc phiên ----------
+  const backend = window.DLBackend;
+  let serverSession = null;
+
+  async function refresh() {
+    if (!backend?.enabled) return get();
+    try {
+      const { user } = await backend.auth.me();
+      const { id, role, fullName, email, className, loginAt, createdAt, status } = user;
+      serverSession = { userId: id, role, fullName, email, className, loginAt, createdAt, status };
+    } catch (error) {
+      serverSession = null;
+      if (error.status !== 401) throw error;
+    }
+    return serverSession;
+  }
+
+  async function prepare() {
+    try {
+      await refresh();
+      return true;
+    } catch {
+      window.DataLesson.showToast("Không thể kiểm tra phiên đăng nhập. Hãy tải lại trang.", "error");
+      return false;
+    }
+  }
+
   function get() {
+    if (backend?.enabled) return serverSession;
     for (const store of [window.localStorage, window.sessionStorage]) {
       try {
         const raw = store.getItem(SESSION_KEY);
@@ -125,6 +152,11 @@
   function update(patch = {}) {
     const current = get();
     if (!current) return null;
+    if (backend?.enabled) {
+      const { fullName, email, className } = patch;
+      serverSession = { ...current, fullName, email, className };
+      return serverSession;
+    }
 
     const next = { ...current };
     ["fullName", "email", "className"].forEach((key) => {
@@ -175,8 +207,20 @@
     });
   }
 
-  function logout() {
+  async function logout() {
+    if (backend?.enabled) {
+      try {
+        await backend.auth.logout();
+      } catch (error) {
+        if (error.status !== 401) {
+          window.DataLesson.showToast("Không thể đăng xuất. Hãy thử lại.", "error");
+          return false;
+        }
+      }
+      serverSession = null;
+    }
     clear();
+    return true;
   }
 
   // ---------- 2. Băm mật khẩu demo (một chiều, có muối) ----------
@@ -224,6 +268,11 @@
   // Trả về { session, demo } hoặc null nếu đang chuyển hướng sang 403
   function guardRole(role) {
     const session = get();
+    if (!session && backend?.enabled) {
+      const next = `../admin/${window.location.pathname.split("/").pop()}`;
+      window.location.replace(`../shared/login.html?next=${encodeURIComponent(next)}`);
+      return null;
+    }
     if (session && session.role !== role) {
       window.location.replace(`../shared/403.html?need=${encodeURIComponent(role)}`);
       return null;
@@ -249,6 +298,8 @@
     SESSION_KEY,
     DEMO_PASSWORD,
     get,
+    refresh,
+    prepare,
     set,
     update,
     clear,

@@ -47,7 +47,8 @@
   const $ = (id) => document.getElementById(id);
 
   // ---------- 1. Khởi tạo ----------
-  function init() {
+  async function init() {
+    if (!(await S.prepare())) return;
     // Chặn truy cập sai vai trò: phiên không phải Admin sẽ chuyển sang 403
     const guard = S.guardRole("admin");
     if (!guard) return;
@@ -115,8 +116,8 @@
   }
 
   function bindEvents() {
-    els["btn-logout"].addEventListener("click", () => {
-      S.logout();
+    els["btn-logout"].addEventListener("click", async () => {
+      if (!(await S.logout())) return;
       D.showToast("Đã đăng xuất khỏi phiên quản trị.", "info", 1800);
       setTimeout(() => {
         window.location.href = "../shared/login.html";
@@ -194,7 +195,9 @@
 
     try {
       const res = await Store.load({ force });
-      state.db = res.db;
+      const backend = window.DLBackend;
+      state.demoUsers = backend.enabled ? res.db.users : null;
+      state.db = backend.enabled ? { ...res.db, users: (await backend.users.list()).users } : res.db;
       state.source = res.source;
       state.overrides = Object.keys(res.overrides || {});
       state.settings = Store.getSettings();
@@ -419,7 +422,7 @@
 
   // Gộp hoạt động từ submissions + sqlQueries + topicFeedbacks
   function renderActivity(db) {
-    const userById = new Map((db.users || []).map((u) => [u.id, u]));
+    const userById = new Map(((window.DLBackend.enabled ? state.demoUsers : db.users) || []).map((u) => [u.id, u]));
     const exerciseById = new Map((db.exercises || []).map((e) => [e.id, e]));
     const events = [];
 
