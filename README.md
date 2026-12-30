@@ -1,16 +1,13 @@
-# DataLesson
+# CSE122 - BTL22: DataLesson (Nhóm 3NF)
 
-## Cách chạy trên VS Code
-1. Giải nén, chọn File > Open Folder > thư mục `DataLesson`.
-2. Cài tiện ích **Live Server** (VS Code sẽ gợi ý).
-3. Chuột phải `index.html` > **Open with Live Server**.
+DataLesson – Hệ thống hỗ trợ giảng dạy và học tập môn Cơ sở dữ liệu giúp giảng viên xây dựng học liệu trực quan (bài giảng về ER, chuẩn hóa, bộ bài tập SQL) và giúp sinh viên thực hành sinh động: vẽ ER diagram tương tác, viết và chạy thử truy vấn SQL trong SQL Playground trên dữ liệu giả lập, làm bài tập chuẩn hóa các dạng chuẩn. Sản phẩm tập trung phát triển frontend nhiều trang, nhiều vai trò, dữ liệu qua mock API.
 
-## Cấu trúc
-- `index.html`: trang chủ
-- `html/teacher/`: các trang giảng viên
-- `css/`: giao diện
-- `js/teacher/`: xử lý
-- `data/db.json`: dữ liệu mẫu
+## Quản lý tiến độ
 
-Dữ liệu chỉnh sửa được lưu trong localStorage (khóa `dl_teacher_db_v4`).
-Sau khi sửa `db.json`, hãy xóa khóa này trong trình duyệt rồi tải lại trang.
+- Bảng Trello (Observer): https://trello.com/invite/b/6b16e59f848c0346db5f3ddc/ATTI5ff4dd05543ed2619100af46f8525eaa7A593131/cse122-btl22-datalesson
+
+## Thành viên nhóm
+
+- SV1 (Nhóm trưởng): Nguyễn Thị Tâm
+- SV2: Phạm Thị Thu Trang
+- SV3: Lê Thị Huế
