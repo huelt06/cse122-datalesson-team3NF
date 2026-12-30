@@ -18,7 +18,9 @@ function sidebar(){
   const me=db.users.find(u=>u.role=='teacher')||{fullName:'Giảng viên'};
   const n=db.submissions.filter(s=>s.status=='pending').length;
   const page=location.pathname.split('/').pop();
+  const themeToggle=$('#theme-toggle');
   $('header').innerHTML=`<a class="brand" href="TASK-13.html">DataLesson<small>Khu vực giảng viên</small></a><nav aria-label="Giảng viên">${[[13,'Bảng điều khiển'],[10,'Xây schema mẫu'],[11,'Tạo bài tập'],[12,'Chấm bài'],[14,'Phân tích lớp']].map(([i,t])=>`<a href="TASK-${i}.html" ${page.startsWith('TASK-'+i)?'aria-current="page"':''}>${t}${i==12&&n?`<b>${n}</b>`:''}</a>`).join('')}</nav><div class="me">${esc(me.fullName)}<small>${esc(me.email||'')}</small><button id="restore">Khôi phục dữ liệu mẫu</button></div>`;
+  if(themeToggle)$('header').append(themeToggle);
   $('#restore').onclick=()=>{localStorage.removeItem(KEY);location.reload()};
 }
 const when=d=>d?new Date(d).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}):'';
