@@ -442,6 +442,339 @@
 }
 
 /* =========================================================
+   CẤU HÌNH KHÓA HỌC — SV3 / TASK-17
+   ========================================================= */
+
+/* ---------- 13. Tablet ngang & nhỏ (<= 1024px) ---------- */
+@media (max-width: 1024px) {
+  .dataset-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 14. Mobile (<= 768px) ---------- */
+@media (max-width: 768px) {
+  .tab {
+    padding: 9px 10px;
+    font-size: 0.84rem;
+  }
+
+  .courses-table th,
+  .courses-table td {
+    padding: 10px 12px;
+  }
+
+  .chapter-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .chapter-main {
+    flex: 1 1 160px;
+  }
+
+  .chapter-item .row-actions {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 38px;
+    justify-content: flex-start;
+  }
+
+  .setting-row,
+  .lesson-row {
+    align-items: flex-start;
+  }
+
+  .dataset-card .data-table th,
+  .dataset-card .data-table td {
+    padding: 6px 9px;
+  }
+
+  .access-footer {
+    justify-content: stretch;
+  }
+
+  .access-footer .btn {
+    flex: 1 1 auto;
+  }
+
+  #access-dirty {
+    flex-basis: 100%;
+    margin-right: 0;
+    align-self: flex-start;
+  }
+}
+
+/* ---------- 15. Điện thoại hẹp (<= 480px) ---------- */
+@media (max-width: 480px) {
+  .tab {
+    gap: 5px;
+    padding: 8px 9px;
+    font-size: 0.8rem;
+  }
+
+  .tab svg { display: none; }
+
+  .choice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-order {
+    width: 24px;
+    height: 24px;
+    font-size: 0.74rem;
+  }
+
+  .dataset-card .lab-panel-body {
+    padding: 10px 12px 12px;
+  }
+}
+
+/* =========================================================
+   TRANG DÙNG CHUNG — SV3 / TASK-18
+   (Đăng nhập / Đăng ký / Quên mật khẩu · Hồ sơ / Cài đặt / Thông báo · 403 / 404)
+   ========================================================= */
+
+/* ---------- 16. Tablet ngang & nhỏ (<= 1024px) ---------- */
+@media (max-width: 1024px) {
+  /* Khung xác thực: cột giới thiệu thu gọn thành dải tiêu đề phía trên */
+  .auth-shell {
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+  }
+
+  .auth-aside {
+    gap: 10px;
+    padding: 18px 24px 20px;
+  }
+
+  .auth-aside-body {
+    max-width: none;
+    gap: 6px;
+  }
+
+  .auth-eyebrow,
+  .auth-lede,
+  .auth-points,
+  .auth-code,
+  .auth-aside-foot {
+    display: none;
+  }
+
+  .auth-headline {
+    font-size: 1.2rem;
+  }
+
+  .auth-main {
+    align-items: flex-start;
+    padding: 24px 20px 40px;
+  }
+
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-facts {
+    grid-template-columns: repeat(2, minmax(0, 180px));
+    min-width: 0;
+  }
+}
+
+/* ---------- 17. Mobile (<= 768px) ---------- */
+@media (max-width: 768px) {
+  .auth-card {
+    padding: 24px 18px 20px;
+  }
+
+  .auth-title {
+    font-size: 1.3rem;
+  }
+
+  .profile-hero {
+    padding: 16px;
+    gap: 12px 16px;
+  }
+
+  .profile-hero-name {
+    font-size: 1.15rem;
+  }
+
+  .notif-item {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .notif-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .error-card {
+    padding: 28px 20px 22px;
+  }
+
+  .error-title {
+    font-size: 1.25rem;
+  }
+
+  .storage-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .page-actions {
+    width: 100%;
+  }
+
+  .page-actions .form-control {
+    flex: 1 1 170px;
+    min-width: 0;
+  }
+
+  .topbar-title {
+    max-width: 170px;
+  }
+
+  .session-chip {
+    max-width: 190px;
+  }
+}
+
+/* ---------- 18. Điện thoại hẹp (<= 480px) ---------- */
+@media (max-width: 480px) {
+  .auth-aside {
+    padding: 14px 16px 16px;
+  }
+
+  .auth-main {
+    padding: 16px 12px 28px;
+  }
+
+  .auth-card {
+    padding: 20px 15px 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-session-actions .btn,
+  .auth-success-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .profile-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .storage-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .theme-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .notif-toolbar {
+    align-items: stretch;
+  }
+
+  .notif-toolbar .segmented {
+    display: flex;
+  }
+
+  .notif-toolbar .segmented-btn {
+    flex: 1;
+  }
+
+  .notif-toolbar > .btn {
+    width: 100%;
+  }
+
+  .notif-meta {
+    align-items: flex-start;
+  }
+
+  .notif-toggle {
+    margin-left: 0;
+  }
+
+  .error-header {
+    padding: 0 16px;
+  }
+
+  .error-main {
+    padding: 24px 12px;
+  }
+
+  .error-card {
+    padding: 24px 14px 20px;
+  }
+
+  .error-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .error-actions .btn {
+    width: 100%;
+  }
+}
+
+/* ---------- 19. Tinh chỉnh lớp giao diện sống động (mục E của shared.css) ---------- */
+
+@media (max-width: 1024px) {
+  /* Hình mờ lớn và chip nổi chỉ dành cho màn hình rộng */
+  .page-header-art { display: none; }
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
+
+  .profile-hero {
+    padding: 78px 16px 16px;
+  }
+
+  .profile-hero::before,
+  .profile-hero::after { height: 62px; }
+
+  .profile-hero .avatar--lg {
+    width: 74px;
+    height: 74px;
+    font-size: 1.4rem;
+  }
+
+  .notif-icon { border-radius: 10px; }
+
+  .error-card { border-radius: 20px; }
+}
+
+@media (max-width: 480px) {
+  .page-header { padding: 18px 14px; }
+
+  .profile-hero { padding: 70px 14px 16px; }
+
+  .profile-hero::before,
+  .profile-hero::after { height: 56px; }
+
+  .storage-stat { padding: 10px 12px; }
+
+  .setting-row { gap: 10px; }
+
+  .setting-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .error-card { border-radius: 18px; }
+
+  .error-hint { padding: 12px; }
+}
+
+/* =========================================================
    LỚP GIAO DIỆN SỐNG ĐỘNG KHỐI QUẢN TRỊ — SV3 (TASK-15 → TASK-17)
    Tinh chỉnh theo màn hình cho mục 21 của css/admin.css.
    ========================================================= */
@@ -496,4 +829,20 @@
     height: 26px;
     border-radius: 8px;
   }
+}
+
+/* ---------- 20.3 Cấu hình khóa học (TASK-17) ---------- */
+
+@media (max-width: 768px) {
+  .tabs { gap: 4px; }
+
+  .dataset-bar { padding: 8px 10px; }
+}
+
+@media (max-width: 480px) {
+  .tabs { gap: 3px; }
+
+  .choice-card { border-radius: 11px; }
+
+  .chapter-order { border-radius: 7px; }
 }

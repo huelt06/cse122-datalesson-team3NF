@@ -340,6 +340,21 @@
     clone
   };
 
-  // Áp dụng giao diện đã lưu ngay khi trang vừa tải
-  applyTheme();
+  const themeToggle = document.querySelector("[data-theme-toggle]");
+  let currentTheme = applyTheme();
+
+  if (themeToggle) {
+    const updateLabel = () => {
+      const label = currentTheme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối";
+      themeToggle.setAttribute("aria-label", label);
+      themeToggle.title = label;
+    };
+
+    updateLabel();
+    themeToggle.addEventListener("click", () => {
+      const { theme } = saveSettings({ theme: currentTheme === "dark" ? "light" : "dark" });
+      currentTheme = applyTheme(theme);
+      updateLabel();
+    });
+  }
 })();
