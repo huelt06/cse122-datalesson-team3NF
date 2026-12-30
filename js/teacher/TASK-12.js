@@ -30,4 +30,4 @@ function autoGrade(){
   const left=db.submissions.filter(s=>s.status=='pending').length;
   if(n){tab='';save(`Đã tự động chấm ${n} bài, còn ${left} bài cần xem tay.`)}
 }
-start(()=>{autoGrade();render()});
+start(render);
