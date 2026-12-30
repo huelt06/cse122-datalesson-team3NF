@@ -69,8 +69,8 @@
       }
       if (switchBtn) {
         switchBtn.hidden = false;
-        switchBtn.addEventListener("click", () => {
-          S.logout();
+        switchBtn.addEventListener("click", async () => {
+          if (!(await S.logout())) return;
           window.location.href = "login.html";
         });
       }
@@ -121,6 +121,8 @@
     }
   }
 
-  if (page === "403") init403();
-  else if (page === "404") init404();
+  S.prepare().then(() => {
+    if (page === "403") init403();
+    else if (page === "404") init404();
+  });
 })();

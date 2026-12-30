@@ -16,6 +16,7 @@
   const D = window.DataLesson;
   const S = window.DLSession;
   const Store = window.DLStore;
+  const B = window.DLBackend;
   const UI = window.DLUI;
   if (!D || !S || !Store) return;
 
@@ -89,12 +90,17 @@
   }
 
   function sessionKindText() {
+    if (B.enabled) return "Phiên máy chủ";
     if (!state.session) return "Chưa đăng nhập — hồ sơ mẫu";
     return isSessionStorageSession() ? "SessionStorage (phiên tạm thời)" : "LocalStorage (ghi nhớ trên thiết bị)";
   }
 
   // ---------- 2. Khung chung của 3 trang tài khoản ----------
   function resolveUser() {
+    if (B.enabled) {
+      state.user = { ...state.session, id: state.session.userId };
+      return;
+    }
     if (state.session) {
       const record = state.users.find((u) => Number(u.id) === Number(state.session.userId));
       if (record) {
@@ -171,12 +177,12 @@
     ["btn-logout", "settings-logout"].forEach((id) => {
       const btn = $(id);
       if (!btn) return;
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", async () => {
         if (!S.get()) {
           D.showToast("Bạn chưa đăng nhập.", "info");
           return;
         }
-        S.logout();
+        if (!(await S.logout())) return;
         D.showToast("Đã đăng xuất. Đang chuyển đến trang đăng nhập…", "success", 2500);
         window.setTimeout(() => {
           window.location.href = "login.html";
@@ -289,6 +295,7 @@
 
     async function onSave(e) {
       e.preventDefault();
+      if (saving) return;
       hideBanner(banner);
 
       const fullName = fullNameInput.value.trim().replace(/\s+/g, " ");
@@ -327,21 +334,27 @@
 
       saving = true;
       setBusy(saveBtn, true, "Đang lưu…");
-      await Store.delay(450);
-
-      const nextClass = isStudent() ? className || null : state.user.className ?? null;
-      const record = state.users.find((u) => Number(u.id) === Number(state.user.id));
-      if (record) {
-        record.fullName = fullName;
-        record.email = email;
-        record.className = nextClass;
-        Store.saveCollection("users", state.users);
+      let patch = { fullName, email, className: isStudent() ? className || null : state.user.className ?? null };
+      try {
+        if (B.enabled) {
+          const { user } = await B.profile.update(isStudent() ? patch : { fullName, email });
+          patch = { fullName: user.fullName, email: user.email, className: user.className ?? null };
+        } else {
+          await Store.delay(450);
+          const record = state.users.find((u) => Number(u.id) === Number(state.user.id));
+          if (record) {
+            Object.assign(record, patch);
+            Store.saveCollection("users", state.users);
+          }
+        }
+      } catch (error) {
+        saving = false;
+        setBusy(saveBtn, false);
+        setBanner(banner, "error", D.escapeHtml(error.message));
+        return;
       }
-      if (state.session) {
-        S.update({ fullName, email, className: nextClass });
-        state.session = S.get();
-      }
-      state.user = { ...state.user, fullName, email, className: nextClass };
+      if (state.session) state.session = S.update(patch);
+      state.user = { ...state.user, ...patch };
 
       saving = false;
       setBusy(saveBtn, false);
@@ -385,6 +398,7 @@
 
     async function onPasswordSubmit(e) {
       e.preventDefault();
+      if (pwSave.disabled) return;
       hideBanner(pwBanner);
 
       const record = state.users.find((u) => Number(u.id) === Number(state.user.id));
@@ -414,15 +428,24 @@
         return;
       }
 
-      if (!record) {
+      if (!B.enabled && !record) {
         setBanner(pwBanner, "error", "Không tìm thấy tài khoản của bạn trong dữ liệu. Hãy đăng xuất và đăng nhập lại.");
         return;
       }
 
       setBusy(pwSave, true, "Đang cập nhật…");
-      await Store.delay(450);
-      record.passwordHash = S.hashPassword(next);
-      Store.saveCollection("users", state.users);
+      try {
+        if (B.enabled) await B.auth.changePassword({ currentPassword: current, newPassword: next });
+        else {
+          await Store.delay(450);
+          record.passwordHash = S.hashPassword(next);
+          Store.saveCollection("users", state.users);
+        }
+      } catch (error) {
+        setBusy(pwSave, false);
+        setBanner(pwBanner, "error", D.escapeHtml(error.message));
+        return;
+      }
       setBusy(pwSave, false);
 
       resetPasswordSection();
@@ -579,7 +602,7 @@
       Store.resetData();
       const loaded = await Store.load({ force: true });
       state.db = loaded;
-      state.users = loaded.db.users || [];
+      state.users = B.enabled ? [] : loaded.db.users || [];
       resolveUser();
       renderIdentity();
       renderDemoBanner();
@@ -1038,9 +1061,14 @@
 
   // ---------- 6. Khởi động ----------
   async function boot() {
+    if (!(await S.prepare())) return;
+    if (B.enabled && !S.get()) {
+      window.location.replace(`login.html?next=${encodeURIComponent(`../shared/${page}.html`)}`);
+      return;
+    }
     const loaded = await Store.load();
     state.db = loaded;
-    state.users = loaded.db.users || [];
+    state.users = B.enabled ? [] : loaded.db.users || [];
     state.session = S.get();
     state.demo = !state.session;
 

@@ -93,7 +93,8 @@
   let els = {};
 
   // ---------- 1. Khởi tạo ----------
-  function init() {
+  async function init() {
+    if (!(await S.prepare())) return;
     const guard = S.guardRole("admin");
     if (!guard) return;
 
@@ -183,8 +184,8 @@
   }
 
   function bindEvents() {
-    els["btn-logout"].addEventListener("click", () => {
-      S.logout();
+    els["btn-logout"].addEventListener("click", async () => {
+      if (!(await S.logout())) return;
       D.showToast("Đã đăng xuất khỏi phiên quản trị.", "info", 1800);
       window.setTimeout(() => {
         window.location.href = "../shared/login.html";

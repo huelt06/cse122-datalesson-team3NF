@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="../../css/shared.css">
   <link rel="stylesheet" href="../../css/responsive.css">
   <script src="../../js/main.js" defer></script>
+  <script src="../../js/backend-config.js" defer></script>
+  <script src="../../js/modules/dl-backend.js" defer></script>
   <script src="../../js/modules/dl-store.js" defer></script>
   <script src="../../js/modules/dl-session.js" defer></script>
   <script src="../../js/modules/dl-ui.js" defer></script>
@@ -91,7 +93,7 @@
         <!-- Thẻ phiên đang đăng nhập (JS dựng khi đã có phiên) -->
         <div id="login-session" class="auth-session" hidden></div>
 
-        <form id="login-form" novalidate>
+        <form method="post" id="login-form" novalidate>
           <div class="form-group">
             <label class="form-label" for="login-email">Email</label>
             <input

@@ -15,6 +15,7 @@
   const D = window.DataLesson;
   const S = window.DLSession;
   const Store = window.DLStore;
+  const B = window.DLBackend;
   if (!D || !S || !Store) return;
 
   const page = document.body.dataset.page;
@@ -112,7 +113,7 @@
 
     const params = new URLSearchParams(window.location.search);
     const settings = Store.getSettings();
-    const inMaintenance = settings.access.mode === "maintenance";
+    const inMaintenance = !B.enabled && settings.access.mode === "maintenance";
     const maintenanceHtml =
       "Hệ thống đang ở <strong>chế độ bảo trì</strong>. Chỉ tài khoản <strong>Quản trị viên</strong> có thể đăng nhập trong thời gian này.";
 
@@ -154,10 +155,10 @@
       sessionBox.hidden = false;
     }
 
-    sessionBox.addEventListener("click", (e) => {
+    sessionBox.addEventListener("click", async (e) => {
       const btn = e.target.closest("[data-switch-account]");
       if (!btn) return;
-      S.logout();
+      if (!(await S.logout())) return;
       passwordInput.value = "";
       if (!inMaintenance) setBanner(banner, "info", "Đã đăng xuất phiên hiện tại. Hãy đăng nhập bằng tài khoản khác nếu muốn.");
       renderExistingSession();
@@ -227,6 +228,7 @@
 
     // Bấm thẻ tài khoản demo -> điền nhanh email + mật khẩu chung
     document.querySelectorAll("[data-demo-email]").forEach((btn) => {
+      if (B.enabled) { btn.hidden = true; return; }
       btn.addEventListener("click", () => {
         const email = btn.dataset.demoEmail;
         if (!email) return;
@@ -245,9 +247,9 @@
 
     async function onSubmit(e) {
       e.preventDefault();
-      if (lockTimer) return;
+      if (submitBtn.disabled || lockTimer) return;
 
-      const lock = readLock();
+      const lock = B.enabled ? {} : readLock();
       if (lock.lockUntil > Date.now()) {
         startLockCountdown(lock.lockUntil);
         return;
@@ -273,9 +275,22 @@
       }
 
       setBusy(submitBtn, true, "Đang đăng nhập…");
-      await Store.delay(450);
-      const loaded = await Store.load();
-      const result = S.authenticate(loaded.db, email, password);
+      let result;
+      try {
+        if (B.enabled) {
+          await B.auth.login({ email, password, remember: rememberInput.checked });
+          const user = await S.refresh();
+          if (!user) throw new Error("Máy chủ không thiết lập được phiên đăng nhập.");
+          result = { ok: true, user };
+        } else {
+          await Store.delay(450);
+          result = S.authenticate((await Store.load()).db, email, password);
+        }
+      } catch (error) {
+        setBusy(submitBtn, false);
+        setBanner(banner, "error", D.escapeHtml(error.message));
+        return;
+      }
 
       if (!result.ok) {
         setBusy(submitBtn, false);
@@ -314,7 +329,7 @@
         return;
       }
 
-      S.set(result.user, { remember: !!rememberInput.checked });
+      if (!B.enabled) S.set(result.user, { remember: !!rememberInput.checked });
 
       // Điều hướng: ưu tiên ?next= hợp lệ; nếu không có thì về trang đích theo vai trò
       const next = (params.get("next") || "").trim();
@@ -364,10 +379,12 @@
     D.bindAutoClearValidation(form);
     form.addEventListener("submit", onSubmit);
 
-    const initialLock = readLock();
+    const initialLock = B.enabled ? {} : readLock();
     if (initialLock.lockUntil > Date.now()) startLockCountdown(initialLock.lockUntil);
 
-    renderExistingSession();
+    if (B.enabled) {
+      S.prepare().then((ok) => { if (ok) renderExistingSession(); });
+    } else renderExistingSession();
   }
 
   // ---------- 3. Trang Đăng ký ----------
@@ -391,7 +408,7 @@
             }
           : null;
 
-    if (blocked) {
+    if (!B.enabled && blocked) {
       D.renderStateBox(gate, {
         type: "empty",
         title: blocked.title,
@@ -438,6 +455,7 @@
 
     async function onSubmit(e) {
       e.preventDefault();
+      if (submitBtn.disabled) return;
       hideBanner(banner);
 
       const fullName = fullNameInput.value.trim().replace(/\s+/g, " ");
@@ -476,30 +494,41 @@
       }
 
       setBusy(submitBtn, true, "Đang tạo tài khoản…");
-      await Store.delay(500);
+      let newUser = { fullName, email };
+      if (B.enabled) {
+        try {
+          await B.auth.register({ fullName, email, className: className || null, password });
+        } catch (error) {
+          setBusy(submitBtn, false);
+          setBanner(banner, "error", D.escapeHtml(error.message));
+          return;
+        }
+      } else {
+        await Store.delay(500);
 
-      const loaded = await Store.load();
-      const users = loaded.db.users || [];
+        const loaded = await Store.load();
+        const users = loaded.db.users || [];
 
-      if (users.some((u) => String(u.email || "").toLowerCase() === email)) {
-        setBusy(submitBtn, false);
-        D.setFieldError(emailInput, "Email này đã được dùng cho một tài khoản khác.");
-        emailInput.focus();
-        return;
+        if (users.some((u) => String(u.email || "").toLowerCase() === email)) {
+          setBusy(submitBtn, false);
+          D.setFieldError(emailInput, "Email này đã được dùng cho một tài khoản khác.");
+          emailInput.focus();
+          return;
+        }
+
+        newUser = {
+          id: Store.nextId(users),
+          fullName,
+          email,
+          role: "student",
+          className: className || null,
+          status: "active",
+          createdAt: new Date().toISOString(),
+          passwordHash: S.hashPassword(password)
+        };
+        users.push(newUser);
+        Store.saveCollection("users", users);
       }
-
-      const newUser = {
-        id: Store.nextId(users),
-        fullName,
-        email,
-        role: "student",
-        className: className || null,
-        status: "active",
-        createdAt: new Date().toISOString(),
-        passwordHash: S.hashPassword(password)
-      };
-      users.push(newUser);
-      Store.saveCollection("users", users);
 
       const safeEmail = D.escapeHtml(newUser.email);
       body.hidden = true;
@@ -512,7 +541,7 @@
           </span>
           <strong>Đăng ký thành công!</strong>
           <span>Tài khoản <strong>${D.escapeHtml(newUser.fullName)}</strong> (${safeEmail}) đã được tạo với vai trò <strong>Sinh viên</strong> và trạng thái <strong>Đang hoạt động</strong>.</span>
-          <span>Tài khoản được lưu trên trình duyệt này. Hãy đăng nhập bằng email vừa tạo và mật khẩu bạn vừa chọn.</span>
+          <span>${B.enabled ? "" : "Tài khoản được lưu trên trình duyệt này. "}Hãy đăng nhập bằng email vừa tạo và mật khẩu bạn vừa chọn.</span>
           <div class="auth-success-actions">
             <a class="btn btn-primary" href="login.html?email=${encodeURIComponent(newUser.email)}">Đăng nhập ngay</a>
             <a class="btn btn-ghost" href="../../index.html">Về trang chủ</a>
@@ -625,6 +654,7 @@
 
     async function onSubmit(e) {
       e.preventDefault();
+      if (submitBtn.disabled) return;
       hideBanner(banner);
 
       const email = emailInput.value.trim();
@@ -636,6 +666,21 @@
       }
 
       setBusy(submitBtn, true, "Đang gửi yêu cầu…");
+      if (B.enabled) {
+        try {
+          await B.auth.requestPasswordReset(email);
+          const reset = $("reset-confirm-form");
+          reset.elements.namedItem("email").value = email;
+          reset.hidden = false;
+          setBanner(banner, "info", "Nếu email thuộc một tài khoản, bạn sẽ nhận được mã đặt lại mật khẩu.");
+          reset.elements.namedItem("code").focus();
+        } catch (error) {
+          setBanner(banner, "error", D.escapeHtml(error.message));
+        } finally {
+          setBusy(submitBtn, false);
+        }
+        return;
+      }
       formWrap.hidden = true;
       result.hidden = false;
       D.renderStateBox(result, {
@@ -663,5 +708,33 @@
 
   if (page === "login") initLogin();
   else if (page === "register") initRegister();
-  else if (page === "forgot-password") initForgot();
+  else if (page === "forgot-password") {
+    initForgot();
+    if (B.enabled) {
+      const form = $("reset-confirm-form");
+      const button = $("reset-confirm-submit");
+      const banner = $("forgot-banner");
+      document.querySelector(".auth-subtitle").textContent = "Nhập email để nhận mã và đặt lại mật khẩu.";
+      $("forgot-email-hint").textContent = "Nhập địa chỉ email tài khoản để nhận mã.";
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (button.disabled) return;
+        const { email, code, password, confirm } = Object.fromEntries(new FormData(form));
+        const problem = !code.trim() ? "Vui lòng nhập mã." : checkPassword(password) ||
+          (password !== confirm ? "Mật khẩu nhập lại không khớp." : "");
+        if (problem) return setBanner(banner, "error", D.escapeHtml(problem));
+        setBusy(button, true, "Đang đặt lại…");
+        try {
+          await B.auth.confirmPasswordReset({ email, code: code.trim(), password });
+          form.reset();
+          form.hidden = true;
+          setBanner(banner, "success", "Đã đặt lại mật khẩu. Hãy quay về trang đăng nhập.");
+        } catch (error) {
+          setBanner(banner, "error", D.escapeHtml(error.message));
+        } finally {
+          setBusy(button, false);
+        }
+      });
+    }
+  }
 })();

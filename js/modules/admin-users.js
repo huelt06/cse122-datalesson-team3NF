@@ -12,6 +12,7 @@
 
   const D = window.DataLesson;
   const S = window.DLSession;
+  const B = window.DLBackend;
   const Store = window.DLStore;
   const UI = window.DLUI;
 
@@ -31,7 +32,8 @@
   let els = {};
 
   // ---------- 1. Khởi tạo ----------
-  function init() {
+  async function init() {
+    if (!(await S.prepare())) return;
     const guard = S.guardRole("admin");
     if (!guard) return;
 
@@ -97,8 +99,8 @@
   }
 
   function bindEvents() {
-    els["btn-logout"].addEventListener("click", () => {
-      S.logout();
+    els["btn-logout"].addEventListener("click", async () => {
+      if (!(await S.logout())) return;
       D.showToast("Đã đăng xuất khỏi phiên quản trị.", "info", 1800);
       window.setTimeout(() => {
         window.location.href = "../shared/login.html";
@@ -178,14 +180,14 @@
     showState("loading");
 
     try {
-      const res = await Store.load({ force });
-      state.users = Store.clone(res.db.users || []);
+      const res = B.enabled ? await B.users.list() : await Store.load({ force });
+      state.users = B.enabled ? res.users : Store.clone(res.db.users || []);
       showContent();
       renderAll();
 
       if (announce) {
         D.showToast(
-          res.source === "api"
+          B.enabled ? "Đã làm mới danh sách tài khoản." : res.source === "api"
             ? "Đã làm mới danh sách từ db.json."
             : "Đã làm mới từ bản dự phòng (không gọi được db.json).",
           "success"
@@ -502,7 +504,7 @@
     return { values, errors, formError };
   }
 
-  function saveUser(event) {
+  async function saveUser(event) {
     event.preventDefault();
     D.clearFormErrors(els["user-form"]);
     hideFormError();
@@ -521,15 +523,31 @@
     }
 
     let saved;
-    let wasEdit = false;
+    const editingId = state.editingId;
+    const wasEdit = editingId !== null;
 
-    if (state.editingId) {
+    if (B.enabled) {
+      const button = els["user-form"].querySelector("[type=submit]");
+      if (button.disabled) return;
+      button.disabled = true;
+      try {
+        const result = wasEdit ? await B.users.update(editingId, values) : await B.users.create(values);
+        saved = result.user;
+      } catch (error) {
+        showFormError(error.message);
+        return;
+      } finally {
+        button.disabled = false;
+      }
+      const index = state.users.findIndex((user) => user.id === saved.id);
+      if (index < 0) state.users.push(saved);
+      else state.users.splice(index, 1, saved);
+    } else if (wasEdit) {
       const idx = state.users.findIndex((u) => u.id === state.editingId);
       if (idx < 0) {
         showFormError("Tài khoản không còn tồn tại trong danh sách.");
         return;
       }
-      wasEdit = true;
       saved = { ...state.users[idx], ...values };
       state.users.splice(idx, 1, saved);
     } else {
@@ -543,7 +561,7 @@
       state.users.push(saved);
     }
 
-    Store.saveCollection("users", state.users);
+    if (!B.enabled) Store.saveCollection("users", state.users);
     UI.close(els["user-modal"]);
 
     // Nếu bộ lọc hiện tại che mất bản ghi vừa lưu thì xóa lọc để người dùng thấy ngay
@@ -557,7 +575,8 @@
     D.showToast(
       wasEdit
         ? `Đã cập nhật tài khoản ${saved.fullName}.`
-        : `Đã thêm tài khoản ${saved.fullName}. Mật khẩu demo để đăng nhập: 123456.`,
+        : B.enabled ? `Đã thêm tài khoản ${saved.fullName}.`
+          : `Đã thêm tài khoản ${saved.fullName}. Mật khẩu demo để đăng nhập: 123456.`,
       "success"
     );
     focusRowAction(saved.id, "edit") || els["btn-add-user"].focus();
@@ -595,16 +614,26 @@
       return;
     }
 
-    user.status = "disabled";
-    Store.saveCollection("users", state.users);
+    if (!(await saveStatus(user, "disabled"))) return;
     renderAll();
     D.showToast(`Đã vô hiệu hóa tài khoản ${user.fullName}.`, "success");
     focusRowAction(user.id, "enable");
   }
 
-  function enableUser(user) {
-    user.status = "active";
-    Store.saveCollection("users", state.users);
+  async function saveStatus(user, status) {
+    try {
+      if (B.enabled) await B.users.setStatus(user.id, status);
+      user.status = status;
+      if (!B.enabled) Store.saveCollection("users", state.users);
+      return true;
+    } catch (error) {
+      D.showToast(error.message, "error");
+      return false;
+    }
+  }
+
+  async function enableUser(user) {
+    if (!(await saveStatus(user, "active"))) return;
     renderAll();
     D.showToast(`Đã kích hoạt lại tài khoản ${user.fullName}.`, "success");
     focusRowAction(user.id, "disable");
