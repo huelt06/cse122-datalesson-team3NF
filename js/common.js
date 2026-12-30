@@ -109,6 +109,13 @@
     ["teacher-exercise-build", "Tạo bài tập", "exercise"], ["teacher-grading", "Chấm bài", "grading"],
     ["teacher-class-analysis", "Phân tích lớp", "analysis"]
   ];
+  DL.refreshPendingBadge = function () {
+    var badge = document.getElementById("pending-grading-count");
+    if (!badge) return;
+    var pending = db.submissions.filter(function (s) { return s.status === "pending"; }).length;
+    badge.textContent = pending;
+    badge.classList.toggle("hidden", !pending);
+  };
   DL.mountShell = function (current) {
     var pending = db.submissions.filter(function (s) { return s.status === "pending"; }).length;
     var curNav = NAV.filter(function (n) { return n[0] === current; })[0];
@@ -116,7 +123,7 @@
       var active = n[0] === current;
       return '<a href="' + n[0] + '.html"' + (active ? ' aria-current="page"' : "") + ' class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ' +
         (active ? "bg-blue-600 text-white shadow-lg shadow-blue-900/40" : "hover:bg-white/5 hover:text-white") + '">' + svg(icons[n[2]]) + '<span class="flex-1">' + n[1] + "</span>" +
-        (n[0] === "teacher-grading" && pending ? '<span class="text-[11px] font-bold bg-amber-400 text-slate-900 rounded-full px-1.5">' + pending + "</span>" : "") + "</a>";
+        (n[0] === "teacher-grading" ? '<span id="pending-grading-count" class="text-[11px] font-bold bg-amber-400 text-slate-900 rounded-full px-1.5' + (pending ? '' : ' hidden') + '">' + pending + "</span>" : "") + "</a>";
     }).join("");
     var shell = document.createElement("div");
     shell.innerHTML =
