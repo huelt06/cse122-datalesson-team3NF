@@ -1651,6 +1651,219 @@ body {
 
 [data-theme="dark"] .topbar { background-color: rgba(17, 26, 46, 0.86); }
 
+#admin-sidebar .admin-brand-text {
+  display: grid;
+  gap: 3px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+#admin-sidebar .admin-brand-text small {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+#admin-sidebar .admin-menu {
+  position: relative;
+}
+
+#admin-sidebar .admin-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+#admin-sidebar .admin-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+#admin-sidebar .admin-menu > summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-inline-start: 4px;
+  flex: none;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+#admin-sidebar .admin-menu[open] > summary {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+#admin-sidebar .admin-menu-panel {
+  display: grid;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-md);
+}
+
+#admin-sidebar .admin-menu-panel .sidebar-link:hover {
+  transform: none;
+}
+
+#admin-sidebar .admin-menu-panel #session-area:has(.session-chip) {
+  display: none;
+}
+
+#admin-sidebar .admin-menu-panel #session-area a {
+  margin: 4px;
+}
+
+#admin-sidebar .admin-menu-panel #btn-logout {
+  width: 100%;
+  margin-top: 4px;
+}
+
+@media (width > 768px) {
+  .app-shell:has(> #admin-sidebar) {
+    flex-direction: column;
+  }
+
+  .app-shell:has(> #admin-sidebar) > .app-main > .topbar {
+    display: none;
+  }
+
+  #admin-sidebar {
+    position: static;
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(8px, 1.2vw, 18px);
+    min-height: 72px;
+    padding: 10px clamp(16px, 2.4vw, 36px);
+    border-right: 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  #admin-sidebar .sidebar-header {
+    height: auto;
+    border: 0;
+    padding: 0;
+  }
+
+  #admin-sidebar .sidebar-header .brand {
+    gap: 10px;
+    font-size: 1.0625rem;
+  }
+
+  #admin-sidebar .sidebar-header .brand-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+
+  #admin-sidebar .sidebar-nav {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 3px;
+    overflow: visible;
+  }
+
+  #admin-sidebar .sidebar-section-label {
+    display: none;
+  }
+
+  #admin-sidebar .sidebar-link {
+    flex: none;
+    gap: 6px;
+    min-height: 40px;
+    padding: 7px 9px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  #admin-sidebar .sidebar-link:hover {
+    transform: none;
+  }
+
+  #admin-sidebar .sidebar-link svg {
+    width: 17px;
+    height: 17px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+  }
+
+  #admin-sidebar .sidebar-footer {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    gap: 8px;
+  }
+
+  #admin-sidebar .admin-menu-panel {
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    padding-top: 6px;
+    min-width: 200px;
+  }
+
+  #admin-sidebar .admin-menu--more .admin-menu-panel {
+    inset-inline-start: 0;
+  }
+
+  #admin-sidebar .admin-menu--account .admin-menu-panel {
+    inset-inline-end: 0;
+  }
+
+  #admin-sidebar .sidebar-footer .theme-toggle {
+    width: 34px;
+    height: 34px;
+  }
+
+  #admin-sidebar .sidebar-user {
+    max-width: 210px;
+    padding: 4px 8px;
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  #admin-sidebar .sidebar-user-role {
+    display: none;
+  }
+
+  #admin-sidebar .sidebar-user .avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 0.72rem;
+  }
+
+  #admin-sidebar ~ .app-main {
+    margin-left: 0;
+  }
+}
+
+@media (768px < width < 1100px) {
+  #admin-sidebar .sidebar-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  #admin-sidebar .sidebar-footer {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  #admin-sidebar:not(.is-open) {
+    visibility: hidden;
+  }
+}
+
 [data-theme="dark"] .page-header {
   border-color: #26365a;
   background-color: var(--bg-surface);
