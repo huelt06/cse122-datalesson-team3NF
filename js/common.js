@@ -119,6 +119,9 @@
   DL.mountShell = function (current) {
     var pending = db.submissions.filter(function (s) { return s.status === "pending"; }).length;
     var curNav = NAV.filter(function (n) { return n[0] === current; })[0];
+    var loginUrl = "../shared/login.html";
+    var homeIcon = svg('<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3Z"/>');
+    var bellIcon = svg('<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>');
     var links = NAV.map(function (n) {
       var active = n[0] === current;
       return '<a href="' + n[0] + '.html"' + (active ? ' aria-current="page"' : "") + ' class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ' +
@@ -126,13 +129,13 @@
         (n[0] === "teacher-grading" ? '<span id="pending-grading-count" class="text-[11px] font-bold bg-amber-400 text-slate-900 rounded-full px-1.5' + (pending ? '' : ' hidden') + '">' + pending + "</span>" : "") + "</a>";
     }).join("");
     var shell = document.createElement("div");
+    shell.className = "teacher-shell";
     shell.innerHTML =
       '<aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-slate-300 flex flex-col transition-transform -translate-x-full lg:translate-x-0">' +
       '<div class="flex items-center gap-2.5 px-5 h-16 border-b border-white/10"><span class="grid place-items-center size-9 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 text-white">' + svg(icons.schema) + "</span>" +
       '<div class="leading-tight"><div class="font-extrabold text-white">DataLesson</div><div class="text-[11px] text-slate-400">Khu vực giảng viên</div></div></div>' +
-      '<nav class="flex-1 p-3 space-y-1" aria-label="Điều hướng giảng viên">' + links + "</nav>" +
-      '<div class="p-4 border-t border-white/10 text-sm"><div class="font-semibold text-white truncate">' + DL.esc(DL.teacher.fullName) + '</div><div class="text-xs text-slate-400 truncate">' + DL.esc(DL.teacher.email) + "</div>" +
-      '<button id="reset-data" class="mt-3 text-xs text-slate-400 hover:text-white underline cursor-pointer">Khôi phục dữ liệu mẫu</button></div></aside>' +
+      '<nav class="flex-1 p-3 space-y-1" aria-label="Điều hướng giảng viên"><a class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium" href="../../index.html">' + homeIcon + 'Trang chủ</a>' + links + '<a class="teacher-notifications flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium" href="../shared/notifications.html">' + bellIcon + 'Thông báo</a></nav>' +
+      '<div id="teacher-account" class="teacher-account p-4 text-sm"><a class="teacher-login" href="' + loginUrl + '">Đăng nhập</a><button type="button" id="reset-data" class="teacher-reset">Khôi phục dữ liệu mẫu</button></div></aside>' +
       '<div id="overlay" class="hidden fixed inset-0 z-30 bg-slate-900/50 lg:hidden"></div>' +
       '<header class="lg:hidden sticky top-0 z-20 flex items-center gap-3 h-14 px-4 bg-white/90 backdrop-blur border-b border-slate-200">' +
       '<button id="menu-open" aria-label="Mở menu" class="p-2 -ml-2 rounded-lg hover:bg-slate-100 cursor-pointer">' + svg('<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>') + "</button>" +
@@ -144,6 +147,47 @@
     document.getElementById("menu-open").onclick = function () { toggle(true); };
     ov.onclick = function () { toggle(false); };
     document.getElementById("reset-data").onclick = function () { if (confirm("Khôi phục toàn bộ dữ liệu mẫu ban đầu?")) DL.reset(); };
+    var account = document.getElementById("teacher-account");
+    var login = account.querySelector(".teacher-login");
+    var notifications = sb.querySelector(".teacher-notifications");
+    function renderAccount() {
+      var session = window.DLSession?.get();
+      var teacher = session?.role === "teacher" ? session : null;
+      account.querySelector("details")?.remove();
+      login.hidden = Boolean(teacher);
+      notifications.hidden = !teacher;
+      if (!teacher) return;
+
+      var name = teacher.fullName?.trim() || "Giảng viên";
+      var words = name.split(/\s+/);
+      var initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : "")).toUpperCase();
+      var menu = document.createElement("details");
+      menu.innerHTML = '<summary><span class="teacher-avatar" aria-hidden="true">' + DL.esc(initials) + '</span><span class="teacher-account-name">' + DL.esc(name) + '</span>' + svg('<path d="m7 10 5 5 5-5"/>') + '</summary>' +
+        '<div class="teacher-account-panel"><a href="../shared/profile.html">' + svg('<circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>') + 'Hồ sơ cá nhân</a>' +
+        '<a href="../shared/settings.html">' + svg('<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/>') + 'Cài đặt</a>' +
+        '<button type="button">Đăng xuất</button></div>';
+      menu.querySelector("button").onclick = function () {
+        window.DLSession.logout();
+        location.assign(loginUrl);
+      };
+      account.prepend(menu);
+    }
+    renderAccount();
+    if (!window.DLSession) {
+      import("./modules/dl-session.js").then(renderAccount, function () {});
+    }
+    window.addEventListener("pageshow", renderAccount);
+    window.addEventListener("storage", renderAccount);
+    document.addEventListener("click", function (event) {
+      if (!account.contains(event.target)) account.querySelector("details[open]")?.removeAttribute("open");
+    });
+    account.addEventListener("keydown", function (event) {
+      var menu = account.querySelector("details[open]");
+      if (event.key === "Escape" && menu) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
   };
 
 
