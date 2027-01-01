@@ -290,3 +290,60 @@ header > #theme-toggle { margin-inline-start: auto; }
 :root.dark :is(#app, main:has(> .hero)) :is(.tag, .entity, .code, .hero > span) { color: #8ebaff; background: #213958; }
 :root.dark :is(#app, main:has(> .hero)) :is(.big) { color: #edf4ff; }
 :root.dark #app .sub:hover { border-color: #8ebaff; }
+
+.teacher-shell {
+  --account-surface: #fff;
+  --account-hover: #ebf1ff;
+  --account-gradient: linear-gradient(130deg, #235cdc, #7133df);
+}
+
+:root.dark .teacher-shell {
+  --account-surface: #142239;
+  --account-hover: #21395f;
+}
+
+.teacher-shell #sidebar { overflow-y: auto; }
+.teacher-shell #sidebar a[aria-current="page"], .teacher-avatar {
+  background: var(--account-gradient);
+  color: white;
+}
+
+.teacher-shell #sidebar a[aria-current="page"] svg { color: inherit; }
+.teacher-shell .teacher-account { color: var(--lesson-ink); }
+.teacher-account details { position: relative; }
+.teacher-account summary, .teacher-login, .teacher-account-panel :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .55rem .7rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.teacher-account summary::-webkit-details-marker { display: none; }
+.teacher-account-name { overflow-wrap: anywhere; }
+.teacher-avatar { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; font-size: .75rem; }
+.teacher-account summary > svg, .teacher-account-panel svg { flex: none; }
+.teacher-account summary:hover, .teacher-login:hover, .teacher-account-panel :is(a, button):hover { background: var(--account-hover); }
+.teacher-login { color: var(--lesson-blue); }
+.teacher-account-panel {
+  min-width: 12rem;
+  padding: .35rem;
+  border: 1px solid var(--lesson-line);
+  border-radius: 14px;
+  background: var(--account-surface);
+  box-shadow: var(--lesson-shadow);
+}
+.teacher-account-panel button { width: 100%; justify-content: center; border: 1px solid var(--lesson-line); margin-top: .25rem; }
+.teacher-reset { display: block; margin: .25rem .7rem 0; color: var(--lesson-muted); font-size: .6875rem; text-decoration: underline; cursor: pointer; }
+
+@media (min-width: 64rem) {
+  .teacher-shell #sidebar { overflow: visible; }
+  .teacher-shell #sidebar nav a > svg { display: block; flex: none; }
+  .teacher-shell .teacher-account { flex: 0 0 auto; max-width: 15rem; }
+  .teacher-account-panel { position: absolute; inset: calc(100% + .35rem) 0 auto auto; }
+}
+
+@media (max-width: 63.999rem) {
+  .teacher-shell .teacher-account { flex: none; }
+}
