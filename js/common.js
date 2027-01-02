@@ -132,20 +132,29 @@
     shell.className = "teacher-shell";
     shell.innerHTML =
       '<aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-slate-300 flex flex-col transition-transform -translate-x-full lg:translate-x-0">' +
-      '<div class="flex items-center gap-2.5 px-5 h-16 border-b border-white/10"><span class="grid place-items-center size-9 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 text-white">' + svg(icons.schema) + "</span>" +
+      '<div class="teacher-brand"><span class="grid place-items-center size-9 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 text-white">' + svg(icons.schema) + "</span>" +
       '<div class="leading-tight"><div class="font-extrabold text-white">DataLesson</div><div class="text-[11px] text-slate-400">Khu vực giảng viên</div></div></div>' +
-      '<nav class="flex-1 p-3 space-y-1" aria-label="Điều hướng giảng viên"><a class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium" href="../../index.html">' + homeIcon + 'Trang chủ</a>' + links + '<a class="teacher-notifications flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium" href="../shared/notifications.html">' + bellIcon + 'Thông báo</a></nav>' +
-      '<div id="teacher-account" class="teacher-account p-4 text-sm"><a class="teacher-login" href="' + loginUrl + '">Đăng nhập</a><button type="button" id="reset-data" class="teacher-reset">Khôi phục dữ liệu mẫu</button></div></aside>' +
-      '<div id="overlay" class="hidden fixed inset-0 z-30 bg-slate-900/50 lg:hidden"></div>' +
-      '<header class="lg:hidden sticky top-0 z-20 flex items-center gap-3 h-14 px-4 bg-white/90 backdrop-blur border-b border-slate-200">' +
-      '<button id="menu-open" aria-label="Mở menu" class="p-2 -ml-2 rounded-lg hover:bg-slate-100 cursor-pointer">' + svg('<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>') + "</button>" +
-      '<span class="font-bold">' + (curNav ? curNav[1] : "") + "</span></header>";
+      '<nav class="teacher-nav" aria-label="Điều hướng giảng viên"><div class="teacher-nav-links"><a href="../../index.html">' + homeIcon + 'Trang chủ</a>' + links + '</div><a class="teacher-notifications" href="../shared/notifications.html" hidden>' + bellIcon + 'Thông báo</a></nav>' +
+      '<div id="teacher-account" class="teacher-account text-sm"><a class="teacher-login" href="' + loginUrl + '">Đăng nhập</a>' +
+      '<button type="button" id="reset-data" class="teacher-reset" title="Khôi phục dữ liệu mẫu" aria-label="Khôi phục dữ liệu mẫu">' + svg('<path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/>') + '</button></div></aside>' +
+      '<header class="teacher-mobile-header"><div class="teacher-brand"><span class="grid place-items-center size-9 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 text-white">' + svg(icons.schema) + "</span>" +
+      '<div class="leading-tight"><div class="font-extrabold">DataLesson</div><div class="text-[11px]">Khu vực giảng viên</div></div></div>' +
+      '<span class="teacher-mobile-title">' + (curNav ? curNav[1] : "") + '</span><button id="menu-open" type="button" aria-label="Mở menu" aria-expanded="false" class="teacher-menu-toggle">' + svg('<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>') + "</button></header>" +
+      '<div id="overlay" class="hidden fixed inset-0 z-30 bg-slate-900/50 lg:hidden"></div>';
     document.body.prepend(shell);
-    document.body.classList.add("lg:pl-64", "min-h-screen");
+    document.body.classList.add("min-h-screen");
     var sb = document.getElementById("sidebar"), ov = document.getElementById("overlay");
-    var toggle = function (open) { sb.classList.toggle("-translate-x-full", !open); ov.classList.toggle("hidden", !open); };
-    document.getElementById("menu-open").onclick = function () { toggle(true); };
+    var menuButton = document.getElementById("menu-open");
+    var toggle = function (open) {
+      sb.classList.toggle("-translate-x-full", !open);
+      ov.classList.toggle("hidden", !open);
+      menuButton.setAttribute("aria-expanded", String(open));
+    };
+    menuButton.onclick = function () { toggle(sb.classList.contains("-translate-x-full")); };
     ov.onclick = function () { toggle(false); };
+    window.addEventListener("resize", function () {
+      if (window.matchMedia("(min-width: 64rem)").matches) toggle(false);
+    });
     document.getElementById("reset-data").onclick = function () { if (confirm("Khôi phục toàn bộ dữ liệu mẫu ban đầu?")) DL.reset(); };
     var account = document.getElementById("teacher-account");
     var login = account.querySelector(".teacher-login");
