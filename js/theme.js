@@ -23,7 +23,11 @@
 
   function placeButton() {
     const sidebar = document.getElementById("sidebar");
-    if (sidebar && desktop.matches) sidebar.lastElementChild.before(button);
+    const account = document.getElementById("teacher-account");
+    const mobileHeader = document.querySelector(".teacher-mobile-header");
+    if (sidebar && account && desktop.matches) account.before(button);
+    else if (mobileHeader) mobileHeader.querySelector("#menu-open").before(button);
+    else if (sidebar && desktop.matches) sidebar.lastElementChild.before(button);
     else document.querySelector("body header")?.append(button);
   }
 
