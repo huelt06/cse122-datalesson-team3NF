@@ -129,40 +129,67 @@ body > div:has(> #sidebar) > header {
 
   #sidebar {
     position: relative;
-    width: auto;
+    width: 100%;
+    min-height: 76px;
     flex-direction: row;
     align-items: center;
-    justify-content: center;
-    min-height: 76px;
-    padding-inline: max(1rem, calc((100% - 1180px) / 2));
+    justify-content: space-between;
+    gap: clamp(.4rem, 1vw, 1.25rem);
+    padding-inline: clamp(.75rem, 2vw, 2.75rem);
     border: 0;
     border-bottom: 1px solid var(--lesson-line);
   }
 
-  #sidebar > div {
-    border: 0;
-    padding-inline: .75rem;
+  .teacher-brand {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    flex: none;
   }
+
+  .teacher-brand > div { white-space: nowrap; }
 
   #sidebar nav {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: .25rem;
+    min-width: 0;
+    padding: .25rem;
   }
 
-  #sidebar nav a {
+  .teacher-nav-links {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  #sidebar nav a:not([hidden]) {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: .45rem;
     margin: 0;
-    padding: .6rem .65rem;
+    padding: .6rem .4rem;
+    white-space: nowrap;
   }
 
-  #sidebar nav a > svg {
-    display: none;
+  #sidebar nav a > svg { display: block; flex: none; }
+
+  .teacher-shell .teacher-account {
+    flex: none;
+    max-width: 13rem;
   }
 
-  #sidebar #reset-data {
-    margin-top: .25rem;
-  }
+  .teacher-shell #theme-toggle { margin: 0; }
+  .teacher-account-panel { position: absolute; inset: calc(100% + .35rem) 0 auto auto; }
+  .teacher-menu-toggle, .teacher-mobile-header { display: none; }
 }
 
 @media (max-width: 63.999rem) {
@@ -310,7 +337,7 @@ header > #theme-toggle { margin-inline-start: auto; }
 
 .teacher-shell #sidebar a[aria-current="page"] svg { color: inherit; }
 .teacher-shell .teacher-account { color: var(--lesson-ink); }
-.teacher-account details { position: relative; }
+.teacher-account details { position: relative; min-width: 0; }
 .teacher-account summary, .teacher-login, .teacher-account-panel :is(a, button) {
   display: flex;
   align-items: center;
@@ -321,7 +348,7 @@ header > #theme-toggle { margin-inline-start: auto; }
   cursor: pointer;
 }
 .teacher-account summary::-webkit-details-marker { display: none; }
-.teacher-account-name { overflow-wrap: anywhere; }
+.teacher-account-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .teacher-avatar { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; font-size: .75rem; }
 .teacher-account summary > svg, .teacher-account-panel svg { flex: none; }
 .teacher-account summary:hover, .teacher-login:hover, .teacher-account-panel :is(a, button):hover { background: var(--account-hover); }
@@ -335,15 +362,64 @@ header > #theme-toggle { margin-inline-start: auto; }
   box-shadow: var(--lesson-shadow);
 }
 .teacher-account-panel button { width: 100%; justify-content: center; border: 1px solid var(--lesson-line); margin-top: .25rem; }
-.teacher-reset { display: block; margin: .25rem .7rem 0; color: var(--lesson-muted); font-size: .6875rem; text-decoration: underline; cursor: pointer; }
+.teacher-shell [hidden] { display: none; }
+.teacher-account { display: flex; align-items: center; gap: .25rem; }
+.teacher-reset { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: .65rem; color: var(--lesson-muted); cursor: pointer; }
+.teacher-reset:hover { background: var(--account-hover); }
+.teacher-shell #sidebar nav a { border-radius: .75rem; font-size: .875rem; font-weight: 600; }
+.teacher-brand > span { background: var(--account-gradient); }
 
 @media (min-width: 64rem) {
   .teacher-shell #sidebar { overflow: visible; }
-  .teacher-shell #sidebar nav a > svg { display: block; flex: none; }
-  .teacher-shell .teacher-account { flex: 0 0 auto; max-width: 15rem; }
-  .teacher-account-panel { position: absolute; inset: calc(100% + .35rem) 0 auto auto; }
 }
 
 @media (max-width: 63.999rem) {
+  .teacher-mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 62px;
+    padding: .5rem 1rem;
+    background: var(--account-surface);
+    border-bottom: 1px solid var(--lesson-line);
+  }
+  .teacher-mobile-header .teacher-brand { display: flex; align-items: center; gap: .55rem; }
+  .teacher-mobile-header .teacher-brand > span { width: 2.25rem; height: 2.25rem; }
+  .teacher-mobile-header .teacher-brand > div > div:last-child { color: var(--lesson-muted); }
+  .teacher-mobile-title { overflow: hidden; margin-inline-start: auto; font-size: .9rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+  .teacher-menu-toggle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: .65rem;
+    color: var(--lesson-ink);
+    background: transparent;
+    cursor: pointer;
+  }
+  .teacher-menu-toggle:hover { background: var(--account-hover); }
+  .teacher-shell #sidebar {
+    position: fixed;
+    inset: 62px auto 0 0;
+    z-index: 40;
+    width: min(20rem, 86vw);
+    padding-bottom: 1rem;
+    overflow-y: auto;
+  }
+  .teacher-shell #sidebar .teacher-brand { display: none; }
+  .teacher-shell #sidebar nav { display: flex; flex: 0 0 auto; flex-direction: column; gap: .25rem; padding: 1rem; }
+  .teacher-nav-links { display: flex; flex-direction: column; gap: .25rem; width: 100%; }
+  .teacher-shell #sidebar nav a:not([hidden]) { display: flex; align-items: center; gap: .75rem; width: 100%; padding: .625rem .75rem; }
+  .teacher-shell #sidebar nav a > svg { display: block; flex: none; }
+  .teacher-shell #sidebar #teacher-account { margin-top: auto; padding: 1rem; }
   .teacher-shell .teacher-account { flex: none; }
+  .teacher-account-panel { margin-top: .25rem; }
+  .teacher-mobile-header #theme-toggle { margin: 0; width: 2.5rem; height: 2.5rem; }
+  .teacher-mobile-header { z-index: 41; }
+  .teacher-shell #sidebar.-translate-x-full { visibility: hidden; }
 }
